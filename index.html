@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Example</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <style>
+        .displayasideout{
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="h-leftside">
+            <div class="logoimage">
+                <img class="image1" src="./images/Eagle_RGB_Cyan_Large.svg" alt="logo">
+                <img class="image2" src="./images/barclayslogo.svg" alt="logo">
+            </div>
+            <span class="dropdown z-3">
+               <p id="dropdown-selected">Personal</p>
+               <p class="greaterthan">&gt;</p>
+               <div class="options-h">
+                    <!-- Same-page dynamic options -->
+                    <a href="#" data-value="personal" data-target="samepage">Personal</a>
+                    <a href="#" data-value="premier" data-target="samepage">Premier</a>
+                    <a href="#" data-value="business" data-target="samepage">Business</a>
+
+                    <!-- Open in new tab -->
+                    <a href="./content/wealth.html" data-value="wealth" data-target="newtab" target="_blank">Wealth Management</a>
+                    <a href="./content/corporate.html" data-value="corporate" data-target="newtab" target="_blank">Corporate</a>
+                    <a href="./content/private.html" data-value="private" data-target="newtab" target="_blank">Private Bank</a>
+                    <a href="./content/international.html" data-value="international" data-target="newtab" target="_blank">International Banking</a>
+                </div>
+            </span>
+        </div>
+
+        <div class="h-rightside">
+            <div><img src="./icons/phone-flip (1).png" alt=""><a>Contact Us</a></div>
+            <div><img src="./icons/marker.png" alt=""><a>Find Barclays</a></div>
+            <div><img src="./icons/search (1).png" alt=""><a>Search</a></div>
+            <a class="h-login">Log in</a>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger">
+            <div class="stickholder">
+                <div class="stick1 stick"></div>
+                <div class="stick2 stick"></div>
+                <div class="stick3 stick"></div>
+            </div>
+            <p class="hamburgertextx">Menu</p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT DISPLAY -->
+    <div id="contentDisplay" style="margin-top:20px;"></div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const hamburger = document.querySelector(".hamburger");
+        const hamburgertext = document.querySelector(".hamburgertextx");
+        const stick1 =document.querySelector(".stick1");
+        const stick2 =document.querySelector(".stick2");
+        const stick3 =document.querySelector(".stick3");
+        const sticks =document.querySelectorAll(".stick");
+
+        let ishamburgertext=true;
+
+        hamburger.addEventListener("click", ()=>{
+            sticks.forEach(stick => {
+                stick.classList.toggle("position");
+            });
+            stick1.classList.toggle("r40"); 
+            stick3.classList.toggle("r-40"); 
+            stick2.classList.toggle("opacityo"); 
+
+
+            if (ishamburgertext) {
+                hamburgertext.textContent="Close";
+
+                ishamburgertext = !ishamburgertext;
+            }else{
+                 hamburgertext.textContent="Menu";
+                ishamburgertext = !ishamburgertext;
+            }
+        });
+    </script>
+
+    
+
+
+    <script>
+        const contentDisplay = document.getElementById("contentDisplay");
+
+        // --- Load main content dynamically ---
+        function loadMainContent(file) {
+            fetch(`content/${file}.html`)
+                .then(res => {
+                    if (!res.ok) throw new Error("File not found");
+                    return res.text();
+                })
+                .then(html => {
+                    contentDisplay.innerHTML = html;
+                })
+                .catch(err => {
+                    contentDisplay.innerHTML = "<p>Main content failed to load.</p>";
+                });
+        }
+
+        // --- Dropdown logic ---
+        const dropdownButton = document.querySelector(".dropdown");
+        const dropdown = document.querySelector(".options-h");
+        const greaterthansign = document.querySelector(".greaterthan");
+        const selectedText = document.getElementById("dropdown-selected");
+        const options = document.querySelectorAll(".options-h a");
+
+        // Toggle dropdown
+        dropdownButton.addEventListener("click", () => {
+            dropdown.classList.toggle("showdashlist");
+            greaterthansign.classList.toggle("turnsign");
+        });
+
+        // Close dropdown if clicked outside
+        document.addEventListener("click", (e) => {
+            if (!dropdownButton.contains(e.target)) {
+                dropdown.classList.remove("showdashlist");
+                greaterthansign.classList.remove("turnsign");
+            }
+        });
+
+        // Handle dropdown option clicks
+        options.forEach(option => {
+            option.addEventListener("click", e => {
+                const target = option.getAttribute("data-target");
+                if (target === "samepage") {
+                    e.preventDefault();
+                    const value = option.getAttribute("data-value");
+                    selectedText.textContent = option.textContent;
+                    loadMainContent(value);
+                    dropdown.classList.remove("showdashlist");
+                }
+            });
+        });
+
+        // --- Load default main content on page load ---
+        window.addEventListener("load", () => {
+            selectedText.textContent = "Personal";
+            loadMainContent("personal");
+        });
+    </script>
+    <script src="./js/asidejs.js"></script>
+</body>
+</html>

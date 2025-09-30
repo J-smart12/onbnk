@@ -1,0 +1,72 @@
+
+<style>
+    .h-rightsidex{
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #006DE3;
+
+   }
+   .buttonlogin{
+    padding: 5px 20px;
+    border-radius: 50px;
+    background-color: #001276;
+    color: white;
+   }
+
+    @media screen and (max-width:892px) {
+   .bottomtestss{
+    display: none !important;
+   }
+   .h-rightsidex{
+    display: flex !important;
+    justify-self: flex-end;
+    padding-right: 130px;
+   }
+}
+@media screen and (max-width:600px) {
+   .bottomtestss{
+    display: none !important;
+   }
+   .h-rightsidex{
+    display: flex !important;
+    justify-self: flex-end;
+    padding-right: 20px !important;
+    gap: 20px;
+   }
+   .h-rightsidex .linkers{
+    display: none;
+   }
+}
+
+</style>
+
+<div class=" text-light  w-70 ps-lg-5 ps-0 fw-bold border-bottom border-1 border-gray-100 pb-3" > 
+    <div  class=" bottomtestss d-flex gap-3 w-20 " style="padding-left: 200px;" >
+    <a href="#" class="text-dark">Accounts</a>
+    <a href="#" class="text-dark">Manage</a>
+    <a href="#" class="text-dark">Borrow</a>
+    <a href="#" class="text-dark">Account services</a>
+    <a href="#" class="text-dark">International trade</a>
+    <a href="#" class="text-dark">Sectors</a>
+    <a href="#" class="text-dark">Marketplace</a>
+    <a href="#" class="text-dark">Sustainability</a>
+    </div>
+
+    <div class="h-rightsidex ">
+            <div>
+                <img id="phoneicon" src="./icons/phone-flip (1).png" alt="">
+                <a class="linkers">Contact Us</a>
+            </div>
+            <div>
+                <img src="./icons/marker.png" alt="">
+                 <a class="linkers">Find Barclays</a>
+            </div>
+            <div>
+                <img src="./icons/search (1).png" alt="">
+                <a class="linkers">search</a>
+            </div>
+            <a class="h-login buttonlogin">Log in</a>
+        </div>
+</div>
