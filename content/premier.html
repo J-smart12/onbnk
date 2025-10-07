@@ -1,73 +1,608 @@
-
 <style>
-    .h-rightsidex{
+  .h-rightsidex {
     display: none;
     align-items: center;
     justify-content: center;
     gap: 20px;
     color: #006DE3;
+  }
 
-   }
-   .buttonlogin{
+  .buttonlogin {
     padding: 5px 20px;
     border-radius: 50px;
     background-color: #001276;
     color: white;
-   }
+  }
 
-    @media screen and (max-width:892px) {
-   .bottomtestss{
-    display: none !important;
-   }
-   .h-rightsidex{
-    display: flex !important;
-    justify-self: flex-end;
-    padding-right: 130px;
-   }
-}
-@media screen and (max-width:600px) {
-   .bottomtestss{
-    display: none !important;
-   }
-   .h-rightsidex{
-    display: flex !important;
-    justify-self: flex-end;
-    padding-right: 20px !important;
-    gap: 20px;
-   }
-   .h-rightsidex .linkers{
-    display: none;
-   }
-}
+  @media screen and (max-width: 892px) {
+    .bottomtestss {
+      display: none !important;
+    }
+    .h-rightsidex {
+      display: flex !important;
+      justify-self: flex-end;
+      padding-right: 130px;
+    }
+  }
 
+  @media screen and (max-width: 600px) {
+    .hero-section{
+      padding: 8px !important;
+    }
+    .bottomtestss {
+      display: none !important;
+    }
+    .h-rightsidex {
+      display: flex !important;
+      justify-self: flex-end;
+      padding-right: 20px !important;
+      gap: 20px;
+    }
+    .h-rightsidex .linkers {
+      display: none;
+    }
+  }
+
+  .bottomtestss a:hover {
+    color: #0974ee !important;
+  }
+
+  /* Premier-specific styles */
+  .btn-premier {
+    background-color: #001276;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 25px;
+  }
+
+  .btn-premier:hover {
+    background-color: #006DE3;
+    color: white;
+  }
+
+  .btn-premier-outline {
+    background-color: white;
+    color: #001276;
+    border: 2px solid #001276;
+    padding: 10px 25px;
+    border-radius: 25px;
+  }
+
+  .text-premier {
+    color: #001276 !important;
+  }
+
+  .benefit-card, .product-card {
+    padding: 20px;
+    height: 100%;
+    transition: transform 0.3s ease;
+  }
+
+  .benefit-card:hover, .product-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .benefit-image img, .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  .eligibility-box {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #001276;
+  }
+
+  .apple-tv-badge {
+    background-color: rgba(255,255,255,0.2);
+    padding: 8px 15px;
+    border-radius: 20px;
+    display: inline-block;
+    margin: 10px 0;
+  }
+
+  .account-option {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    height: 100%;
+  }
+
+  .important-info-item {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .info-number {
+    font-weight: bold;
+    color: #001276;
+  }
+
+  .footer-links a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 8px;
+  }
+
+  .footer-links a:hover {
+    text-decoration: underline;
+  }
 </style>
 
-<div class=" text-light  w-70 ps-lg-5 ps-0 fw-bold border-bottom border-1 border-gray-100 pb-3" > 
-    <div  class=" bottomtestss d-flex gap-3 w-20 " style="padding-left: 200px;" >
-    <a href="#" class="text-dark">Accounts</a>
-    <a href="#" class="text-dark">Mortages</a>
-    <a href="#" class="text-dark">Loans</a>
-    <a href="#" class="text-dark">Credit cards</a>
-    <a href="#" class="text-dark">Savings</a>
-    <a href="#" class="text-dark">Investments</a>
-    <a href="#" class="text-dark">Insurance</a>
-    <a href="#" class="text-dark">Ways to bank</a>
-    <a href="#" class="text-dark">help and support</a>
-    </div>
+<!-- NAVIGATION - Updated for main.html compatibility -->
+<div class="text-light w-70 ps-lg-5 ps-0 fw-bold border-bottom border-1 border-gray-100 pb-3 position-relative">
 
-    <div class="h-rightsidex ">
-            <div>
-                <img id="phoneicon" src="./icons/phone-flip (1).png" alt="">
-                <a class="linkers">Contact Us</a>
-            </div>
-            <div>
-                <img src="./icons/marker.png" alt="">
-                 <a class="linkers">Find Barclays</a>
-            </div>
-            <div>
-                <img src="./icons/search (1).png" alt="">
-                <a class="linkers">search</a>
-            </div>
-            <a class="h-login buttonlogin">Log in</a>
-        </div>
+
+  <!-- Dynamic Dropdown Container -->
+  <div id="dynamicDropdown" class="dynamic-dropdown text-dark"></div>
+
+  <div class="h-rightsidex">
+    <div>
+      <img id="phoneicon" src="../icons/phone-flip (1).png" alt="">
+      <a class="linkers">Contact Us</a>
+    </div>
+    <div>
+      <img src="../icons/marker.png" alt="">
+      <a class="linkers">Find Barclays</a>
+    </div>
+    <div>
+      <img src="../icons/search (1).png" alt="">
+      <a class="linkers">Search</a>
+    </div>
+    <a class="h-login buttonlogin">Log in</a>
+  </div>
 </div>
+
+<!-- THE MAIN CONTENTS STARTS HERE -->
+<section class="hero-section" style="background-color: #2b92ff; justify-self: center; width: 90%; gap: 0; padding: 40px; margin: 30px 0;">
+    <div class="container" style="gap: 0 !important;">
+        <div class="row align-items-center">
+            <div class="col-lg-6 text-light p-4" style="background-color: #001276;" data-aos="fade-right" data-aos-delay="100">
+                <h1 class="hero-title">Premier Banking</h1>
+                <p class="hero-subtitle">Access exclusive products, enhanced savings rates and Premier mortgages.</p>
+                
+                <div class="apple-tv-badge">
+                    <i class="fas fa-tv me-2"></i> Plus, enjoy an Apple TV+ subscription on us!!!
+                </div>
+                
+                <p class="mb-4">All for you, with no monthly fee. Eligibility criteria apply.</p>
+                
+                <div class="d-flex flex-wrap gap-3 mb-4">
+                    <button class="btn btn-premier text-light">Apply now</button>
+                </div>
+                
+                <div class="mt-4 pt-3 border-top">
+                    <p class="mb-3">Switch your current account to Premier Banking today.</p>
+                    <button class="btn btn-premier-outline text-dark bg-white rounded-5">Switch to Premier</button>
+                </div>
+            </div>
+            <div class="col-lg-6 p-0" data-aos="fade-left" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Premier Banking" class="img-fluid hero-image" style="height: 100%;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Eligibility Section -->
+<section>
+    <div class="container">
+        <div class="eligibility-box" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="h4">Eligibility for Premier</h3>
+            <p class="mb-2">To join Premier, you'll need to open a Premier Current Account with us and either pay in a gross annual income of £75,000, or have at least £100,000 in savings with us, in eligible investments, or a mix of both.</p>
+            <p class="mb-0">If your payments or balances drop below what you need to stay with Premier, we'll let you know.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Premier Current Account Section -->
+<section class="current-account-section m-3">
+    <div class="container">
+        <div class="row align-items-center mt-4">
+            <div class="col-lg-6 mt-4" data-aos="fade-right" data-aos-delay="100">
+                <h2 class="section-title">Premier Current Account</h2>
+                <p class="mb-4">With our fee-free Premier Current Account, you can enjoy access to exclusive products, preferential rates, lifestyle benefits and around-the-clock support.</p>
+                <a href="#" class="btn btn-premier">Premier Current Account <i class="fas fa-chevron-right ms-1"></i></a>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="benefit-card bg-white rounded shadow-sm">
+                    <div class="benefit-image">
+                        <img src="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="24/7 Support">
+                    </div>
+                    <h4>24/7 support</h4>
+                    <p>Need help with your everyday banking? Speak to your UK-based Premier Telephone Banking team whenever you want.</p>
+                    <p>Connect fast by tapping 'Direct Call' in the Barclays app.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Premier Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Why choose Premier?</h2>
+        <p class="mb-5" data-aos="fade-up" data-aos-delay="150">With Premier, you can enjoy a range of features and benefits.</p>
+        
+        <div class="row g-4">
+            <!-- Benefit 1 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="benefit-card bg-light rounded">
+                    <div class="benefit-image">
+                        <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Apple TV+">
+                    </div>
+                    <h4>Apple TV+ subscription</h4>
+                    <p>Stream award-winning series and films with an Apple TV+ subscription.</p>
+                    <p>Plus, watch every Major League Soccer match live with an MLS Season Pass subscription. Now included with Premier.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Activate Apple TV+ <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Benefit 2 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="benefit-card bg-light rounded">
+                    <div class="benefit-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Financial Guides">
+                    </div>
+                    <h4>Premier Financial Guides</h4>
+                    <p>Whether you're moving house, planning for your future or thinking about retirement, get support with those key moments in life.</p>
+                    <p>Book an appointment in the Barclays app - we offer evenings and Saturdays.</p>
+                </div>
+            </div>
+            
+            <!-- Benefit 3 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="benefit-card bg-light rounded">
+                    <div class="benefit-image">
+                        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Avios Rewards">
+                    </div>
+                    <h4>Barclays Avios Rewards</h4>
+                    <p>Join and you could collect at least 1,500 Avios every month to put towards your next holiday with British Airways. Eligibility, conditions and a £12 monthly fee apply.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Explore Avios Rewards <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Benefit 4 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="benefit-card bg-light rounded">
+                    <div class="benefit-image">
+                        <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Entertainment">
+                    </div>
+                    <h4>Premier Entertainment perks</h4>
+                    <p>Snap up specially reserved tickets at iconic venues, look forward to surprise upgrades and save money on tickets to a range of selected events when you pay with your Barclays Premier card. T&Cs apply.</p>
+                </div>
+            </div>
+            
+            <!-- Benefit 5 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="benefit-card bg-light rounded">
+                    <div class="benefit-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Cashback">
+                    </div>
+                    <h4>Barclays Cashback Rewards</h4>
+                    <p>Earn cashback when you spend at participating retailers using a Barclays Visa debit card linked to your Cashback Rewards account. T&Cs apply.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Activate Cashback Rewards <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Benefit 6 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="benefit-card bg-light rounded">
+                    <div class="benefit-image">
+                        <img src="https://images.unsplash.com/photo-1591696205602-2f950c417dad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="Wealth Hub">
+                    </div>
+                    <h4>Wealth Hub</h4>
+                    <p>Stay in control by seeing a full breakdown of your banking, investments and finances, all in one place. Plus, get ahead of your next big financial decision with our guides and strategies.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Explore Premier Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Explore Premier</h2>
+        <p class="mb-5" data-aos="fade-up" data-aos-delay="150">Discover our range of products to help you make the most of your money with Premier.</p>
+        
+        <div class="row">
+            <!-- Product 1 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-card bg-white">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Premier mortgages" class="img-fluid rounded mb-3">
+                    <h4>Premier mortgages</h4>
+                    <p>Whether you're buying a new home or switching a mortgage to us, Premier gives you exclusive options and a great service.</p>
+                    <p class="small text-muted">Subject to application, financial circumstances and borrowing history. T&Cs apply.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">About Premier mortgages <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="product-card bg-white">
+                    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Premier savings" class="img-fluid rounded mb-3">
+                    <h4>Premier savings accounts</h4>
+                    <p>There's always something to save for. Explore our range of exclusive fixed-rate savings accounts and savings accounts with instant access.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Premier savings accounts <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="product-card bg-white">
+                    <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Loans" class="img-fluid rounded mb-3">
+                    <h4>Loans</h4>
+                    <p>Focus on the future with a personal loan. Whether you want to buy a car, improve your home or consolidate your debts into one payment.</p>
+                    <p class="small text-muted">Subject to application, financial circumstances and borrowing history. T&Cs apply.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Our loans <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="product-card bg-white">
+                    <img src="https://images.unsplash.com/photo-1604594849809-dfedbc827105?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Credit cards" class="img-fluid rounded mb-3">
+                    <h4>Credit cards</h4>
+                    <p>Find the right Barclaycard for your everyday spending, purchases or balance transfers.</p>
+                    <p class="small text-muted">Subject to application, financial circumstances and borrowing history. T&Cs apply.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Our credit cards <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="product-card bg-white">
+                    <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Investments" class="img-fluid rounded mb-3">
+                    <h4>Investment accounts</h4>
+                    <p>Investments could help grow your money. Start from £50 with our low-cost, award-winning service. Choose one of our Ready-made Investments or select from a range of shares, funds, bonds and more.</p>
+                    <p class="small text-muted">Remember, investments can fall as well as rise.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Investment accounts <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="product-card bg-white">
+                    <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Insurance" class="img-fluid rounded mb-3">
+                    <h4>Insurance</h4>
+                    <p>Everyone needs a safety net. Explore our life, tech, travel and business cover - including our Which? Best Buy Travel Insurance June 2024.</p>
+                    <a href="#" class="btn btn-link p-0 text-premier fw-bold">Our insurance <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Avios Rewards Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <h2 class="section-title">Barclays Avios Rewards</h2>
+                <p>From beach getaways to a city break, Barclays Avios Rewards can help make it happen.</p>
+                <p>Join and you'll get at least 1,500 Avios every month to put towards your next holiday. You'll also receive bonus Avios for joining, an anniversary reward, and access to an Airport Lounge Membership.</p>
+                <p class="text-muted">Eligibility, conditions and a £12 monthly fee apply.</p>
+                <a href="#" class="btn btn-premier">Explore Avios Rewards</a>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                     alt="Avios Rewards" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Premier Current Account Details -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <img src="https://images.unsplash.com/photo-1550565118-3a14e8d0386f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" 
+                     alt="Premier Current Account" class="img-fluid rounded shadow">
+            </div>
+            <div class="col-lg-6 mt-4" data-aos="fade-left" data-aos-delay="200">
+                <h2 class="section-title">Premier Current Account</h2>
+                <p>Enjoy access to exclusive products, enhanced rates, lifestyle benefits and around-the-clock support. You'll also get:</p>
+                <ul>
+                    <li>Larger withdrawal limits (up to £2,000 a day with your Premier black debit card)</li>
+                    <li>Higher payment limits in Online Banking and the Barclays app</li>
+                </ul>
+                <a href="#" class="btn btn-premier">Find out more</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Apply for Premier Section -->
+<section class="application-options">
+    <div class="container">
+        <h2 class="section-title text-center mb-5" data-aos="fade-up" data-aos-delay="100">Apply for Premier today</h2>
+        
+        <div class="row">
+            <!-- Option 1 -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="account-option text-center">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
+                         alt="Sole account" class="img-fluid rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                    <h4>Sole account</h4>
+                    <p>Use the Barclays app to apply for an account if you:</p>
+                    <ul class="text-start">
+                        <li>Are 18 or older and not in full-time education</li>
+                        <li>Have a UK mobile number and home address</li>
+                        <li>Can provide photo ID, like a passport, driving licence or national ID card. If you can't do this, you can apply online instead.</li>
+                    </ul>
+                    <a href="#" class="btn btn-premier w-100">Get the app and apply <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Option 2 -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
+                <div class="account-option text-center">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
+                         alt="Joint account" class="img-fluid rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                    <h4>Joint account</h4>
+                    <p>Apply online for a joint account if you:</p>
+                    <ul class="text-start">
+                        <li>Are both 18 or older and not in full-time education</li>
+                        <li>Have a UK mobile number and you're both present during the application</li>
+                        <li>Have both lived in the UK for at least 12 months</li>
+                    </ul>
+                    <a href="#" class="btn btn-premier w-100">Open a joint account <i class="fas fa-chevron-right ms-1"></i></a>
+                </div>
+            </div>
+            
+            <!-- Option 3 -->
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="account-option text-center">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" 
+                         alt="Already bank with us" class="img-fluid rounded-circle mb-3" style="width: 100px; height: 100px; object-fit: cover;">
+                    <h4>Already bank with us?</h4>
+                    <p>You can upgrade to Premier. Open the Barclays app and go to 'Products', then tap 'Premier Banking' and follow the instructions.</p>
+                    <p>You can also log in to Online Banking and upgrade there.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Compare Accounts Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <h2 class="section-title">Is Premier right for you?</h2>
+                <p>Compare our accounts</p>
+                <a href="#" class="btn btn-premier">Compare our accounts</a>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="p-4 bg-light rounded text-center">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" 
+                         alt="Barclays App" class="img-fluid rounded mb-3">
+                    <h4 class="mb-3">Get the Barclays app</h4>
+                    <p>Join the 10 million Barclays app users. If the account's just for you and you're over 18, you can use our app.</p>
+                    <a href="#" class="btn btn-premier-outline">Get the Barclays app</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Helpful Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="helpful-section" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="mb-3">Was this helpful?</h3>
+            <p class="mb-4">Your feedback helps us improve your experience.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <button class="btn btn-outline-primary">Yes</button>
+                <button class="btn btn-outline-primary">No</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Important Information Section -->
+<section class="important-info-section">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="100">Important information</h2>
+        
+        <div class="important-info-item" data-aos="fade-up" data-aos-delay="150">
+            <p><span class="info-number">1.</span> <strong>T&Cs apply.</strong> Must be activated in the Barclays app. <a href="#" class="text-premier">Return to reference</a></p>
+        </div>
+        
+        <div class="important-info-item" data-aos="fade-up" data-aos-delay="200">
+            <p><span class="info-number">2.</span> Eligible investments are Investment ISAs, SIPPs or General Investment Accounts held through Smart Investor or Barclays Investment Solutions Limited. <a href="#" class="text-premier">Return to reference</a></p>
+        </div>
+        
+        <div class="important-info-item" data-aos="fade-up" data-aos-delay="250">
+            <p><span class="info-number">3.</span> You can opt in to Barclays Avios Rewards if you're a Premier Banking customer or have a personal Wealth Current Account with us – you'll need to register for the Barclays app and have a British Airways Club account too. There's a £12 monthly fee and you have to opt out of Barclays Blue Rewards and go paperless for all your accounts and services with us. To access Barclays Avios Rewards in the Barclays app, you need to be over 18. You can join Premier Banking if you have an income of £75,000 or £100,000 to save or invest with us. T&Cs apply. <a href="#" class="text-premier">Return to reference</a></p>
+        </div>
+        
+        <div class="important-info-item" data-aos="fade-up" data-aos-delay="300">
+            <p><span class="info-number">4.</span> <strong>T&Cs apply.</strong> Must be activated in the Barclays app. <a href="#" class="text-premier">Return to reference</a></p>
+        </div>
+        
+        <div class="important-info-item" data-aos="fade-up" data-aos-delay="350">
+            <p><span class="info-number">5.</span> You need to be 18 or over to access this product or service using the app. T&Cs apply. <a href="#" class="text-premier">Return to reference</a></p>
+        </div>
+        
+        <div class="important-info-item" data-aos="fade-up" data-aos-delay="400">
+            <p><span class="info-number">6.</span> We are one of multiple platforms to win Boring Money's value for money award which was based on a survey of investment platform customers from December 2023 to December 2024. Please note this does not guarantee profits or necessarily mean we are the cheapest platform available. <a href="#" class="text-premier">Return to reference</a></p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" style="background-color: #001276; color: white; padding: 40px 6px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                <h5>Our products</h5>
+                <div class="footer-links">
+                    <a href="#">Current accounts</a>
+                    <a href="#">Savings</a>
+                    <a href="#">Loans</a>
+                    <a href="#">Mortgages</a>
+                    <a href="#">Insurance</a>
+                    <a href="#">Credit cards</a>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="150">
+                <h5>Help</h5>
+                <div class="footer-links">
+                    <a href="#">Help & FAQs</a>
+                    <a href="#">Money worries</a>
+                    <a href="#">Report fraud or a scam</a>
+                    <a href="#">Report card lost or stolen</a>
+                    <a href="#">Access to cash</a>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                <h5>Site information</h5>
+                <div class="footer-links">
+                    <a href="#">Important information</a>
+                    <a href="#">Accessibility</a>
+                    <a href="#">Privacy policy</a>
+                    <a href="#">Cookie policy</a>
+                    <a href="#">Security</a>
+                </div>
+            </div>
+            <div class="col-md-3" data-aos="fade-up" data-aos-delay="250">
+                <h5>Find us</h5>
+                <div class="footer-links">
+                    <a href="#">Find Barclays</a>
+                    <a href="#">Service status</a>
+                    <a href="#">Find us on X</a>
+                    <a href="#">Careers</a>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="my-4" style="border-color: rgba(255,255,255,0.2);">
+        
+        <div class="row">
+            <div class="col-md-8" data-aos="fade-up" data-aos-delay="300">
+                <p class="small">
+                    Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.
+                </p>
+                <p class="small">
+                    Barclays Insurance Services Company Limited and Barclays Investment Solutions Limited are each authorised and regulated by the Financial Conduct Authority.
+                </p>
+                <p class="small">
+                    Registered office for all: 1 Churchill Place, London E14 5HP
+                </p>
+                <p class="small">Protected</p>
+            </div>
+            <div class="col-md-4 text-md-end" data-aos="fade-up" data-aos-delay="350">
+                <p class="small">© Barclays 2024</p>
+            </div>
+        </div>
+    </div>
+</footer>

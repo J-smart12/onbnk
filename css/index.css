@@ -1,53 +1,62 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 body{
     background-color: rgb(255, 255, 255);
     padding: 20px;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
 }
 
 a{
     text-decoration: none !important;
+    color: inherit;
 }
+
+/* Header Styles */
 header{
     width: 100%;
     height: 100px;
     display: flex;
-    justify-content: space-around;
-    align-items:center ;
-    padding: 10px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    position: relative;
+    z-index: 100;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
+
 .h-leftside{
-display: flex;
-min-width: 300px;
-align-items: center;
-gap: 20px;
+    display: flex;
+    min-width: 300px;
+    align-items: center;
+    gap: 20px;
 }
+
 .image2{
     width: 150px;
+    height: auto;
 }
+
 .logoimage{
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
 }
+
 .image1{
     width: 30px;
+    height: auto;
 }
-/* .dropdown{
-    cursor: pointer;
-    position: relative;
-     width: 150px;
-    height: 40px;
-     border-radius: 50px;
-     border: 1px solid #004da0;
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     padding: 8px 20px;
-     justify-content: space-between;
-     overflow: visible;
-     box-shadow: 5px 5px 10px rgb(230, 230, 230);
-} */
+
+/* Dropdown Styles */
 .dropdown{
     cursor: pointer;
     position: relative;
@@ -57,22 +66,33 @@ gap: 20px;
     border: 1px solid #004da0;
     display: flex;
     align-items: center;
-    justify-content: center; /* center horizontally */
+    justify-content: center;
     padding: 8px 20px;
-    gap: 10px; /* space between p tags */
+    gap: 10px;
     overflow: visible;
-    box-shadow: 5px 5px 10px rgb(230, 230, 230);
-}
-.dropdown p{
-    margin-top: 12px;
+    box-shadow: 5px 5px 10px rgb(240, 240, 240);
+    background: white;
+    transition: all 0.3s ease;
 }
 
 .dropdown:hover{
     background-color: rgb(238, 238, 238);
+    transform: translateY(-1px);
+    box-shadow: 5px 5px 15px rgb(220, 220, 220);
 }
+
 .dropdown:active{
-    outline: 1px solid #006DE3;
+    outline: 2px solid #006DE3;
+    transform: translateY(0);
 }
+
+.dropdown p{
+    margin: 0;
+    font-size: .87rem;
+    color: #006DE3;
+    font-weight: 600;
+}
+
 .greaterthan{
     user-select: none;   
     position: relative;
@@ -80,75 +100,133 @@ gap: 20px;
     transform-origin: center;
     transition: .25s linear;
     color: #006DE3;
-    font-weight: bolder;
+    font-weight: bold;
+    font-size: 16px;
 }
+
 .options-h{
     position: absolute;
     display: none;
     background-color: rgb(255, 255, 255);
     flex-direction: column;
-    width: 140px;
+    width: 200px;
     min-height: 300px;
     font-size: .8rem;
     padding: 20px;
-    gap: 20px;
+    gap: 15px;
     top: 48px;
     left: 0;
     border-radius: 10px;
-    box-shadow: 6px 7px 15px rgb(212, 212, 212);
+    box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    border: 1px solid #e0e0e0;
 }
+
 .showdashlist{
-    display: flex ;
+    display: flex;
 }
+
 .turnsign{
-    transform: rotateZ(90deg) ;
+    transform: rotateZ(90deg);
 }
+
 .options-h a{
     color: #006DE3;
-    font-weight: bolder;
+    font-weight: 600;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+    border-bottom: 1px solid #f5f5f5;
 }
+
+.options-h a:hover{
+    color: #004da0;
+    padding-left: 5px;
+}
+
+.options-h a:last-child{
+    border-bottom: none;
+}
+
 #dropdown-selected{
-  font-size: .87rem;
-  color: #006DE3;
+    font-size: .87rem;
+    color: #006DE3;
+    font-weight: 600;
 }
+
+/* Right Side Navigation */
 .h-rightside{
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 25px;
     color: #006DE3;
 }
 
 .h-rightside a{
     text-transform: capitalize;
-   font-size: .95rem;
-   font-weight: bolder;
+    font-size: .95rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
+
+.h-rightside a:hover{
+    color: #004da0;
+}
+
 .h-rightside .h-login{
     background-color: #006DE3;
-    padding: 6px 10px;
+    padding: 8px 20px;
     border-radius: 20px;
     color: white;
+    transition: all 0.3s ease;
 }
+
+.h-rightside .h-login:hover{
+    background-color: #004da0;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
 .h-rightside > div{
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    padding: 5px 10px;
+    border-radius: 5px;
 }
+
+.h-rightside > div:hover{
+    color: #004da0;
+    background-color: #f8f9fa;
+}
+
 .h-rightside > div img{
     width: 17px;
+    height: 17px;
+    transition: transform 0.3s ease;
 }
+
+.h-rightside > div:hover img{
+    transform: scale(1.1);
+}
+
 #phoneicon{
     transform: rotate(100deg);
 }
+
+/* Hamburger Menu */
 .hamburger{
     width: 40px;
     height: 45px;
-    /* border: 2px solid red; */
     display: none;
     flex-direction: column;
+    cursor: pointer;
+    padding: 5px;
 }
+
 .hamburger .stickholder{
     display: flex;
     flex-direction: column;
@@ -158,41 +236,220 @@ gap: 20px;
     width: 100%;
     position: relative;
 }
+
 .stick{
     position: relative;
     width: 70%;
-    height: .2rem;
+    height: 3px;
     background-color: #006DE3;
     transition: .25s ease;
     transform-origin: center;
+    border-radius: 2px;
 }
+
 .hamburgertextx{
-    /* border: 1px solid green; */
     width: 100%;
     color: #006DE3;
     display: flex;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+    transition: color 0.3s ease;
 }
+
+/* Hamburger Animation States */
 .position{
     position: absolute;
 }
+
 .opacityo{
     opacity: 0;
 }
+
 .r40{
     transform: rotate(40deg);
 }
+
 .r-40{
     transform: rotate(-40deg);
 }
-@media screen and (max-width:900px) {
-    .hamburger{
-        display: flex;
+
+/* Dynamic Dropdown Styles */
+.dynamic-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 2px solid #006DE3;
+}
+
+.dynamic-dropdown.active {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
     }
-    .h-rightside{
-        display: none;
-    }
-    .image2{
-        display: none;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
+/* Content Display */
+#contentDisplay {
+    margin-top: 20px;
+    min-height: 500px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    header {
+        padding: 10px 3%;
+    }
+    
+    .h-rightside {
+        gap: 20px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .hamburger{
+        display: flex;
+    }
+    
+    .h-rightside{
+        display: none;
+    }
+    
+    .image2{
+        display: none;
+    }
+    
+    .dropdown {
+        width: 130px;
+    }
+    
+    .options-h {
+        width: 180px;
+    }
+    
+    header {
+        justify-content: space-between;
+        padding: 10px 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    header {
+        height: 80px;
+        padding: 5px 15px;
+    }
+    
+    .h-leftside {
+        min-width: auto;
+        gap: 15px;
+    }
+    
+    .dropdown {
+        width: 120px;
+        height: 35px;
+        font-size: 14px;
+    }
+    
+    .dropdown p {
+        font-size: 12px;
+    }
+    
+    .options-h {
+        width: 160px;
+        padding: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .dropdown {
+        width: 100px;
+        padding: 6px 12px;
+    }
+    
+    .hamburger {
+        width: 35px;
+        height: 40px;
+    }
+    
+    .stick {
+        height: 2.5px;
+    }
+    
+    .hamburgertextx {
+        font-size: 11px;
+    }
+    
+    header {
+        padding: 5px 10px;
+    }
+}
+
+/* Utility Classes */
+.text-primary {
+    color: #006DE3 !important;
+}
+
+.bg-primary {
+    background-color: #006DE3 !important;
+}
+
+.btn-outline-primary {
+    border-color: #006DE3;
+    color: #006DE3;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+    background-color: #006DE3;
+    border-color: #006DE3;
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+a:focus,
+button:focus,
+.dropdown:focus {
+    outline: 2px solid #006DE3;
+    outline-offset: 2px;
+}
+
+/* Loading states */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barclays - A Quick Guide to Saving and Investing</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --barclays-blue: #00aeef;
+            --barclays-dark: #00395d;
+            --barclays-light: #e6f7ff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--barclays-blue) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 62, 98, 0.85), rgba(0, 62, 98, 0.9)), url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            color: var(--barclays-dark);
+            border-bottom: 2px solid var(--barclays-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 1.5rem;
+            height: 100%;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--barclays-blue);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .highlight-box {
+            background-color: var(--barclays-light);
+            border-left: 4px solid var(--barclays-blue);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .tax-info {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #6c757d;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: var(--barclays-blue);
+            text-decoration: underline;
+        }
+        
+        .related-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .related-card:hover {
+            border-color: var(--barclays-blue);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .important-info {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--barclays-blue);
+            font-weight: bold;
+            border-bottom: 3px solid var(--barclays-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-bank me-2"></i>BARCLAYS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Credit cards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Savings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ways to bank</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help and support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-4">A quick guide to saving and investing</h1>
+                    <p class="lead mb-4">How to decide what's right for you</p>
+                    <p>We've put together this quick guide to things you might want to consider to help you make the right decision for your financial future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Savings vs Investments -->
+        <section class="mb-5">
+            <h2 class="section-title">Savings or investments?</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card info-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Savings</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>With our savings products, we generate value related to the interest rate paid on your account.</p>
+                            <p>Instant access accounts give you access to your savings whenever you want, while fixed term accounts require you to lock away your savings for a set period. Fixed term accounts often offer higher rates of interest.</p>
+                            <p>The return is fixed and known in advance, so there's less uncertainty.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card info-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Investments</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Investing lets your money work harder and the potential returns are higher. But there is a risk you could get back less than you put in.</p>
+                            <p>Investments can offer the potential for greater growth over the long term compared to savings accounts, but their value can go down as well as up.</p>
+                            <p>They're generally better suited for longer-term goals (5 years or more).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row align-items-center mt-4">
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1554224154-26032ffc8dbe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Piggy bank and coins" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6">
+                    <div class="highlight-box">
+                        <h4>Which option is right for you?</h4>
+                        <p>The choice between saving and investing depends on your financial goals, time horizon, and attitude toward risk.</p>
+                        <p>Consider savings for short-term goals or emergency funds, and investments for long-term growth potential.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tax on Savings -->
+        <section class="mb-5">
+            <h2 class="section-title">Tax on savings</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <p>From 6 April 2016, most people can earn more than £1,000 in savings interest without paying tax.</p>
+                    
+                    <div class="tax-info">
+                        <h5><i class="bi bi-info-circle me-2"></i>Personal Savings Allowance</h5>
+                        <p>If you are a UK taxpayer, you will have a tax-free Personal Savings Allowance (PSA):</p>
+                        <ul>
+                            <li><strong>Basic rate taxpayers:</strong> £1,000</li>
+                            <li><strong>Higher rate taxpayers:</strong> £500</li>
+                            <li><strong>Additional rate taxpayers:</strong> £0</li>
+                        </ul>
+                        <p>Any interest you earn above your PSA will be subject to tax. It will be your responsibility to ensure that any tax due on interest payments is paid.</p>
+                    </div>
+                    
+                    <p>Please note that tax is calculated on the total interest you earn during a tax year, not just interest from Barclays.</p>
+                    <p>Please also note that tax liability on interest depends on the tax year in which it is paid, which may be different to the tax year(s) to which interest has accrued.</p>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <p class="mb-0"><strong>Tax reclaims:</strong> If you've paid tax on savings in a previous tax year and you think you shouldn't have, you'll need to complete an R40 form to claim it back.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Tax documents and calculator" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </section>
+
+        <!-- Thinking about investing -->
+        <section class="mb-5">
+            <h2 class="section-title">Thinking about investing?</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <p>Whether you're confident making your own decisions or you'd like guidance, we have a range of investment options to choose from.</p>
+                    
+                    <div class="alert alert-info mt-3">
+                        <h5><i class="bi bi-exclamation-triangle me-2"></i>Important information about investments</h5>
+                        <p class="mb-0">The value of investments can fall as well as rise and you could get back less than you invest. Past performance is not a reliable indicator of future results.</p>
+                    </div>
+                    
+                    <h4 class="mt-4">Want to know more?</h4>
+                    <p>We offer various investment options including ISAs, investment accounts, and managed portfolio services to help you get started with investing.</p>
+                    
+                    <div class="d-grid gap-2 d-md-flex mt-4">
+                        <button class="btn btn-primary me-md-2">Explore investment options</button>
+                        <button class="btn btn-outline-primary">Book an appointment</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Investment growth chart" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </section>
+
+        <!-- You may also be interested in -->
+        <section class="mb-5">
+            <h2 class="section-title">You may also be interested in</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="related-card p-4">
+                        <h4>Make money work for you</h4>
+                        <p>Discover ways to continue building your financial relationship with money, whatever your age or stage in life.</p>
+                        <a href="#" class="btn btn-outline-primary">Learn more</a>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="related-card p-4">
+                        <h4>Financial planning tools</h4>
+                        <p>Use our calculators and planning tools to help set financial goals and track your progress.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore tools</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Important information -->
+        <section class="mb-5">
+            <div class="important-info">
+                <h4 class="mb-3">Important information</h4>
+                <p>This article has been prepared by Barclays Bank PLC and is published for information purposes only. Barclays accepts no liability whatsoever for any direct or consequential losses arising from any use of the information contained herein.</p>
+                <p>The value of any investment can fall as well as rise and you could get back less than you invest. Tax treatment depends on your individual circumstances and may be subject to change in the future.</p>
+                <p>If you are in any doubt about the suitability of an investment, you should seek independent financial advice.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>Current accounts</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Everyday banking</a></li>
+                        <li><a href="#">Premier banking</a></li>
+                        <li><a href="#">Student accounts</a></li>
+                        <li><a href="#">Compare accounts</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Savings</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Cash ISAs</a></li>
+                        <li><a href="#">Savings accounts</a></li>
+                        <li><a href="#">Children's savings</a></li>
+                        <li><a href="#">Compare savings</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Help and support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Help and guidance</a></li>
+                        <li><a href="#">Report fraud or scam</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Important information</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p>Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+                    <p>Barclays Insurance Services Company Limited is authorised and regulated by the Financial Conduct Authority.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Registered in England. Registered No: 1026167.</p>
+                    <p>Registered office: 1 Churchill Place, London E14 5HP</p>
+                </div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-12 text-center">
+                    <p class="text-muted small">&copy; 2025 Barclays Bank UK PLC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

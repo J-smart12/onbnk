@@ -1,3 +1,814 @@
-<p>
-    wealth
-</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barclays Wealth Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Library for scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .top-header {
+            background-color: #6e7492;
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .top-header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+        
+        .top-header a:hover {
+            text-decoration: underline;
+        }
+        
+        .main-header {
+            padding: 15px 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo-container img {
+            height: 40px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+        
+        .header-actions a {
+            color: #333;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+        
+        /* Hamburger Menu Styles */
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger-menu span {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Mobile Sidebar */
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            height: 100%;
+            background-color: white;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .mobile-sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Premier Navigation Styles */
+        .nav-link {
+            color: #333;
+            text-decoration: none;
+            padding: 10px 0;
+            display: block;
+            border-bottom: 1px solid #eee;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #006DE3;
+        }
+
+        .dropdown-content {
+            display: none;
+            padding-left: 15px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 8px 0;
+            color: #555;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .dropdown-content a:hover {
+            color: #006DE3;
+        }
+
+        /* Your existing styles */
+        .section-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(../images/wealthheropicture.jpg);
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+            color: white;
+        }
+        .section-header h1 {
+            font-size: 2.8rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+        .services-section {
+            padding: 80px 0;
+        }
+        .service-card {
+            margin-bottom: 30px;
+            padding: 25px;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .service-card p {
+            color: #6c757d;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        .highlight-box {
+            background-color: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border-left: 4px solid #e74c3c;
+        }
+        .focus-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        .focus-card {
+            margin-bottom: 30px;
+        }
+        .focus-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .focus-card p {
+            color: #6c757d;
+        }
+        .blog-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .blog-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .blog-section p {
+            color: #6c757d;
+        }
+        .blog-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .rewards-section {
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        .rewards-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .rewards-section p {
+            color: #6c757d;
+        }
+        .connected-section {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        .connected-section p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        .callback-section {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        .callback-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .footer {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+        .footer h5 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #ecf0f1;
+        }
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        .footer ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer ul li a:hover {
+            color: #3498db;
+        }
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 30px;
+            margin-top: 40px;
+        }
+        .btn-custom {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            border: none;
+            transition: background-color 0.3s;
+        }
+        .btn-custom:hover {
+            background-color: #2980b9;
+        }
+        .checkbox-group {
+            margin: 25px 0;
+        }
+        .checkbox-group label {
+            margin-left: 10px;
+            color: #555;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2c3e50;
+        }
+        .relationship-img {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .stats-section {
+            background-color: #3498db;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .stat-item {
+            margin-bottom: 30px;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            font-size: 1.1rem;
+        }
+        .accountsxdiv h5,
+        .accountsxdivtwo h5,
+        .loans h5,
+        .creditcards h5,
+        .savings h5,
+        .investments h5,
+        .insurances h5,
+        .waytobanks h5,
+        .helpandsupports h5{
+        border-bottom: 1px solid rgba(0, 0, 0, 0.2); /* thin light line */
+        padding-bottom: 5px;  /* space between text and line */
+        margin-bottom: 10px;  /* space between line and links */
+        font-weight: 600;     /* slightly bold */
+        letter-spacing: 0.5px;
+        }
+        .accountsxdiv,
+        .accountsxdivtwo,
+        .loans,
+        .creditcards,
+        .savings,
+        .investments,
+        .insurances,
+        .waytobanks,
+        .helpandsupports{
+            display: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 992px) {
+            .top-header {
+                display: none;
+            }
+            
+            .header-actions .d-none {
+                display: none !important;
+            }
+            
+            .hamburger-menu {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <!-- Upper Header -->
+        <div class="top-header">
+            <div class="container">
+                <div class="d-flex justify-content-start p-2">
+                    <a href="/index.html">Personal Banking</a>
+                    <a href="./wealth.html"> Wealth Management</a>
+                    <a href="./corporate.html">Corporate</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Header -->
+        <div class="main-header">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <!-- Logo -->
+                    <div class="logo-container">
+                        <img src="../images/Eagle_RGB_Cyan_Large.svg" alt="Barclays Logo">
+                    </div>
+                    
+                    <!-- Header Actions -->
+                    <div class="header-actions">
+                        <a href="#" class="d-none d-md-inline btn text-light" style="background-color: rgb(3, 72, 151);"><i class="fas fa-user"></i> Log in</a>
+                        <a href="#" class="d-none d-md-inline"><i class="fas fa-search"></i></a>
+                        <div class="hamburger-menu">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar -->
+    <div class="overlay"></div>
+    <div class="mobile-sidebar">
+        <div class="sidebar-header">
+            <h5>Menu</h5>
+            <button class="close-sidebar">&times;</button>
+        </div>
+        
+        <!-- Premier Navigation Content -->
+        <div class="premier-navigation">
+            <a href="#" class="nav-link" data-menu="accounts">Premier Accounts</a>
+            <div class="dropdown-content" id="accounts-dropdown">
+                <a href="#">Current Accounts</a>
+                <a href="#">Savings Accounts</a>
+                <a href="#">Joint Accounts</a>
+                <a href="#">Account Benefits</a>
+            </div>
+            
+            <a href="#" class="nav-link" data-menu="mortgages">Premier Mortgages</a>
+            <div class="dropdown-content" id="mortgages-dropdown">
+                <a href="#">Buying a Home</a>
+                <a href="#">Remortgaging</a>
+                <a href="#">Mortgage Rates</a>
+                <a href="#">Mortgage Calculators</a>
+            </div>
+            
+            <a href="#" class="nav-link" data-menu="investment">Wealth Management</a>
+            <div class="dropdown-content" id="investment-dropdown">
+                <a href="#">Investment Planning</a>
+                <a href="#">Portfolio Management</a>
+                <a href="#">Retirement Planning</a>
+                <a href="#">Tax Planning</a>
+            </div>
+            
+            <a href="#" class="nav-link" data-menu="savings">Savings & Investments</a>
+            <div class="dropdown-content" id="savings-dropdown">
+                <a href="#">Savings Accounts</a>
+                <a href="#">ISAs</a>
+                <a href="#">Investment Funds</a>
+                <a href="#">Stocks & Shares</a>
+            </div>
+            
+            <a href="#" class="nav-link" data-menu="insurance">Insurance</a>
+            <div class="dropdown-content" id="insurance-dropdown">
+                <a href="#">Life Insurance</a>
+                <a href="#">Home Insurance</a>
+                <a href="#">Travel Insurance</a>
+                <a href="#">Health Insurance</a>
+            </div>
+            
+            <a href="#" class="nav-link" data-menu="loans">Loans & Credit</a>
+            <div class="dropdown-content" id="loans-dropdown">
+                <a href="#">Personal Loans</a>
+                <a href="#">Credit Cards</a>
+                <a href="#">Overdrafts</a>
+                <a href="#">Credit Score</a>
+            </div>
+            
+            <div class="mt-4">
+                <a href="#" class="btn btn-primary w-100 mb-2">Log in</a>
+                <a href="#" class="btn btn-outline-primary w-100">Find a Branch</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your existing content with AOS animations -->
+    <div class="section-header" data-aos="fade-up">
+        <div class="container">
+            <h1>Tailored Wealth Management</h1>
+            <h2>Wealth management solutions designed for you</h2>
+            <a href="#services" class="btn btn-custom btn-lg mt-3">Talk to us</a>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Wealth Management Solutions</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Wealth Planning</h3>
+                        <p>Comprehensive financial planning to secure your future and achieve your long-term goals with personalized strategies.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h3>Investments</h3>
+                        <p>Investment services to help you grow your wealth. We focus on the most important areas of growth and expansion in our operations.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3>Borrowing</h3>
+                        <p>Property finance, borrowing agents and investments are limiting industries with tailored solutions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3>Wealth Banking</h3>
+                        <p>Management finances have expired and there is no need to allow organizations to manage.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="highlight-box" data-aos="fade-up">
+                <p><i class="fas fa-exclamation-circle me-2"></i> The value of investments can fall as well as cash flow rates up to 5% from an ongoing financial crisis. Past performance is not indicative of future results.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section" data-aos="fade-up">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Years of Experience</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">$2.5B</div>
+                        <div class="stat-label">Assets Managed</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Happy Clients</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Customer Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Focus Section -->
+    <section class="focus-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Services Focused on You</h2>
+            <div class="row">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="focus-card">
+                        <div class="relationship-img" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <h3>Relationship Management</h3>
+                        <p>A dedicated relationship manager focused on your success. Taking care to achieve your knowledge and understanding of business and environment, planning and other decisions with personalized attention.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="blog-section">
+                        <div class="blog-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <h3>Investment Insights Blog</h3>
+                        <p>Interview with the board. This year has been established by the Board of Directors, who had undertaken a new business initiative to expand our market presence.</p>
+                        <p><strong>Our latest information resources across WN Teng.</strong></p>
+                        <a href="#" class="btn btn-custom mt-3">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-12" data-aos="fade-up">
+                    <div class="rewards-section">
+                        <h3>Backlogs Autos Rewards</h3>
+                        <p>Go ahead to the third-year end with our exclusive rewards program.</p>
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <ul>
+                                    <li>As we will continue to develop our business, we will continue to expand our business.</li>
+                                    <li>Since we continue to develop our business, we will continue to expand our business.</li>
+                                    <li>For the first time, we will continue to expand our business.</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul>
+                                    <li>By helping our employees work together, we will continue to expand our business.</li>
+                                    <li>Display and maintain daily returns for them with precision and accuracy.</li>
+                                    <li>Enhanced security measures for all transactions and data protection.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-custom">Learn About Rewards</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connected Section -->
+    <section class="connected-section" data-aos="fade-up">
+        <div class="container">
+            <h2 class="mb-4">Keeping You Connected to Your Wealth</h2>
+            <p>Besides the market follows age and we may change your wealth after we'll start home because we're in a lot more in life, even though we are. Our advanced digital platform ensures you're always connected to your financial portfolio with real-time updates and insights.</p>
+            <a href="#" class="btn btn-custom btn-lg mt-4">Access Your Portfolio</a>
+        </div>
+    </section>
+
+    <!-- Callback Section -->
+    <section class="callback-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Request a Call Back</h2>
+            <div class="callback-form" data-aos="fade-up" data-aos-delay="100">
+                <p class="text-center">To help us understand your needs and provide the right services, please fill out the form below and we'll contact you shortly.</p>
+                
+                <div class="mb-3">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter your name">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email Address</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter your email">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="mb-3">
+                    <label for="service" class="form-label">Service Interested In</label>
+                    <select class="form-select" id="service">
+                        <option selected>Select a service</option>
+                        <option value="wealth-planning">Wealth Planning</option>
+                        <option value="investments">Investments</option>
+                        <option value="borrowing">Borrowing</option>
+                        <option value="wealth-banking">Wealth Banking</option>
+                    </select>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="signup">
+                    <label for="signup">Sign up for our newsletter</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms">
+                    <label for="terms">I agree to the terms and conditions</label>
+                </div>
+                
+                <div class="d-flex gap-3 justify-content-center mt-4">
+                    <button class="btn btn-custom">Submit Request</button>
+                    <button class="btn btn-outline-secondary">Clear Form</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <h5>Payment Information</h5>
+                    <ul>
+                        <li><a href="#">Terms and Conditions</a></li>
+                        <li><a href="#">Rating Terms</a></li>
+                        <li><a href="#">Status of Visa</a></li>
+                        <li><a href="#">What is a Multi-Board?</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="150">
+                    <h5>Expenditure Meeting</h5>
+                    <ul>
+                        <li><a href="#">Disclosure</a></li>
+                        <li><a href="#">Current Statement</a></li>
+                        <li><a href="#">Signature for Signature</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <h5>Accessibility</h5>
+                    <ul>
+                        <li><a href="#">Contact Policy</a></li>
+                        <li><a href="#">Privacy Notice</a></li>
+                        <li><a href="#">Control Over Data</a></li>
+                        <li><a href="#">Final and Presentation</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="250">
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook me-2"></i>For Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter me-2"></i>Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin me-2"></i>LinkedIn</a></li>
+                        <li><a href="#"><i class="fas fa-envelope me-2"></i>Email Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Initially the customer position and access to all other trusted brands that it is at the actual expense. We prioritize your financial security and growth.</p>
+                <p>Looking back to a company team, some developments were underway to support financial statements and how it changes. Looking back to a team of the United States Bank of America, we have begun to support the UK's largest public key industries.</p>
+                <p><strong>Recent research has focused on the use of products and services to improve the quality of products and services.</strong></p>
+                <p><strong>Further research has also focused on the use of product and services to improve the quality of products and services.</strong></p>
+                <p><strong>Further research has also focused on the use of products and services to improve the quality of products and services.</strong></p>
+                
+                <div class="mt-4 text-center">
+                    <p>&copy; 2023 Tailored Wealth Management. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Hamburger Menu Functionality
+        const hamburgerMenu = document.querySelector('.hamburger-menu');
+        const mobileSidebar = document.querySelector('.mobile-sidebar');
+        const overlay = document.querySelector('.overlay');
+        const closeSidebar = document.querySelector('.close-sidebar');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        hamburgerMenu.addEventListener('click', () => {
+            mobileSidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        closeSidebar.addEventListener('click', () => {
+            mobileSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        overlay.addEventListener('click', () => {
+            mobileSidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Dropdown functionality for mobile sidebar
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const menu = link.getAttribute('data-menu');
+                const dropdown = document.getElementById(`${menu}-dropdown`);
+                
+                if (dropdown) {
+                    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

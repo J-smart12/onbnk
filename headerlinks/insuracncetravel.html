@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Insurance - Barclays</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: rgb(3, 3, 84);
+            --barclays-light-blue: rgb(229, 248, 255);
+            --barclays-dark-blue: rgb(0, 64, 87);
+            --travel-teal: #008080;
+            --travel-orange: #FF6B35;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--barclays-blue);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--travel-teal) 0%, var(--barclays-blue) 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 60px;
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-light {
+            background-color: #f8f9fa;
+        }
+        
+        .section-alt {
+            background-color: #fff8f0;
+        }
+        
+        .section-title {
+            color: var(--barclays-blue);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .subsection-title {
+            color: var(--barclays-blue);
+            margin: 40px 0 20px 0;
+            font-weight: 600;
+        }
+        
+        .travel-subtitle {
+            color: var(--travel-teal);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            border-left: 5px solid var(--travel-orange);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: white;
+            color: var(--barclays-blue);
+            border-bottom: 2px solid var(--travel-teal);
+            padding: 25px;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--travel-orange);
+            margin-right: 15px;
+            margin-top: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid var(--travel-teal);
+        }
+        
+        .step-number {
+            background-color: var(--travel-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border-top: 4px solid var(--travel-teal);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--travel-teal);
+            margin-bottom: 20px;
+        }
+        
+        .table-responsive {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table th {
+            background-color: var(--travel-teal);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+        
+        .table td {
+            padding: 20px;
+            vertical-align: middle;
+            text-align: center;
+        }
+        
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(0, 128, 128, 0.05);
+        }
+        
+        .avios-section {
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b35 100%);
+            color: #333;
+            padding: 60px 0;
+            border-radius: 20px;
+            margin: 60px 0;
+        }
+        
+        .btn-primary {
+            background-color: var(--travel-teal);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--barclays-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--travel-teal);
+            color: var(--travel-teal);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            background: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--travel-teal);
+            color: white;
+        }
+        
+        .info-box {
+            background-color: var(--barclays-light-blue);
+            border-left: 5px solid var(--barclays-blue);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px 0;
+        }
+        
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h5 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .travel-highlight {
+            background: linear-gradient(120deg, var(--travel-orange) 0%, var(--travel-teal) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+                margin-bottom: 40px;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+            
+            .benefit-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .avios-section {
+                padding: 40px 20px;
+                margin: 40px 0;
+            }
+            
+            .table-responsive {
+                margin: 0 -15px;
+                border-radius: 0;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .section {
+                padding: 30px 0;
+            }
+            
+            .step-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="../images/apple-touch-icon-120x120.png" alt="Barclays" style="filter: brightness(0) invert(1);">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">How to plan your holiday</h1>
+                    <h2 class="h3 mb-4">The for travel</h2>
+                    <p class="lead mb-4"><strong>Pennsylvania Highway 10 (Kansas)</strong><br>
+                    We have a total of more to get your morning time online.</p>
+                    <p class="mb-4">From setting up a holiday, arriving at the running place in America and meeting with our new friends, we are able to make your money donated, want to see its better customers and a healthier.</p>
+                    <p class="mb-4">Are you a Chief Holiday Officer, Hammersmith or Pineapple Shipping owner?<br>
+                    What partnership is it different over holiday planning cycle?</p>
+                    <button class="btn btn-light btn-lg me-3">Start Planning</button>
+                    <button class="btn btn-outline-light btn-lg">Get Travel Cover</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Call Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Take our travel call!</h2>
+            
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4 class="travel-subtitle">Get ready</h4>
+                        <p>More your travel phone and works out home to stay for them.</p>
+                        <ul class="feature-list">
+                            <li>
+                                <i class="fas fa-phone-alt"></i>
+                                <div>Take our travel visit!</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-user-md"></i>
+                                <div>Dr. Dr. Jennifer</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4 class="travel-subtitle">Become Aims named!!!</h4>
+                        <p>Could a celebration be saved for me?</p>
+                        <h4 class="travel-subtitle mt-4">Get text</h4>
+                        <p>You can take over for a little bit as an alcoholic on using tea special.</p>
+                        <ul class="feature-list">
+                            <li>
+                                <i class="fas fa-umbrella-beach"></i>
+                                <div>Take our travel cover!</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-globe"></i>
+                                <div>Use our own tea special website!</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-laptop"></i>
+                                <div>Online hosting experience!</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>See someone else our destination!</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4 class="travel-subtitle">Go</h4>
+                        <p>Look after your shopping operating overseas.</p>
+                        <ul class="feature-list">
+                            <li>
+                                <i class="fas fa-cocktail"></i>
+                                <div>Have a drink card down!</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-credit-card"></i>
+                                <div>Make a credit card down!</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <div>Contact your email to us up</div>
+                            </li>
+                            <li>
+                                <i class="fas fa-newspaper"></i>
+                                <div>Contact the New Yorker</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Cover Section -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Travel cover that suits you</h2>
+            <p class="lead text-center mb-5">Get newsletter, which by-person with our travel guide – Huntington's White Elite Day Team – featured over $250.5 Gp, and full-time touring where artists talk online or breakdown Cover Price.</p>
+            
+            <div class="benefit-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-passport"></i>
+                    </div>
+                    <h4>Go cookies with our travel wallet</h4>
+                    <p>You can buy a new tool (a donation to the Bending app)™ for a good time to enjoy regular daily work and offer free reservations and assistance.</p>
+                    <p>And I'll never manage all of this until if you opt to stay too strong to handle it.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4>Using your cards abroad</h4>
+                    <p>I'm stuck to a test record trying for buying and making an extra choice back OK, paying off the same value as needed from fans.</p>
+                    <ul class="feature-list mt-3">
+                        <li>
+                            <i class="fas fa-cocktail"></i>
+                            <div>Have a drink card down!</div>
+                        </li>
+                        <li>
+                            <i class="fas fa-credit-card"></i>
+                            <div>Have a credit card down!</div>
+                        </li>
+                        <li>
+                            <i class="fas fa-shopping-cart"></i>
+                            <div>Buy Another customer!</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-car-battery"></i>
+                    </div>
+                    <h4>Go to travel and breakdown insurance</h4>
+                    <p>Termination coverage for all your travel needs with comprehensive protection.</p>
+                    <button class="btn btn-primary mt-3">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avios Section -->
+    <section class="avios-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="mb-4">Enjoy flights, hotels and more with Avios</h2>
+                    <p class="mb-4">This is not a holiday retail for another thorough period.<br>
+                    Avios is the newest technology of the British Mining Club®. We can bring our Avios on a range of benefits based on recent flights, within upgrades, hotel storage, car hire and travel.</p>
+                    <p class="mb-4">Desired from you on several Avios requests with Bending Card fees, regardless why you will donate for two new prior uses.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">Bending Avios (Australia)</div>
+                                <div class="card-body">
+                                    <p>Comprehensive Avios benefits for Australian travelers with exclusive offers.</p>
+                                    <button class="btn btn-primary">Explore Avios</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">Bendingcard Total Avios</div>
+                                <div class="card-body">
+                                    <p>Total Avios solution with maximum benefits and travel rewards.</p>
+                                    <button class="btn btn-primary">Get Total Avios</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Information -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Important information</h2>
+            
+            <div class="info-box">
+                <p><strong>1.</strong> You can set up a Bending Avios Terminal in your 4 Premium Bending conference or live a Western current account online – you'd need to navigate the the Bending app and live a home during a Club Association. There is a £12 monthsly fee savings issue based on €16.00 each. Each lawsuit is not guaranteed for any payment related to Avios when it is possible to apply. However, the Bending App provides costs over £3. You can join Avios in Bending in your live an increase of £15.00 or £20.00 to add a savings or investments option. This may be:</p>
+                
+                <p><strong>2.</strong> You want to be 14 or over to access to key products or services using the app. <strong>Tick away International</strong></p>
+                
+                <p><strong>3.</strong> Mr. Tick and eligibility criteria apply – such age rates may vary.</p>
+                
+                <p><strong>4.</strong> When you only find your Bending card in Australia, you can use links to cover multiple Avios during a Club membership and will set out qualifying. These will benefit the Avios you select online during an Birthday Month to do because you continue to buy one who gives him a premium to provide benefits and for living more. That is what they recommend enrollment of the British Mining Club or on how the British Mining address applies before you apply.</p>
+            </div>
+            
+            <div class="table-responsive mt-5">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Our products</th>
+                            <th>Help</th>
+                            <th>Site Information</th>
+                            <th>Photos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Current accounts</td>
+                            <td>Links 0.000+</td>
+                            <td>Investment Information</td>
+                            <td>Final Interiors</td>
+                        </tr>
+                        <tr>
+                            <td>Savings</td>
+                            <td>Donor accounts</td>
+                            <td>Accessories</td>
+                            <td>Services advice</td>
+                        </tr>
+                        <tr>
+                            <td>Latest</td>
+                            <td>Service Products & Assets</td>
+                            <td>Draincoverable</td>
+                            <td>Customs</td>
+                        </tr>
+                        <tr>
+                            <td>Resources</td>
+                            <td>Resources and other options</td>
+                            <td>Cash inventory</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Resources</td>
+                            <td>Access to assets</td>
+                            <td>Accounts</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Credit account</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="info-box mb-5">
+                <h4 class="travel-highlight">Overused the funding way</h4>
+                <p class="mb-2">Bending Bank UK PLC and Bending is the PLC as a site in Australia by the Financial and Regulatory Authority and regulated by the Financial Conduct Authority and the Financial Regulation Authority.</p>
+                <p class="mb-2">Bending Insurance Services Company Limited and Bending Investment Solutions Limited as a site in Australia and regulated by the Financial Conduct Authority.</p>
+                <p class="mb-0">Registered office for all: 1 Churchill Place, London E1 5PP</p>
+            </div>
+            
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h5>Travel Insurance</h5>
+                    <ul>
+                        <li><a href="#">Single Trip Cover</a></li>
+                        <li><a href="#">Annual Multi-Trip</a></li>
+                        <li><a href="#">Backpacker Insurance</a></li>
+                        <li><a href="#">Winter Sports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Travel Services</h5>
+                    <ul>
+                        <li><a href="#">Flight Booking</a></li>
+                        <li><a href="#">Hotel Reservations</a></li>
+                        <li><a href="#">Car Hire</a></li>
+                        <li><a href="#">Travel Money</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Help & Support</h5>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Travel Advice</a></li>
+                        <li><a href="#">Emergency Assistance</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Policy Documents</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Barclays Bank UK PLC. All rights reserved.</p>
+                <p>Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Loans - Barclays</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: #00AEEF;
+            --barclays-dark: #1E1E1E;
+            --barclays-light: #F5F5F5;
+            --barclays-green: #28a745;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--barclays-blue) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--barclays-blue) 0%, #0066A1 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+        
+        .loan-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            transition: transform 0.3s;
+            height: 100%;
+            border: none;
+        }
+        
+        .loan-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .loan-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--barclays-blue);
+        }
+        
+        .apr-badge {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary {
+            color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .section-title {
+            border-bottom: 2px solid var(--barclays-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .help-card {
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-option {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            height: 100%;
+        }
+        
+        .contact-option:hover {
+            border-color: var(--barclays-blue);
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ccc, transparent);
+            margin: 2rem 0;
+        }
+        
+        .loan-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .app-badge {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .info-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Accounts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Credit Cards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Savings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ways to Bank</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help & Support</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="nav-link me-3">Contact us</a>
+                    <a href="#" class="nav-link me-3">Find Barclays</a>
+                    <a href="#" class="nav-link"><i class="fas fa-search"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold">LOANS</h1>
+                    <h2 class="mb-4">Compare our loans</h2>
+                    <p class="lead">Focus on the future with a personal loan</p>
+                    <p>Get your loan rate before you apply, without it affecting your credit score. Subject to application, financial circumstances and borrowing history.</p>
+                    <button class="btn btn-light btn-lg">Try our loans calculator</button>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Personal Loan" class="img-fluid rounded shadow loan-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Loan Features Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h2 class="section-title">Find a loan to suit your needs</h2>
+                <p class="lead">When it comes to putting your plans into action, it's personal. And with a personalised loan potentially just a few clicks away, getting things moving could be simpler than you think.</p>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
+                    <h5>Personal price quote — with no credit footprint</h5>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <i class="fas fa-mobile-alt fa-2x text-primary mb-3"></i>
+                    <h5>Apply in Online Banking or the Barclays app — most people apply in less than 10 minutes</h5>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="feature-card text-center">
+                    <i class="fas fa-bolt fa-2x text-primary mb-3"></i>
+                    <h5>Get quick access to your money if we approve your loan</h5>
+                </div>
+            </div>
+        </div>
+
+        <!-- APR Section -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <div class="apr-badge">
+                    Representative APR (variable) 6.4% APR
+                </div>
+                <h3 class="mt-3">Representative example</h3>
+                <p class="lead">Most accepted customers get our representative rate on loans of £7,500-£15,000 over 2-5 years</p>
+                <p class="text-muted">(Your rate may differ) Subject to application, financial circumstances and borrowing history.</p>
+                <div class="info-box mt-4">
+                    <p class="mb-0">The approval of your application depends on your financial circumstances and borrowing history, so do the terms you may be offered. The interest rates may differ from those shown.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Borrowing Options Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h2 class="section-title">Borrowing to suit you</h2>
+                <p>Whether you'd like a loan to consolidate debts or buy something special, we've got lending options to suit you. Subject to application, financial circumstances and borrowing history.</p>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="loan-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="loan-image" alt="Car Loan">
+                    <div class="card-body">
+                        <div class="loan-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h4 class="card-title">Need a new car?</h4>
+                        <p class="card-text">Having the money in your pocket could help you get a better deal.</p>
+                        <a href="#" class="btn btn-outline-primary">Get a car loan</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="loan-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="loan-image" alt="Holiday Loan">
+                    <div class="card-body">
+                        <div class="loan-icon">
+                            <i class="fas fa-umbrella-beach"></i>
+                        </div>
+                        <h4 class="card-title">Holiday loans</h4>
+                        <p class="card-text">A holiday loan is when you take out a personal loan to cover the cost of your next break, so you don't have to worry about paying for your trip all at once.</p>
+                        <a href="#" class="btn btn-outline-primary">Pay for your holiday</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="loan-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="loan-image" alt="Wedding Loan">
+                    <div class="card-body">
+                        <div class="loan-icon">
+                            <i class="fas fa-ring"></i>
+                        </div>
+                        <h4 class="card-title">Wedding loans</h4>
+                        <p class="card-text">A wedding loan means you can pay your wedding costs in one go, giving you peace of mind that everything's covered for your special day.</p>
+                        <a href="#" class="btn btn-outline-primary">Pay for your perfect day</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="loan-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="loan-image" alt="Home Improvement Loan">
+                    <div class="card-body">
+                        <div class="loan-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4 class="card-title">Home improvement loan</h4>
+                        <p class="card-text">Get more from your home — whether it's a brand new bathroom or sprucing up your lounge.</p>
+                        <a href="#" class="btn btn-outline-primary">Improve your home</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="loan-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1548340747-4768e0c75ad2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="loan-image" alt="Debt Consolidation">
+                    <div class="card-body">
+                        <div class="loan-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h4 class="card-title">How to consolidate your debt</h4>
+                        <p class="card-text">Consolidating could help you take control of your money — you'll have all your debts in one place, with one fixed monthly payment.</p>
+                        <a href="#" class="btn btn-outline-primary">Consolidate your debt</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="loan-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1548340747-4768e0c75ad2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="loan-image" alt="Greener Home Loan">
+                    <div class="card-body">
+                        <div class="loan-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4 class="card-title">Making energy-efficient improvements to your home?</h4>
+                        <p class="card-text">Take out a personal loan to invest in energy-efficient improvements to your home - and you could get up to £250 cashback.</p>
+                        <p class="small text-muted">6.4% APR Representative on loans of £7,500 - £15,000 over 2-5 years</p>
+                        <a href="#" class="btn btn-outline-primary">Greener Home Loan</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Other Borrowing Options -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="help-card">
+                    <h4>Top-up loan</h4>
+                    <p>Need to borrow a little more? You might be able to top up or get an extra loan. You'll need to have had your loan with us for at least three months.</p>
+                    <p class="small text-muted">All loans are subject to your financial circumstances and borrowing history at the time you apply.</p>
+                    <a href="#" class="btn btn-outline-primary">Top up your borrowing</a>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="help-card">
+                    <h4>Other ways to borrow</h4>
+                    <p>There might be other ways to borrow that are better for you than a loan, depending on your needs.</p>
+                    <a href="#" class="btn btn-outline-primary">Borrowing options</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Help Guides Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h2 class="section-title">Looking for some help?</h2>
+                <p>Whether you're wondering if you can get a loan or how to get out of debt, our guides are here to help.</p>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="help-card text-center h-100">
+                    <i class="fas fa-chart-line fa-2x text-primary mb-3"></i>
+                    <h5>What is a credit rating?</h5>
+                    <p>Find out what a credit rating is, why it's so important, and how you can improve yours.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">About credit ratings</a>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="help-card text-center h-100">
+                    <i class="fas fa-exclamation-triangle fa-2x text-primary mb-3"></i>
+                    <h5>Worried about money?</h5>
+                    <p>Get practical support to help you tackle your money problems and change the way you spend.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Manage your money</a>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="help-card text-center h-100">
+                    <i class="fas fa-hands-helping fa-2x text-primary mb-3"></i>
+                    <h5>Barclays Money Mentors</h5>
+                    <p>Barclays Money Mentors can guide you through the best options for you.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Explore Money Mentors</a>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="help-card text-center h-100">
+                    <i class="fas fa-percentage fa-2x text-primary mb-3"></i>
+                    <h5>What's an APR?</h5>
+                    <p>We explain what APR means, and clear up the difference between representative and personal APR.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">APR explained</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Get Help Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h2 class="section-title">Get help or contact us</h2>
+                <p>Choose the best option to suit your needs. Or explore other ways to get help.</p>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="contact-option">
+                    <i class="fas fa-comments fa-2x text-primary mb-3"></i>
+                    <h5>Send us a message</h5>
+                    <p>Check to see if you're eligible to apply for a loan in Online Banking or your app now.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="contact-option">
+                    <i class="fas fa-phone fa-2x text-primary mb-3"></i>
+                    <h5>Call us</h5>
+                    <p>If you have any questions, you can speak to a lending specialist on</p>
+                    <p class="fw-bold">0345 734 5345</p>
+                    <p class="small text-muted">Monday to Saturday 8am-9pm, bank holidays 8am-6pm</p>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="contact-option">
+                    <i class="fas fa-mobile-alt fa-2x text-primary mb-3"></i>
+                    <h5>Get the Barclays app</h5>
+                    <p>Join the 10 million Barclays app customers. If the account's just for you and you're over 18, you can use our app.</p>
+                    <div class="d-flex justify-content-center mt-3">
+                        <a href="#" class="me-2">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/1200px-Download_on_the_App_Store_Badge.svg.png" alt="App Store" class="app-badge">
+                        </a>
+                        <a href="#">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/2560px-Google_Play_Store_badge_EN.svg.png" alt="Google Play" class="app-badge">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-3 mb-4">
+                <div class="contact-option">
+                    <i class="fas fa-map-marker-alt fa-2x text-primary mb-3"></i>
+                    <h5>Visit us in person</h5>
+                    <p>We're on hand if you'd like to discuss your options in person. You can find your nearest branch and opening times here.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Find your Barclays Local</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Information -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-info-circle me-2"></i>Important information</h5>
+                    <p class="mb-2">You need to be registered for Online Banking or the Barclays app. It usually takes less than 10 minutes to apply, but if you're not registered it will take longer.</p>
+                    <p class="mb-2">If you apply online and your application is approved, you'll usually get your money straight away (within a few minutes).</p>
+                    <p class="mb-0">The rate you're offered may differ from the Representative APR shown and will be based on your personal circumstances, the loan amount and the repayment term.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Our products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Current accounts</a></li>
+                        <li><a href="#">Loans</a></li>
+                        <li><a href="#">Mortgages</a></li>
+                        <li><a href="#">Insurance</a></li>
+                        <li><a href="#">Credit cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Help</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Help & FAQs</a></li>
+                        <li><a href="#">Report fraud or a scam</a></li>
+                        <li><a href="#">Report card lost or stolen</a></li>
+                        <li><a href="#">Access to cash</a></li>
+                        <li><a href="#">Money worries</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Site information</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Important information</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Find us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Find Barclays</a></li>
+                        <li><a href="#">Service status</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                    <div class="mt-3">
+                        <a href="#" class="btn btn-outline-light">
+                            <i class="fab fa-apple me-2"></i> Download the Barclays app
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-8">
+                    <p class="small mb-2">Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+                    <p class="small mb-2">Barclays Insurance Services Company Limited and Barclays Investment Solutions Limited are each authorised and regulated by the Financial Conduct Authority.</p>
+                    <p class="small">Registered office for all: 1 Churchill Place, London E14 5HP</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex justify-content-md-end mt-3 mt-md-0">
+                        <div class="text-center">
+                            <p class="small mb-2">Protected by</p>
+                            <div class="d-flex">
+                                <span class="badge bg-light text-dark me-2">KITEMARK™</span>
+                                <span class="badge bg-light text-dark">CERTIFIED PLUS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-12">
+                    <p class="small mb-0">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms & Conditions</a>
+                        <a href="#" class="me-3">Cookie Policy</a>
+                        <a href="#" class="me-3">Accessibility</a>
+                        <a href="#">Security</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

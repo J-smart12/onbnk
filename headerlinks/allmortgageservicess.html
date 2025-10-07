@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barclays Mortgage Options</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: #00AEEF;
+            --barclays-dark: #1E1E1E;
+            --barclays-light: #F5F5F5;
+            --barclays-green: #28a745;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--barclays-blue) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--barclays-blue) 0%, #0066A1 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+        
+        .mortgage-option-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            transition: transform 0.3s;
+            height: 100%;
+            border: none;
+        }
+        
+        .mortgage-option-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .option-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .guide-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--barclays-blue);
+            height: 100%;
+        }
+        
+        .help-section {
+            background-color: #e8f4fd;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary {
+            color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .section-title {
+            border-bottom: 2px solid var(--barclays-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .contact-option {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            height: 100%;
+        }
+        
+        .contact-option:hover {
+            border-color: var(--barclays-blue);
+        }
+        
+        .phone-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--barclays-blue);
+        }
+        
+        .app-feature {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .app-icon {
+            font-size: 3rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ccc, transparent);
+            margin: 2rem 0;
+        }
+        
+        .property-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .info-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-university me-2"></i>BARCLAYS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help & Support</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="btn btn-outline-primary me-2">Log in</a>
+                    <a href="#" class="btn btn-primary">Get a mortgage</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-4 fw-bold">Barclays mortgage options</h1>
+                    <p class="lead">Find the right mortgage for your property journey</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Modern Home" class="img-fluid rounded shadow property-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Your Mortgage Options Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h2 class="section-title">Your mortgage options</h2>
+            </div>
+            
+            <!-- Remortgage Option -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="mortgage-option-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02c11a845d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="property-image" alt="Remortgage">
+                    <div class="card-body">
+                        <div class="option-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h4 class="card-title">Remortgage with us</h4>
+                        <p class="card-text">Explore our competitive remortgage options to potentially lower your monthly payments or release equity from your property.</p>
+                        <a href="#" class="btn btn-outline-primary">Explore remortgage options</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- First-time Buyer Option -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="mortgage-option-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="property-image" alt="First-time Buyer">
+                    <div class="card-body">
+                        <div class="option-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h4 class="card-title">First-time home buyers</h4>
+                        <p class="card-text">Specialist mortgages and support designed specifically for those buying their first home, with guidance every step of the way.</p>
+                        <a href="#" class="btn btn-outline-primary">First-time buyer help</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Buy-to-Let Option -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="mortgage-option-card card h-100">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="property-image" alt="Buy-to-Let">
+                    <div class="card-body">
+                        <div class="option-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h4 class="card-title">Buy-to-let mortgages</h4>
+                        <p class="card-text">Mortgage solutions for property investors looking to purchase rental properties, with competitive rates for landlords.</p>
+                        <a href="#" class="btn btn-outline-primary">View buy-to-let options</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Need Help Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="help-section">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Need help with your mortgage?</h3>
+                            <p class="mb-0">Our mortgage advisors are here to help you understand your options and find the right mortgage solution for your circumstances.</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <a href="#" class="btn btn-primary btn-lg">Get mortgage advice</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- How to Get Started Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h2 class="section-title">How to get started</h2>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="guide-card">
+                    <h5>Find out what you can afford</h5>
+                    <p class="fw-bold">Get a Decision in Principle (DIP)</p>
+                    <p>Check how much you could borrow without affecting your credit score. A Decision in Principle gives you an indication of what lenders might offer you.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Get Decision in Principle</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="guide-card">
+                    <h5>Manage your mortgage online</h5>
+                    <p>Access your mortgage account anytime through our online portal. Make payments, check your balance, and manage your mortgage details securely.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Manage mortgage online</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="guide-card">
+                    <h5>Start your application</h5>
+                    <p>Begin your mortgage application with our straightforward online process. Our step-by-step guide makes it easy to apply for your mortgage.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Start application</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Advice for First-time Buyers -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="info-box">
+                    <h4><i class="fas fa-lightbulb me-2"></i>Advice for first-time buyers</h4>
+                    <p class="mb-0">Buying your first home can feel overwhelming. Our dedicated first-time buyer guides and mortgage advisors are here to help you through the process, from saving for a deposit to completing on your new home.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Guides to Help Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h2 class="section-title">Guides to help</h2>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="guide-card">
+                    <h5>Energy at home</h5>
+                    <p>Learn how to make your home more energy efficient and potentially reduce your bills. Discover grants and schemes that could help improve your property's energy rating.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Read energy guide</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="guide-card">
+                    <h5>Remortgage guides</h5>
+                    <p>Everything you need to know about remortgaging, from when to consider it to how to find the best deal for your circumstances.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">View remortgage guides</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="guide-card">
+                    <h5>How to buy to let</h5>
+                    <p>A comprehensive guide to becoming a landlord, covering everything from property selection to legal responsibilities and tax considerations.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">Read buy-to-let guide</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="guide-card">
+                    <h5>How to get your first mortgage</h5>
+                    <p>Step-by-step guidance for first-time buyers, from saving for a deposit to completing the purchase of your first home.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">First mortgage guide</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Contact Options -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="contact-option">
+                    <i class="fas fa-comments fa-3x text-primary mb-3"></i>
+                    <h4>Chat to us online</h4>
+                    <p>Get quick answers to your mortgage questions through our secure online chat service. Available during business hours.</p>
+                    <a href="#" class="btn btn-outline-primary">Start online chat</a>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="contact-option">
+                    <i class="fas fa-phone fa-3x text-primary mb-3"></i>
+                    <h4>Call us on</h4>
+                    <div class="phone-number mt-3">0333 202 7580</div>
+                    <p class="text-muted">Monday to Friday, 8am-6pm</p>
+                    <p>Speak directly with one of our mortgage specialists for personalized advice and support.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barclays App Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="help-section">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Join the 12 million Barclays app customers</h3>
+                            <p>Manage your mortgage on the go with our award-winning app. Check your balance, make payments, and get mortgage support wherever you are.</p>
+                            <div class="d-flex mt-4">
+                                <a href="#" class="me-3">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/1200px-Download_on_the_App_Store_Badge.svg.png" alt="App Store" style="height: 40px;">
+                                </a>
+                                <a href="#">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/2560px-Google_Play_Store_badge_EN.svg.png" alt="Google Play" style="height: 40px;">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Barclays App" class="img-fluid rounded shadow">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Features -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="app-feature">
+                    <div class="app-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h5>Secure banking</h5>
+                    <p>Bank with confidence using our secure app with biometric authentication and encryption.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="app-feature">
+                    <div class="app-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h5>Instant notifications</h5>
+                    <p>Get real-time alerts about your mortgage payments and account activity.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="app-feature">
+                    <div class="app-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h5>Manage your mortgage</h5>
+                    <p>Make payments, check your balance, and manage your mortgage details on the go.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Important Information -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="alert alert-warning">
+                    <h5><i class="fas fa-exclamation-triangle me-2"></i>Important information</h5>
+                    <p class="mb-2">Your home may be repossessed if you do not keep up repayments on your mortgage.</p>
+                    <p class="mb-0">Mortgage applications are subject to status and lending criteria. The information provided is for guidance purposes only and does not constitute financial advice.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Our products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Current Accounts</a></li>
+                        <li><a href="#">Mortgages</a></li>
+                        <li><a href="#">Savings</a></li>
+                        <li><a href="#">Credit Cards</a></li>
+                        <li><a href="#">Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Help</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Help & FAQs</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Security Centre</a></li>
+                        <li><a href="#">Branch locator</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Site Information</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Find us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Branch locator</a></li>
+                        <li><a href="#">Service status</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">About us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-8">
+                    <p class="small mb-2">Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+                    <p class="small mb-2">Your home may be repossessed if you do not keep up repayments on your mortgage.</p>
+                    <p class="small">Registered office for all: 1 Churchill Place, London E14 5HP</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex justify-content-md-end mt-3 mt-md-0">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-12">
+                    <p class="small mb-0">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms & Conditions</a>
+                        <a href="#" class="me-3">Cookie Policy</a>
+                        <a href="#" class="me-3">Accessibility</a>
+                        <a href="#">Security</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment ISA | Barclays</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --barclays-blue: #00aeef;
+            --barclays-navy: #003c64;
+            --barclays-dark: #1d1d1d;
+            --barclays-light: #f5f7fa;
+            --barclays-green: #00a650;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-custom {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--barclays-blue) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--barclays-dark) !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--barclays-blue) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 60, 100, 0.85), rgba(0, 60, 100, 0.85)), 
+                        url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--barclays-blue);
+            color: var(--barclays-navy);
+        }
+        
+        .feature-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-box {
+            background-color: var(--barclays-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .benefit-icon {
+            font-size: 1.5rem;
+            color: var(--barclays-green);
+            margin-right: 10px;
+        }
+        
+        .btn-barclays {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+        
+        .btn-barclays:hover {
+            background-color: var(--barclays-navy);
+            color: white;
+        }
+        
+        .btn-outline-barclays {
+            border: 2px solid var(--barclays-blue);
+            color: var(--barclays-blue);
+            background-color: transparent;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+        
+        .btn-outline-barclays:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .testimonial {
+            background-color: var(--barclays-light);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .testimonial:before {
+            content: """;
+            font-size: 4rem;
+            color: var(--barclays-blue);
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.2;
+        }
+        
+        .award-badge {
+            background-color: var(--barclays-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .comparison-table th {
+            background-color: var(--barclays-light);
+            font-weight: 600;
+            width: 25%;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(0, 174, 239, 0.05);
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .content-image {
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-image img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .warning-box {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0;
+            }
+            
+            .display-4 {
+                font-size: 2rem;
+            }
+            
+            .comparison-table th, .comparison-table td {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            Investing
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Stocks & Shares ISA</a></li>
+                            <li><a class="dropdown-item" href="#">Investment Accounts</a></li>
+                            <li><a class="dropdown-item" href="#">Funds</a></li>
+                            <li><a class="dropdown-item" href="#">Shares</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-telephone"></i> Contact us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-geo-alt"></i> Find Barclays</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Investment ISA</h1>
+                    <p class="lead">Tax-efficient, simple and low-cost investing</p>
+                    <p>Grow your savings tax-efficiently with up to £20,000 per tax year. Our Investment (Stocks and Shares) ISA is simple to use and you can withdraw your cash at any time.</p>
+                    
+                    <div class="warning-box">
+                        <p class="mb-0"><strong>Capital at risk.</strong> Tax rules may change.</p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-light me-3">Log in to apply</a>
+                        <a href="#" class="btn btn-outline-light">No account? Apply here</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Investment Growth" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- What is an Investment ISA -->
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="section-title">What is an Investment (Stocks and Shares) ISA?</h2>
+                    <p>An Investment ISA (Stocks and Shares ISA) is a tax-efficient account meaning you don't pay UK income or capital gains tax on any returns you make. It's a flexible way to grow your money, allowing you to invest in shares, exchange traded funds (ETFs), funds, bonds and more.</p>
+                    
+                    <div class="benefit-box">
+                        <p class="mb-0"><i class="bi bi-graph-up-arrow benefit-icon"></i> <strong>Investments could also provide higher returns than cash over the long term.</strong></p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Investment Chart" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Key Benefits -->
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="bi bi-percent"></i>
+                        </div>
+                        <h4>Tax-efficient Investment</h4>
+                        <p>You don't pay UK income tax or capital gains tax on any returns you make from your investments in a Stocks and Shares ISA.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h4>Trusted by millions</h4>
+                        <p>Our Stocks and Shares ISA has been helping customers since 2008 with the aim to grow your money tax-free.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="bi bi-arrow-left-right"></i>
+                        </div>
+                        <h4>Flexible withdrawals</h4>
+                        <p>You can withdraw cash at any time and pay it back before the end of the tax year without affecting your annual ISA allowance.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="bi bi-search"></i>
+                        </div>
+                        <h4>Wide Investment choice</h4>
+                        <p>You can invest in UK and overseas shares, bonds, funds, Exchange Traded Funds (ETFs) and Investment trusts.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="warning-box mt-4">
+                <p class="mb-0"><strong>Important:</strong> The value of investments can fall as well as rise and you may get back less than you invest. Tax rules can change and their effects vary depending on your individual circumstances.</p>
+                <p class="mt-2 mb-0">Please check the costs involved before transferring.</p>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-barclays me-3">Log in to apply</a>
+                <a href="#" class="btn btn-outline-barclays">No account? Apply here</a>
+            </div>
+        </section>
+        
+        <!-- How many ISAs -->
+        <section class="mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">How many ISAs can I have?</h2>
+                    <p>You can split your £20,000 annual ISA allowance across different ISAs. So, for example, you could put £15,000 into a Stocks and Shares ISA and £5,000 into a cash ISA in the same tax year.</p>
+                    <p>You can only open and invest in one Stocks and Shares ISA within the same tax year, but you can have multiple ISAs of different types.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1554224154-2604c2c2593b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="ISA Allowance" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Awards Section -->
+        <section class="mb-5">
+            <h2 class="section-title">Our awards</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="award-badge">Best for Customer Service 2023</div>
+                    <p>From Boring Money Best Stockbroker awards</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="award-badge">Best Value for Money 2023</div>
+                    <p>From Boring Money Best Stockbroker awards</p>
+                </div>
+                <div class="col-md-6 mt-3">
+                    <div class="award-badge">Best SIPP Provider 2023</div>
+                    <p>From The Online Money awards</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonial -->
+        <section class="mb-5">
+            <div class="testimonial">
+                <p class="mb-3">"To set up my ISA account on the app was very simple. I thought the transfer would be a painful process but it all went really smoothly and it's good to have my banking and investments in one app."</p>
+                <p class="mb-0 fw-bold">Harry, 52, London</p>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us -->
+        <section class="mb-5">
+            <h2 class="section-title">Why choose our Investment (Stocks and Shares) ISA?</h2>
+            
+            <div class="table-responsive">
+                <table class="comparison-table">
+                    <tbody>
+                        <tr>
+                            <th>Low fees</th>
+                            <td>One simple annual fee, flat rate share dealing and no charge for many of our services.</td>
+                        </tr>
+                        <tr>
+                            <th>Invest from £50</th>
+                            <td>You can make one-off payments, set up a regular monthly Direct Debit, or transfer an ISA to boost your account.</td>
+                        </tr>
+                        <tr>
+                            <th>Dedicated support</th>
+                            <td>We have a UK-based team on the phone to help when you need it.</td>
+                        </tr>
+                        <tr>
+                            <th>Great options</th>
+                            <td>Save time by choosing a Barclays Investment which our experts manage for you, or build a portfolio from thousands of shares, funds and bonds.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Security Section -->
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Secure</h2>
+                    <p>As a FTSE 100 company with over 300 years of experience, we're committed to protecting your investments. We're also the first bank to achieve the BSI standard for secure digital banking.</p>
+                    <p>We are covered by the Financial Services Compensation Scheme (FSCS).</p>
+                    
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-barclays me-3">Log in to apply</a>
+                        <a href="#" class="btn btn-outline-barclays">No account? Apply here</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1563013546-7e49aed59d5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Security" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>BARCLAYS</h5>
+                    <p>Investment & Wealth</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Contact Us</a></p>
+                        <p><a href="#">Find Barclays</a></p>
+                        <p><a href="#">Security</a></p>
+                        <p><a href="#">ISA Transfers</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Investment Products</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Stocks & Shares ISA</a></p>
+                        <p><a href="#">Investment Accounts</a></p>
+                        <p><a href="#">Funds</a></p>
+                        <p><a href="#">Shares</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <p class="text-center mb-0">&copy; 2023 Barclays Bank UK PLC. All rights reserved.</p>
+                    <p class="text-center mt-2">Barclays Bank UK PLC is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

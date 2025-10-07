@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dropdown Example</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        .displayasideout{
+            display: flex;
+        }
+        
+        /* Mobile Sidebar Styles */
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            transition: left 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .mobile-sidebar.active {
+            left: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .sidebar-overlay.active {
+            display: block;
+        }
+        
+        .sidebar-level {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            transition: transform 0.3s ease;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .sidebar-level.main-level {
+            transform: translateX(0);
+        }
+        
+        .sidebar-level.sub-level {
+            transform: translateX(100%);
+        }
+        
+        .sidebar-level.active {
+            transform: translateX(0);
+        }
+        
+        .sidebar-level.previous {
+            transform: translateX(-100%);
+        }
+        
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .close-sidebar {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #006DE3;
+            cursor: pointer;
+        }
+        
+        .back-button {
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: #006DE3;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+        
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+        
+        .mobile-nav-link {
+            color: #006DE3;
+            font-weight: bold;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .mobile-nav-link:hover {
+            color: #004da0;
+        }
+        
+        .mobile-nav-link::after {
+            content: "›";
+            font-size: 20px;
+            color: #006DE3;
+        }
+        
+        .sub-level-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #006DE3;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #006DE3;
+        }
+        
+        .sub-section {
+            margin-bottom: 25px;
+        }
+        
+        .sub-section h6 {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .sub-section a {
+            display: block;
+            color: #666;
+            padding: 8px 0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .sub-section a:hover {
+            color: #006DE3;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="h-leftside">
+            <div class="logoimage">
+                <img class="image1" src="./images/Eagle_RGB_Cyan_Large.svg" alt="logo">
+                <img class="image2" src="./images/barclayslogo.svg" alt="logo">
+            </div>
+            <span class="dropdown z-3">
+               <p id="dropdown-selected">Personal</p>
+               <p class="greaterthan">&gt;</p>
+               <div class="options-h">
+                    <!-- Same-page dynamic options -->
+                    <a href="#" data-value="personal" data-target="samepage">Personal</a>
+                    <a href="#" data-value="premier" data-target="samepage">Premier</a>
+                    <a href="#" data-value="business" data-target="samepage">Business</a>
+
+                    <!-- Open in new tab -->
+                    <a href="./content/wealth.html" data-value="wealth" data-target="newtab" target="_blank">Wealth Management</a>
+                    <a href="./content/corporate.html" data-value="corporate" data-target="newtab" target="_blank">Corporate</a>
+                    <a href="./content/private.html" data-value="private" data-target="newtab" target="_blank">Private Bank</a>
+                    <a href="./content/international.html" data-value="international" data-target="newtab" target="_blank">International Banking</a>
+                </div>
+            </span>
+        </div>
+
+        <div class="h-rightside">
+            <div><img src="./icons/phone-flip (1).png" alt=""><a>Contact Us</a></div>
+            <div><img src="./icons/marker.png" alt=""><a>Find Barclays</a></div>
+            <div><img src="./icons/search (1).png" alt=""><a>Search</a></div>
+            <a class="h-login">Log in</a>
+        </div>
+
+        <!-- HAMBURGER -->
+        <div class="hamburger">
+            <div class="stickholder">
+                <div class="stick1 stick"></div>
+                <div class="stick2 stick"></div>
+                <div class="stick3 stick"></div>
+            </div>
+            <p class="hamburgertextx">Menu</p>
+        </div>
+    </header>
+
+    <!-- MOBILE SIDEBAR -->
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <!-- Main Level -->
+        <div class="sidebar-level main-level active" id="mainLevel">
+            <div class="sidebar-header">
+                <div class="logoimage">
+                    <img class="image1" src="./images/Eagle_RGB_Cyan_Large.svg" alt="logo" style="width: 30px;">
+                    <img class="image2" src="./images/barclayslogo.svg" alt="logo" style="width: 120px;">
+                </div>
+                <button class="close-sidebar" id="closeSidebar">&times;</button>
+            </div>
+            
+            <div class="mobile-nav-links" id="mobileNavLinks">
+                <!-- Dynamic mobile navigation links will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Sub Level Container -->
+        <div class="sidebar-level sub-level" id="subLevelContainer">
+            <!-- Dynamic sub-level content will be inserted here -->
+        </div>
+    </div>
+    
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT DISPLAY -->
+    <div id="contentDisplay" style="margin-top:20px;"></div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <script>
+        // Hamburger menu functionality
+        const hamburger = document.querySelector(".hamburger");
+        const hamburgertext = document.querySelector(".hamburgertextx");
+        const stick1 = document.querySelector(".stick1");
+        const stick2 = document.querySelector(".stick2");
+        const stick3 = document.querySelector(".stick3");
+        const sticks = document.querySelectorAll(".stick");
+        const mobileSidebar = document.getElementById("mobileSidebar");
+        const sidebarOverlay = document.getElementById("sidebarOverlay");
+        const closeSidebar = document.getElementById("closeSidebar");
+        const mainLevel = document.getElementById("mainLevel");
+        const subLevelContainer = document.getElementById("subLevelContainer");
+
+        let ishamburgertext = true;
+
+        hamburger.addEventListener("click", () => {
+            sticks.forEach(stick => {
+                stick.classList.toggle("position");
+            });
+            stick1.classList.toggle("r40"); 
+            stick3.classList.toggle("r-40"); 
+            stick2.classList.toggle("opacityo"); 
+
+            if (ishamburgertext) {
+                hamburgertext.textContent = "Close";
+                mobileSidebar.classList.add("active");
+                sidebarOverlay.classList.add("active");
+                ishamburgertext = !ishamburgertext;
+            } else {
+                closeMobileSidebar();
+            }
+        });
+
+        closeSidebar.addEventListener("click", closeMobileSidebar);
+        sidebarOverlay.addEventListener("click", closeMobileSidebar);
+
+        function closeMobileSidebar() {
+            mobileSidebar.classList.remove("active");
+            sidebarOverlay.classList.remove("active");
+            hamburgertext.textContent = "Menu";
+            sticks.forEach(stick => stick.classList.remove("position"));
+            stick1.classList.remove("r40");
+            stick3.classList.remove("r-40");
+            stick2.classList.remove("opacityo");
+            ishamburgertext = true;
+            
+            // Reset to main level when closing
+            showMainLevel();
+        }
+
+        function showMainLevel() {
+            mainLevel.classList.add('active');
+            mainLevel.classList.remove('previous');
+            subLevelContainer.classList.remove('active');
+            subLevelContainer.classList.add('sub-level');
+        }
+
+        function showSubLevel(content) {
+            mainLevel.classList.remove('active');
+            mainLevel.classList.add('previous');
+            subLevelContainer.innerHTML = content;
+            subLevelContainer.classList.remove('sub-level');
+            subLevelContainer.classList.add('active');
+        }
+    </script>
+
+    <script>
+        const contentDisplay = document.getElementById("contentDisplay");
+        const mobileNavLinks = document.getElementById("mobileNavLinks");
+
+        // Menu data structure
+        const menuData = {
+            'accounts': {
+                title: 'Accounts',
+                sections: [
+                    {
+                        title: 'Accounts',
+                        links: [
+                            'Company current accounts',
+                            'Barclays Bank Account',
+                            'Premier Current Account',
+                            'Joint Bank Account',
+                            'Student Bank Account',
+                            'Young Person\'s Account (age 16-17)',
+                            'Children\'s Bank Account (age 11-15)'
+                        ]
+                    },
+                    {
+                        title: 'Reward',
+                        links: [
+                            'Barclays Avios Rewards',
+                            'Barclays Bank Account + Blue Reward'
+                        ]
+                    },
+                    {
+                        title: 'Tools and services',
+                        links: [
+                            'Switch to a Barclays bank account',
+                            'Barclays app',
+                            'Debit cards and contactless',
+                            'Overdrafts'
+                        ]
+                    },
+                    {
+                        title: 'Help',
+                        links: [
+                            'Current account FAQs',
+                            'Lost, Stolen or damaged card'
+                        ]
+                    }
+                ]
+            },
+            'mortgages': {
+                title: 'Mortgages',
+                sections: [
+                    {
+                        title: 'Mortgages',
+                        links: [
+                            'Compare mortgages',
+                            'First-time buyer mortgages',
+                            'Buying to let',
+                            'Shared ownership',
+                            'Offset mortgages',
+                            'Help to buy',
+                            'Borrow more on your mortgage',
+                            'Switch your mortgage to Barclays'
+                        ]
+                    },
+                    {
+                        title: 'Tools and Services',
+                        links: [
+                            'All mortgage services',
+                            'All mortgage calculators',
+                            'Borrowing calculator',
+                            'Cost Calculator',
+                            'Agreement in principle',
+                            'Manage your mortgage with us',
+                            'Track an application'
+                        ]
+                    },
+                    {
+                        title: 'Help',
+                        links: [
+                            'Mortgage FAQs',
+                            'Mortgage guides and advice',
+                            'Switch to a new rate',
+                            'Prepare for your mortgage appointment'
+                        ]
+                    }
+                ]
+            },
+            'loans': {
+                title: 'Loans',
+                sections: [
+                    {
+                        title: 'Loans',
+                        links: [
+                            'Compare loans',
+                            'Car loans',
+                            'Borrow more on current loan',
+                            'Debt consolidation loans'
+                        ]
+                    },
+                    {
+                        title: 'Tools and services',
+                        links: [
+                            'Loan repayment calculator',
+                            'Debt consolidation calculator'
+                        ]
+                    },
+                    {
+                        title: 'Help',
+                        links: [
+                            'Loan FAQs',
+                            'Compare ways to borrow',
+                            'What does APR mean?',
+                            'What is a credit rating?',
+                            'Money worries'
+                        ]
+                    }
+                ]
+            },
+            'credit-cards': {
+                title: 'Credit cards',
+                sections: [
+                    {
+                        title: 'Credit cards',
+                        links: [
+                            'Compare credit cards',
+                            'Purchase offer credit cards',
+                            'Balance transfer credit cards',
+                            'Reward offer credit cards',
+                            'Amazon rewards credit card',
+                            'Avios credit cards',
+                            'Credit building credit cards'
+                        ]
+                    },
+                    {
+                        title: 'Tools and services',
+                        links: [
+                            'Check if you\'re eligible for a credit card',
+                            'Barclaycard app',
+                            'Log into Barclaycard'
+                        ]
+                    },
+                    {
+                        title: 'Help',
+                        links: [
+                            'Credit card terms explained',
+                            'Compare ways to borrow',
+                            'What does APR mean?',
+                            'What is a credit rating?',
+                            'Lost, stolen or damaged card',
+                            'Contact Barclaycard'
+                        ]
+                    }
+                ]
+            },
+            'savings': {
+                title: 'Savings accounts',
+                sections: [
+                    {
+                        title: 'Savings accounts',
+                        links: [
+                            'Compare savings accounts',
+                            'Compare ISA accounts',
+                            'Compare bond accounts',
+                            '1-year Flexible Cash ISA',
+                            'Blue Rewards Saver',
+                            'Children\'s Savings account',
+                            '1-year Fixed rate Bond',
+                            'Rainy day saver'
+                        ]
+                    },
+                    {
+                        title: 'Insight',
+                        links: [
+                            'Should you save or invest',
+                            'Could you save money being more sustainable?'
+                        ]
+                    },
+                    {
+                        title: 'Tools and services',
+                        links: [
+                            'All interest rates'
+                        ]
+                    },
+                    {
+                        title: 'Help',
+                        links: [
+                            'Savings FAQs',
+                            'Guide to ISAs',
+                            'Managing your Help to Buy ISA',
+                            'Money management'
+                        ]
+                    }
+                ]
+            },
+            'investment': {
+                title: 'Investment accounts',
+                sections: [
+                    {
+                        title: 'Investment accounts',
+                        links: [
+                            'Compare investment accounts',
+                            'Investment (Stocks and shares) ISA',
+                            'General Investment Account',
+                            'Self-investment Account',
+                            'Self-Investment Personal Pension (SIPP)',
+                            'Ready-made investments'
+                        ]
+                    },
+                    {
+                        title: 'Insight',
+                        links: [
+                            'News and research',
+                            'Should you save or invest',
+                            'Barclays Funds List',
+                            'Most popular investment',
+                            'International trading',
+                            'Sustainable investing',
+                            'Testimonials from our customers'
+                        ]
+                    },
+                    {
+                        title: 'Help',
+                        links: [
+                            'Investment FAQs',
+                            'Transfer your investments',
+                            'Our costs and charges',
+                            'New to investing',
+                            'Investment types explained',
+                            'Contact our investments team'
+                        ]
+                    }
+                ]
+            },
+            'insurance': {
+                title: 'Insurance',
+                sections: [
+                    {
+                        title: 'Insurance',
+                        links: [
+                            'Compare life insurance',
+                            'Compare travel and breakdown insurance',
+                            'Compare tech insurance'
+                        ]
+                    },
+                    {
+                        title: 'Tools and services',
+                        links: [
+                            'Life insurance cover calculator',
+                            'Tips for travel'
+                        ]
+                    },
+                    {
+                        title: 'Help',
+                        links: [
+                            'Life insurance FAQs',
+                            'Travel and breakdown insurance FAQs',
+                            'Tech insurance FAQs'
+                        ]
+                    }
+                ]
+            },
+            'ways-to-bank': {
+                title: 'Access to banking',
+                sections: [
+                    {
+                        title: 'Access to banking',
+                        links: [
+                            'All ways to bank',
+                            'Barclays app',
+                            'Online Banking',
+                            'Our locations',
+                            'International Payments'
+                        ]
+                    }
+                ]
+            },
+            'help-and-support': {
+                title: 'Help and Support',
+                sections: [
+                    {
+                        title: 'Help',
+                        links: [
+                            'Visit our help centre',
+                            'Report fraud or scam',
+                            'Fraud and security',
+                            'Lost, stolen or damaged card',
+                            'Accessibility and disability support',
+                            'Access inactive accounts',
+                            'Pay in and withdraw cash',
+                            'Control your privacy and data',
+                            'Our Sustainability ambitions'
+                        ]
+                    },
+                    {
+                        title: 'Finances',
+                        links: [
+                            'Money management',
+                            'Money tips and tools',
+                            'Spending within your means',
+                            'Create a budget plan',
+                            'Could you save money being more sustainable'
+                        ]
+                    },
+                    {
+                        title: 'Difficult times',
+                        links: [
+                            'Bereavement',
+                            'Illness and debt',
+                            'Gambling support',
+                            'Losing your job',
+                            'Mental health support',
+                            'Money worries'
+                        ]
+                    },
+                    {
+                        title: 'Life moments',
+                        links: [
+                            'Explore all life moments',
+                            'Buying a car',
+                            'Buying your first home',
+                            'Improving your home',
+                            'Travel',
+                            'Getting married',
+                            'Going to university',
+                            'Helping younger generations',
+                            'Teaching children about money'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // Function to generate mobile navigation
+        function generateMobileNav() {
+            let html = '';
+            for (const [key, menu] of Object.entries(menuData)) {
+                html += `<a href="#" class="mobile-nav-link" data-menu="${key}">${menu.title}</a>`;
+            }
+            mobileNavLinks.innerHTML = html;
+            
+            // Add event listeners to mobile nav links
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const menuKey = e.target.getAttribute('data-menu');
+                    showMobileSubMenu(menuKey);
+                });
+            });
+        }
+
+        // Function to show mobile sub-menu
+        function showMobileSubMenu(menuKey) {
+            const menu = menuData[menuKey];
+            if (!menu) return;
+
+            let html = `
+                <button class="back-button" onclick="showMainLevel()">
+                    ‹ Back
+                </button>
+                <div class="sub-level-title">${menu.title}</div>
+            `;
+            
+            menu.sections.forEach(section => {
+                html += `
+                    <div class="sub-section">
+                        <h6>${section.title}</h6>
+                        <div class="sub-links">
+                `;
+                section.links.forEach(link => {
+                    html += `<a href="#">${link}</a>`;
+                });
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            showSubLevel(html);
+        }
+
+        // Function to generate desktop dropdown HTML
+        function generateDesktopDropdownHTML(menuKey) {
+            const menu = menuData[menuKey];
+            if (!menu) return '';
+
+            let html = `<div class="row g-0" style="width: 100%; justify-content: space-around; padding: 20px;">`;
+            
+            menu.sections.forEach(section => {
+                html += `<div class="col-3 p-3">`;
+                html += `<h5>${section.title}</h5>`;
+                section.links.forEach(link => {
+                    html += `<a href="#" class="d-block mb-2">${link}</a>`;
+                });
+                html += `</div>`;
+            });
+            
+            html += `</div>`;
+            return html;
+        }
+
+        // --- Load main content dynamically ---
+        function loadMainContent(file) {
+            fetch(`content/${file}.html`)
+                .then(res => {
+                    if (!res.ok) throw new Error("File not found");
+                    return res.text();
+                })
+                .then(html => {
+                    contentDisplay.innerHTML = html;
+                    
+                    // Initialize mobile navigation
+                    generateMobileNav();
+                    
+                    // Re-initialize AOS after content loads with mobile-friendly settings
+                    setTimeout(() => {
+                        if (typeof AOS !== 'undefined') {
+                            AOS.init({
+                                duration: 800,
+                                once: false,
+                                mirror: true,
+                                offset: 50,
+                                easing: 'ease-out',
+                                delay: 50,
+                                disable: window.innerWidth < 768 ? false : false,
+                                startEvent: 'DOMContentLoaded',
+                                throttleDelay: 99,
+                                mobile: true
+                            });
+                        }
+                    }, 150);
+                })
+                .catch(err => {
+                    contentDisplay.innerHTML = "<p>Main content failed to load.</p>";
+                });
+        }
+
+        // --- Dropdown logic ---
+        const dropdownButton = document.querySelector(".dropdown");
+        const dropdown = document.querySelector(".options-h");
+        const greaterthansign = document.querySelector(".greaterthan");
+        const selectedText = document.getElementById("dropdown-selected");
+        const options = document.querySelectorAll(".options-h a");
+
+        // Toggle dropdown
+        dropdownButton.addEventListener("click", () => {
+            dropdown.classList.toggle("showdashlist");
+            greaterthansign.classList.toggle("turnsign");
+        });
+
+        // Close dropdown if clicked outside
+        document.addEventListener("click", (e) => {
+            if (!dropdownButton.contains(e.target)) {
+                dropdown.classList.remove("showdashlist");
+                greaterthansign.classList.remove("turnsign");
+            }
+        });
+
+        // Handle dropdown option clicks
+        options.forEach(option => {
+            option.addEventListener("click", e => {
+                const target = option.getAttribute("data-target");
+                if (target === "samepage") {
+                    e.preventDefault();
+                    const value = option.getAttribute("data-value");
+                    selectedText.textContent = option.textContent;
+                    loadMainContent(value);
+                    dropdown.classList.remove("showdashlist");
+                }
+            });
+        });
+
+        // --- Load default main content on page load ---
+        window.addEventListener("load", () => {
+            selectedText.textContent = "Personal";
+            loadMainContent("personal");
+        });
+    </script>
+</body>
+</html>

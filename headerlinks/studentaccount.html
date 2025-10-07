@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Additions Account | Barclays</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: #00aeef;
+            --barclays-dark: #1a1a1a;
+            --barclays-gray: #666;
+            --barclays-light-gray: #f5f5f5;
+            --barclays-border: #e0e0e0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--barclays-dark);
+            line-height: 1.6;
+        }
+        
+        .barclays-blue {
+            color: var(--barclays-blue);
+        }
+        
+        .bg-barclays-light {
+            background-color: var(--barclays-light-gray);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 22px;
+        }
+        
+        .top-navbar {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--barclays-border);
+        }
+        
+        .main-navbar {
+            padding: 12px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            padding: 8px 16px !important;
+        }
+        
+        .nav-link.active {
+            color: var(--barclays-blue) !important;
+            font-weight: 600;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #e0f7ff 0%, #b3e8ff 100%);
+            padding: 60px 0;
+        }
+        
+        .switch-badge {
+            background-color: #fff;
+            color: var(--barclays-blue);
+            border: 2px solid var(--barclays-blue);
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit-icon {
+            font-size: 24px;
+            color: var(--barclays-blue);
+            margin-bottom: 15px;
+        }
+        
+        .feature-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-list i {
+            color: var(--barclays-blue);
+            margin-right: 10px;
+            margin-top: 4px;
+        }
+        
+        .app-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        .overdraft-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .overdraft-table th, .overdraft-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--barclays-border);
+        }
+        
+        .overdraft-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        .card-img-placeholder {
+            height: 200px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--barclays-gray);
+            border-radius: 8px;
+        }
+        
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(0, 174, 239, 0.1);
+            color: var(--barclays-dark);
+        }
+        
+        .accordion-button:focus {
+            box-shadow: 0 0 0 0.25rem rgba(0, 174, 239, 0.25);
+        }
+        
+        .app-badge {
+            height: 40px;
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 0 15px;
+        }
+        
+        .footer-link {
+            color: var(--barclays-gray);
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .footer-link:hover {
+            color: var(--barclays-blue);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .display-4 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg top-navbar">
+        <div class="container">
+            <div class="navbar-nav me-auto">
+                <a class="nav-link" href="#">Personal</a>
+                <a class="nav-link" href="#">Premier</a>
+                <a class="nav-link" href="#">Business</a>
+                <a class="nav-link" href="#">Wealth Management</a>
+                <a class="nav-link" href="#">Corporate</a>
+            </div>
+            <div class="navbar-nav">
+                <a class="nav-link" href="#"><i class="fas fa-user-plus me-1"></i> Register</a>
+                <a class="nav-link" href="#"><i class="fas fa-phone-alt me-1"></i> Contact us</a>
+                <a class="nav-link" href="#"><i class="fas fa-map-marker-alt me-1"></i> Find Barclays</a>
+                <a class="nav-link" href="#"><i class="fas fa-search me-1"></i> Search</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light main-navbar">
+        <div class="container">
+            <a class="navbar-brand barclays-blue" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Accounts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Credit cards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Savings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ways to bank</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help and support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="switch-badge">SWITCH GUARANTEE</div>
+            <h1 class="display-4 fw-bold mb-4">Student Additions Account</h1>
+            <p class="lead mb-5">We make student money simpler</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h3 class="mb-4">Here's why you want a Student Additions Account</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card benefit-card h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="benefit-icon">
+                                        <i class="fas fa-pound-sign"></i>
+                                    </div>
+                                    <h5>Interest-free overdraft</h5>
+                                    <p class="card-text">Apply for an interest-free overdraft of up to £1,500 over the course of your studies</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card benefit-card h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="benefit-icon">
+                                        <i class="fas fa-university"></i>
+                                    </div>
+                                    <h5>No hidden charges</h5>
+                                    <p class="card-text">No hidden charges for student banking — you don't have to pay to open or use your account</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card benefit-card h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="benefit-icon">
+                                        <i class="fas fa-mobile-alt"></i>
+                                    </div>
+                                    <h5>Spending tracker</h5>
+                                    <p class="card-text">Our app helps you keep tabs on your spending and bills</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card benefit-card h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="benefit-icon">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                    <h5>Easy support</h5>
+                                    <p class="card-text">It's easy to get in touch online, by phone or at a branch</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h3 class="mb-4">How to apply</h3>
+                            <div class="alert alert-info mb-4">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <strong>Have you lived in the UK for more than three years?</strong>
+                                <p class="mb-0 mt-2">You can only apply for a student account if you've lived in the UK for more than three years. If you haven't, you can apply for a Barclays Bank Account in the app.</p>
+                            </div>
+                            
+                            <h5 class="mb-3">Student Additions Account</h5>
+                            <p>To apply for this account, you'll need to:</p>
+                            <ul class="feature-list list-unstyled mb-4">
+                                <li><i class="fas fa-check"></i> Be 18 or over</li>
+                                <li><i class="fas fa-check"></i> Be studying full-time in the UK as an undergraduate, postgraduate or higher apprentice</li>
+                                <li><i class="fas fa-check"></i> Have lived in the UK for more than three years</li>
+                                <li><i class="fas fa-check"></i> Use this account as your main account where your student loan and/or income will be paid into</li>
+                            </ul>
+                            <button class="btn btn-primary btn-lg w-100 mb-4">Apply in the app</button>
+                            
+                            <div class="border-top pt-4">
+                                <h5 class="mb-3">Already have a current or savings account with us?</h5>
+                                <p class="mb-3">Save time and apply with your existing details</p>
+                                <button class="btn btn-outline-primary w-100">Apply in the app</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Info Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="text-center mb-5">How to apply in our app if you're new to Barclays</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card border-0 h-100">
+                                <div class="card-body text-center p-4">
+                                    <div class="bg-barclays-light rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-mobile-alt fa-2x barclays-blue"></i>
+                                    </div>
+                                    <h5>Download the app</h5>
+                                    <p>Go to your app store to download the app and apply</p>
+                                    <div class="d-flex justify-content-center gap-3 mt-3">
+                                        <div class="app-badge">
+                                            Download on the App Store
+                                        </div>
+                                        <div class="app-badge">
+                                            GET IT ON Google Play
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card border-0 h-100">
+                                <div class="card-body p-4">
+                                    <h5 class="mb-3">Application steps</h5>
+                                    <ul class="feature-list list-unstyled">
+                                        <li><i class="fas fa-lock"></i> Create a passcode to access the app safely</li>
+                                        <li><i class="fas fa-id-card"></i> Take a picture of your identity document</li>
+                                        <li><i class="fas fa-video"></i> Record a short video of yourself for ID verification</li>
+                                        <li><i class="fas fa-graduation-cap"></i> Provide details about your course and UCAS status code</li>
+                                        <li><i class="fas fa-file-alt"></i> Consent to a credit check</li>
+                                    </ul>
+                                    <p class="mt-3">That's it — we'll let you know when you can start using your new account.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overdraft Section -->
+    <section class="py-5 bg-barclays-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="text-center mb-5">You can apply for an interest-free arranged overdraft</h2>
+                    
+                    <div class="row align-items-center mb-5">
+                        <div class="col-md-6 mb-4 mb-md-0">
+                            <div class="card border-0 shadow-sm">
+                                <div class="card-body p-4">
+                                    <h4 class="mb-3">Interest-free overdraft</h4>
+                                    <p>If you're a UK student, you don't need to pay interest on arranged overdrafts up to £1,500.</p>
+                                    <p>No interest is payable on arranged overdrafts.</p>
+                                    <p class="small text-muted">In the first 3 months, a 0.0% annual rate of interest (variable) is payable on arranged overdrafts up to £500. 0.0% APR Representative is based on a £1,200 overdraft balance.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0">
+                                <div class="card-body p-0">
+                                    <table class="overdraft-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Study Period</th>
+                                                <th>Maximum Overdraft</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>From account opening and during your first term</td>
+                                                <td>Up to £500</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Year 1</td>
+                                                <td>Up to £1,000</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Year 2 and beyond</td>
+                                                <td>Up to £1,500</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <p class="mb-0"><strong>Credit is available subject to financial circumstances, borrowing history and lending criteria.</strong> Arranged overdrafts are repayable on demand. Interest charges are variable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Spend, save and budget with the Barclays app</h2>
+            <p class="text-center mb-5">We know money can be tight when you're studying. That's why our app gives you lots of ways to track your spending so you can stay in control of your money.</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h4 class="mb-3">See where your money goes</h4>
+                            <p>Check when regular payments will leave your account and compare how much you spend at shops and businesses month by month.</p>
+                            <div class="card-img-placeholder mt-3">
+                                Spending Chart Visualization
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h4 class="mb-3">You're in control</h4>
+                            <p>Can't find your student debit card? A few taps in our app and it's frozen temporarily. You can also get a secure PIN reminder, and set limits on cash machine withdrawals.</p>
+                            <div class="card border-light mt-3">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-barclays-light rounded p-3 me-3">
+                                            <i class="fas fa-credit-card barclays-blue fa-2x"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="mb-1">My debit card</h5>
+                                            <p class="mb-1">VISA **** 6758</p>
+                                            <small class="text-success"><i class="fas fa-check-circle me-1"></i> Your card is active</small>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <button class="btn btn-outline-secondary btn-sm me-2"><i class="fas fa-snowflake me-1"></i> Temporary freeze</button>
+                                        <button class="btn btn-outline-secondary btn-sm"><i class="fas fa-key me-1"></i> PIN reminder</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="app-section text-center">
+                        <h4 class="mb-3">Pay the easy way</h4>
+                        <p>With Apple Pay or Google Pay, you can pay for stuff with your phone or smartwatch. You can also use mobile numbers to send, spend and receive money, without having to share your bank details.</p>
+                        <div class="d-flex justify-content-center gap-4 mt-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fab fa-apple fa-2x me-2"></i>
+                                <span>Apple Pay</span>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <i class="fab fa-google fa-2x me-2"></i>
+                                <span>Google Pay</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-barclays-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Frequently Asked Questions</h2>
+            
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq1">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                            What's a student bank account?
+                        </button>
+                    </h2>
+                    <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            It's a current account with extra features you can use while studying at university. These include the ability to apply for an interest-free overdraft, subject to application, financial circumstances, borrowing history and lending criteria. You can have any income or your student loan paid in, then make payments by debit card, contactless, Direct Debit and standing order. You can track and manage the money in your student account using our app.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq2">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                            What do I need to open a student account?
+                        </button>
+                    </h2>
+                    <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            To apply for a Student Additions Account, you need to be 18 or over, studying full-time in the UK as an undergraduate, postgraduate or higher apprentice, have lived in the UK for more than three years, and use this account as your main account where your student loan and/or income will be paid into.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="faq3">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                            Does a student account come with an overdraft and will I have to pay interest on it?
+                        </button>
+                    </h2>
+                    <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            Yes, you can apply for an interest-free arranged overdraft of up to £1,500 over the course of your studies. In the first term, you can get up to £500, in year one up to £1,000, and in year two and beyond up to £1,500. No interest is payable on arranged overdrafts.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="btn btn-outline-primary">View all FAQs</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 bg-dark text-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>Current accounts</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Student accounts</a></li>
+                        <li><a href="#" class="footer-link">Graduate accounts</a></li>
+                        <li><a href="#" class="footer-link">Premier accounts</a></li>
+                        <li><a href="#" class="footer-link">Basic accounts</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Help and FAQs</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Contact us</a></li>
+                        <li><a href="#" class="footer-link">Online banking help</a></li>
+                        <li><a href="#" class="footer-link">Mobile app help</a></li>
+                        <li><a href="#" class="footer-link">Security centre</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Important information</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Terms and conditions</a></li>
+                        <li><a href="#" class="footer-link">Privacy policy</a></li>
+                        <li><a href="#" class="footer-link">Cookie policy</a></li>
+                        <li><a href="#" class="footer-link">Complaints</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Find Barclays</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Branch locator</a></li>
+                        <li><a href="#" class="footer-link">ATM finder</a></li>
+                        <li><a href="#" class="footer-link">Contact numbers</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-top pt-4 mt-4">
+                <div class="row">
+                    <div class="col-md-8">
+                        <p class="small mb-2">Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+                        <p class="small mb-2">Registered office for all: 1 Churchill Place, London E14 5HP</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        <p class="small">&copy; 2025 Barclays Bank PLC. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

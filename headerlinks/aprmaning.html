@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding APR | Barclays Personal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --barclays-blue: #00aeef;
+            --barclays-navy: #003c64;
+            --barclays-dark: #1d1d1d;
+            --barclays-light: #f5f7fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-custom {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--barclays-blue) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--barclays-dark) !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--barclays-blue) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 60, 100, 0.8), rgba(0, 60, 100, 0.8)), 
+                        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--barclays-blue);
+            color: var(--barclays-navy);
+        }
+        
+        .info-card {
+            border-left: 4px solid var(--barclays-blue);
+            background-color: var(--barclays-light);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .example-box {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .highlight-box {
+            background-color: var(--barclays-navy);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .btn-barclays {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+        }
+        
+        .btn-barclays:hover {
+            background-color: var(--barclays-navy);
+            color: white;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .content-image {
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-image img {
+            width: 100%;
+            height: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 3rem 0;
+            }
+            
+            .display-4 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            Personal
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Banking</a></li>
+                            <li><a class="dropdown-item" href="#">Borrowing</a></li>
+                            <li><a class="dropdown-item" href="#">Investing</a></li>
+                            <li><a class="dropdown-item" href="#">Insurance</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-telephone"></i> Contact us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-geo-alt"></i> Find Barclays</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secondary Navigation -->
+    <div class="bg-light py-2">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <ul class="nav justify-content-center">
+                        <li class="nav-item"><a class="nav-link text-dark" href="#">Mortgages</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#">Loans</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark fw-bold" href="#">Credit cards</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#">Savings</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#">Investments</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#">Insurance</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#">Ways to bank</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="#">Help and support</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Understanding loan rates</h1>
+                    <p class="lead">What's an APR?</p>
+                    <p>We explain what APR means – and the difference between representative APR and personal APR.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Understanding APR Section -->
+        <section class="mb-5">
+            <h2 class="section-title">Understanding an APR</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p>When you're searching for a loan, it's important to understand how loan rates work before you apply. Take a few minutes to find out about APR, so you'll be better equipped to make informed decisions about your finances.</p>
+                    
+                    <div class="info-card">
+                        <h3><i class="bi bi-info-circle"></i> What's an APR?</h3>
+                        <p>APR – or Annual Percentage Rate – refers to the total cost of your borrowing for a year. Importantly, it includes the standard fees and interest you'll have to pay.</p>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Example</h4>
+                        <p>Let's say you borrow £10,000 over 3 years to buy a car. An APR of 5% would include your annual interest rate as well as any fees payable for the loan. You could then pay 36 monthly repayments of about £301, totalling £10,834.65. This includes the £10,000 you borrowed and £834.65 interest and fees.</p>
+                        <p>Your repayments are the same every month because of how the interest is calculated. At the start of the loan term, your repayments will include more interest than repayment of the loan itself. Towards the end of the loan term, your repayments will include less interest and more repayment of the loan balance.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1554224154-2604c2c2593b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Financial Planning" class="img-fluid">
+                    </div>
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Calculator and Documents" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Representative APR Section -->
+        <section class="mb-5">
+            <h2 class="section-title">What's a representative APR?</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p>APR can help you compare lending products, such as loans or credit cards, on a like-for-like basis.</p>
+                    <p>If you search for a loan, say on a price comparison site, the different loan options are often ranked by representative APR.</p>
+                    
+                    <div class="info-card">
+                        <p>The key is in the word "representative". When a loan is advertised with a representative APR, it means that at least 51% of customers receive a rate that is the same as, or lower than, the representative APR – although not everyone within the 51% will necessarily get the same rate.</p>
+                    </div>
+                    
+                    <p>It can be easy to assume that the lender with the lowest representative APR you find advertised will offer you the best rate. However, when you apply, it's likely you'll be offered a personal APR based on your circumstances. This could be the same, higher, or lower than the representative APR.</p>
+                    <p>Think of a representative APR as a simple breakdown of APR that could help you to understand loan rates in more detail before you borrow any money.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Comparison Shopping" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Personal APR Section -->
+        <section class="mb-5">
+            <h2 class="section-title">So, what's a personal APR?</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p>When you apply for a loan, it's likely that the rate you receive will be based on your personal circumstances. It will take into account your credit history and finances, as well as the loan amount and length of your borrowing. This is your personal APR.</p>
+                    
+                    <div class="highlight-box">
+                        <h4><i class="bi bi-exclamation-triangle"></i> Important Information</h4>
+                        <p>It's important to realize this before you apply – particularly if you're shopping around based on the representative APR you've seen advertised.</p>
+                    </div>
+                    
+                    <p>The representative APR is a useful comparison tool, but not necessarily the rate you'll receive. Indeed, it's likely that customers will get a personal APR even if they are in the 51% who receive a rate that is the same as, or lower than, the representative APR.</p>
+                    <p>You might not know your personal rate until after you've applied for a loan, and simply applying could affect your credit score.</p>
+                    <p>This is because lenders will usually check your financial information with a credit reference agency before deciding whether to make you a loan offer, and the check will be recorded on your file. Once you take out a loan, the lender has to update your credit file.</p>
+                    <p>If you bank with us, we might be able to tell you what your personal loan rate could be in advance before you apply, with no impact on your credit score.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Personal Finance" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Find Your Rate Section -->
+        <section class="mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">How do I find out what my rate is?</h2>
+                    <p>Knowing your personal loan rate before you apply could save you time, and help you move forward with your plans.</p>
+                    <p>To make things simple, if you bank with us, you can check if we're able to tell you what your personal rate is in advance online or in the Barclays app. Plus, we may already have a <strong>provisional loan limit</strong>, ready for you. Find out more.</p>
+                    <p class="text-muted">Rates are subject to application, financial circumstances and borrowing history.</p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Mobile Banking" class="img-fluid">
+                    </div>
+                    <a href="#" class="btn btn-barclays btn-lg mt-3">Check Your Rate</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="text-center py-5 mb-5" style="background-color: var(--barclays-light); border-radius: 8px;">
+            <h3>Want to know your loan rate?</h3>
+            <p class="lead">Check to see if you have a provisional loan limit before you apply – without affecting your credit rating.</p>
+            <a href="#" class="btn btn-barclays btn-lg">Check Now</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>BARCLAYS</h5>
+                    <p>Personal</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Contact Us</a></p>
+                        <p><a href="#">Find Barclays</a></p>
+                        <p><a href="#">Security</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Products</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Personal Loans</a></p>
+                        <p><a href="#">Credit Cards</a></p>
+                        <p><a href="#">Mortgages</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <p class="text-center mb-0">&copy; 2023 Barclays Bank UK PLC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

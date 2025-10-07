@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barclays Blue Rewards</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: #00AEEF;
+            --barclays-dark: #1E1E1E;
+            --barclays-light: #F5F5F5;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--barclays-blue) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--barclays-blue) 0%, #0066A1 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .cashback-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--barclays-blue);
+        }
+        
+        .savings-card {
+            background-color: #e8f4fd;
+            border-left: 4px solid #28a745;
+        }
+        
+        .benefit-item {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .benefit-item:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--barclays-blue);
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-outline-primary {
+            color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .app-badge {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .progress {
+            height: 10px;
+            margin: 10px 0;
+        }
+        
+        .section-title {
+            border-bottom: 2px solid var(--barclays-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Accounts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Credit Cards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Savings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ways to Bank</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help & Support</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="nav-link me-3">Contact us</a>
+                    <a href="#" class="nav-link me-3">Find Barclays</a>
+                    <a href="#" class="nav-link"><i class="fas fa-search"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold">Barclays Bank Account + Blue Rewards</h1>
+                    <p class="lead">Get more from your banking</p>
+                    <div class="d-flex align-items-center mb-3">
+                        <h2 class="fw-bold me-2">£5</h2>
+                        <span>a month</span>
+                    </div>
+                    <p class="small">Eligibility, terms and conditions apply. Cancel any time.</p>
+                    <button class="btn btn-light btn-lg">Join Blue Rewards</button>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Banking Benefits" class="img-fluid rounded">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- Boost Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Boost your Barclays Bank Account with Blue Rewards</h2>
+                <p class="lead">Get access to enhanced rates on savings, cashback on everyday spending, and an Apple TV+ subscription — all for just <strong>£5 a month</strong>. Eligibility terms and conditions apply.</p>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="row mb-5">
+            <!-- Apple TV+ Feature -->
+            <div class="col-md-4 mb-4">
+                <div class="feature-card card h-100">
+                    <div class="card-body text-center">
+                        <div class="feature-icon">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <h4 class="card-title">Apple TV+</h4>
+                        <p class="card-text">Enjoy award-winning Apple Original series and films with an Apple TV+ subscription, worth £9.99 a month. Plus, watch every Major League Soccer match with an MLS Season Pass subscription, worth £14.99 a month during the season.</p>
+                        <button class="btn btn-outline-primary">Explore Apple TV+</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cashback Feature -->
+            <div class="col-md-4 mb-4">
+                <div class="feature-card card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">Barclays Cashback Rewards</h4>
+                        <div class="d-flex justify-content-between mb-3">
+                            <div>
+                                <small class="text-muted">Total cashback</small>
+                                <h3>£115.43</h3>
+                            </div>
+                            <div>
+                                <small class="text-muted">Available cashback</small>
+                                <h3>£78.64</h3>
+                            </div>
+                        </div>
+                        <p class="card-text">Earn cashback when you spend at selected retailers with the Barclays Visa debit card linked to your Cashback Rewards account. T&Cs apply.</p>
+                        <button class="btn btn-outline-primary">Explore Rewards</button>
+                        <p class="small mt-2">If you choose to redeem your cashback as cash, this will go into the current account you nominated for Blue Rewards.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Savings Feature -->
+            <div class="col-md-4 mb-4">
+                <div class="feature-card card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">Rainy Day Saver</h4>
+                        <p class="card-text">Put money aside for any unexpected expenses. You'll earn our highest instant-access savings rate of 4.36% AER/ 4.28% gross p.a. on balances from £1 to £5,000, and 1.00% AER/ 1.00% gross p.a. (variable) on balances over £5,000.</p>
+                        
+                        <div class="alert alert-success">
+                            <h5>Congratulations!</h5>
+                            <p class="mb-1">You have achieved your goal</p>
+                            <h4>TOTAL SAVED: £2,000.00</h4>
+                        </div>
+                        
+                        <div class="progress">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        
+                        <p class="small text-muted">We're changing our rates on the Rainy Day Saver from 30th October 2025.</p>
+                        <button class="btn btn-outline-primary">Explore Rainy Day Saver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blue Rewards Saver -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h4>Blue Rewards Saver</h4>
+                                <p>Whatever your goals, you'll be rewarded with a higher interest rate of 2.75% AER/ 2.72% gross p.a. (variable) in months where you don't dip in to your savings, and 0.60% AER/0.60% gross p.a. (variable) in months with one or more withdrawals. Open with as little as £1.</p>
+                                <button class="btn btn-outline-primary">See Blue Rewards Saver</button>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h3>£625.13</h3>
+                                <p class="text-muted">Transactions</p>
+                                <button class="btn btn-primary">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How to Join -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">How to join Blue Rewards</h2>
+                <p>To enjoy Barclays Blue Rewards, you'll need to:</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="benefit-item">Be aged 18 or over</li>
+                            <li class="benefit-item">Be a UK resident</li>
+                            <li class="benefit-item">Have an eligible current account</li>
+                            <li class="benefit-item">Pay the £5 monthly fee</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="benefit-item">Have at least £800 paid into your nominated account every month</li>
+                            <li class="benefit-item">Be registered for the Barclays app</li>
+                            <li class="benefit-item">Provide your email address</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Already with Blue Rewards?</h5>
+                                <p class="card-text">You can start using your Blue Rewards features in the Barclays app. Register for Barclays Cashback Rewards, activate Apple TV+, and apply for a Rainy Day Saver and Blue Rewards Saver account.</p>
+                                <button class="btn btn-primary">Register in the app</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Already bank with us?</h5>
+                                <p class="card-text">You can add Blue Rewards to your account if you meet the eligibility requirements above.</p>
+                                <button class="btn btn-primary">Join Blue Rewards</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Applications -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Apply for a Barclays Bank Account</h2>
+                <p>Open a Barclays Bank Account with us and enhance it with Blue Rewards. You can join in the Barclays app or Online Banking if you have an eligible current account with us.</p>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Apply for a sole Barclays Bank Account</h5>
+                                <p>To apply for this account you'll need to:</p>
+                                <ul>
+                                    <li>Be aged 18 or over</li>
+                                    <li>Have a UK mobile number</li>
+                                    <li>Provide some ID, like a passport or driving licence</li>
+                                </ul>
+                                <button class="btn btn-primary">Download the Barclays app to get started</button>
+                                <p class="small mt-2">If you don't have a UK mobile number, you can apply online instead.</p>
+                                <button class="btn btn-outline-primary">Apply online</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Apply for a joint Barclays Bank Account</h5>
+                                <p>To apply for this account, both account holders will need to:</p>
+                                <ul>
+                                    <li>Be over 18</li>
+                                    <li>Have lived in the UK for the last 12 months</li>
+                                    <li>Complete the application together</li>
+                                </ul>
+                                <p class="small">If you have a joint account, only one person can use that account to join Blue Rewards. The other account holder can join using a different eligible current account.</p>
+                                <button class="btn btn-primary">Get the app</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Features -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">What you get with the Barclays Bank Account</h2>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-chart-line fa-2x text-primary mb-3"></i>
+                                <h5>Money management tools</h5>
+                                <p>Track where and when you've spent and stay in control of your cash.</p>
+                                <a href="#" class="btn btn-link">Explore our tools</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-comments fa-2x text-primary mb-3"></i>
+                                <h5>Help when you need it</h5>
+                                <p>Send us a message from the 'Help' section of the app or Online Banking and we'll let you know when we've replied.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-wallet fa-2x text-primary mb-3"></i>
+                                <h5>Travel Wallet</h5>
+                                <p>Buy foreign currency in the Barclays app and use your debit card as a travel money card.</p>
+                                <a href="#" class="btn btn-link">Explore Travel Wallet</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
+                                <h5>Award-winning security</h5>
+                                <p>We're the only bank in the UK to have received kitemarks for our app and Online Banking.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-credit-card fa-2x text-primary mb-3"></i>
+                                <h5>Optional overdraft</h5>
+                                <p>Set up an arranged overdraft to suit your needs. Subject to application, financial circumstances and borrowing history.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <i class="fab fa-apple fa-2x text-primary mb-3"></i>
+                                <i class="fab fa-google fa-2x text-primary mb-3"></i>
+                                <h5>Apple Pay and Google Pay</h5>
+                                <p>Pay with your device.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="section-title">Frequently asked questions</h2>
+                
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseOne">
+                                Can I join Blue Rewards with my joint account?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                If you have a joint account, only one person can use that account to join Blue Rewards. The other account holder can join using a different eligible current account.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseTwo">
+                                Why have you told me you're cancelling my Blue Rewards membership?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Your Blue Rewards membership may be cancelled if you no longer meet the eligibility criteria, such as not maintaining the minimum monthly pay-in requirement or if your account type changes to one that is not eligible.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="faqThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapseThree">
+                                What happens to the features I've signed up for if I leave Blue Rewards?
+                            </button>
+                        </h2>
+                        <div id="faqCollapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                If you leave Blue Rewards, you will lose access to all Blue Rewards features including cashback rewards, Apple TV+ subscription, and enhanced savings rates. Any pending cashback may be forfeited depending on the terms and conditions.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>Our products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Current accounts</a></li>
+                        <li><a href="#">Loans</a></li>
+                        <li><a href="#">Mortgages</a></li>
+                        <li><a href="#">Insurance</a></li>
+                        <li><a href="#">Credit cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Help</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Help & FAQs</a></li>
+                        <li><a href="#">Money worries</a></li>
+                        <li><a href="#">Report fraud or a scam</a></li>
+                        <li><a href="#">Report card lost or stolen</a></li>
+                        <li><a href="#">Access to cash</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Site information</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Service status</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Find us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Find Barclays</a></li>
+                    </ul>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-light mb-2">
+                            <i class="fab fa-apple me-2"></i> Download the Barclays app
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-6">
+                    <p class="small">
+                        Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.
+                    </p>
+                    <p class="small">
+                        Barclays Insurance Services Company Limited and Barclays Investment Solutions Limited are each authorised and regulated by the Financial Conduct Authority.
+                    </p>
+                    <p class="small">
+                        Registered office for all: 1 Churchill Place, London E14 5HP
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <p class="small">
+                        <strong>Important information:</strong>
+                    </p>
+                    <ul class="small">
+                        <li>Read the Barclays Blue Rewards terms and conditions and eligibility information.</li>
+                        <li>Barclays Cashback Rewards is provided by Visa through its supplier Reward. The Visa Terms and Conditions for Barclays Cashback Rewards are separate to the Blue Rewards terms and conditions — you'll need to accept these to register for cashback.</li>
+                        <li>'Gross' is the rate payable without tax taken off. 'AER' (Annual Equivalent Rate) shows what the interest rate would be if interest was paid and compounded once each year.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

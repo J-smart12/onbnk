@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Savings Accounts | Barclays</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --barclays-blue: #00aeef;
+            --barclays-navy: #003c64;
+            --barclays-dark: #1d1d1d;
+            --barclays-light: #f5f7fa;
+            --barclays-green: #00a650;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-custom {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--barclays-blue) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--barclays-dark) !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--barclays-blue) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 60, 100, 0.85), rgba(0, 60, 100, 0.85)), 
+                        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .promo-banner {
+            background-color: var(--barclays-green);
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--barclays-blue);
+            color: var(--barclays-navy);
+        }
+        
+        .account-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .account-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .account-card-header {
+            background-color: var(--barclays-light);
+            padding: 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .account-card-body {
+            padding: 1.5rem;
+        }
+        
+        .interest-rate {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--barclays-green);
+            margin-bottom: 0.5rem;
+        }
+        
+        .account-badge {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            color: var(--barclays-green);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .btn-barclays {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            width: 100%;
+        }
+        
+        .btn-barclays:hover {
+            background-color: var(--barclays-navy);
+            color: white;
+        }
+        
+        .btn-outline-barclays {
+            border: 2px solid var(--barclays-blue);
+            color: var(--barclays-blue);
+            background-color: transparent;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            width: 100%;
+        }
+        
+        .btn-outline-barclays:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .comparison-table th {
+            background-color: var(--barclays-light);
+            font-weight: 600;
+        }
+        
+        .comparison-table tr:hover {
+            background-color: rgba(0, 174, 239, 0.05);
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .content-image {
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-image img {
+            width: 100%;
+            height: auto;
+        }
+        
+        .info-box {
+            background-color: var(--barclays-light);
+            border-left: 4px solid var(--barclays-blue);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2.5rem 0;
+            }
+            
+            .display-4 {
+                font-size: 2rem;
+            }
+            
+            .interest-rate {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            Personal
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Banking</a></li>
+                            <li><a class="dropdown-item" href="#">Borrowing</a></li>
+                            <li><a class="dropdown-item" href="#">Savings</a></li>
+                            <li><a class="dropdown-item" href="#">Investing</a></li>
+                            <li><a class="dropdown-item" href="#">Insurance</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-telephone"></i> Contact us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-geo-alt"></i> Find Barclays</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <div class="container">
+            <p class="mb-0"><strong>Special Offer:</strong> Get up to £500 when you transfer your ISA balance to Barclays. <a href="#" class="text-white fw-bold">Learn more</a></p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Compare savings accounts</h1>
+                    <p class="lead">Discover the best savings accounts for you</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1554224154-2604c2c2593b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Savings Growth" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Account Comparison -->
+        <section class="mb-5">
+            <h2 class="section-title">Our Savings Accounts</h2>
+            <div class="row">
+                <!-- Instant Access Saver -->
+                <div class="col-lg-4">
+                    <div class="account-card h-100">
+                        <div class="account-card-header">
+                            <span class="account-badge">Most Popular</span>
+                            <h3>Instant Access Saver</h3>
+                            <div class="interest-rate">2.25% AER*</div>
+                            <p class="text-muted">Variable rate</p>
+                        </div>
+                        <div class="account-card-body">
+                            <ul class="feature-list">
+                                <li>Withdraw your money at any time</li>
+                                <li>No notice period required</li>
+                                <li>No minimum deposit</li>
+                                <li>Manage your account online or via the app</li>
+                                <li>FSCS protected up to £85,000</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-barclays">Apply Now</a>
+                                <a href="#" class="btn btn-outline-barclays mt-2">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fixed Rate Bond -->
+                <div class="col-lg-4">
+                    <div class="account-card h-100">
+                        <div class="account-card-header">
+                            <h3>1 Year Fixed Rate Bond</h3>
+                            <div class="interest-rate">4.15% AER*</div>
+                            <p class="text-muted">Fixed for 12 months</p>
+                        </div>
+                        <div class="account-card-body">
+                            <ul class="feature-list">
+                                <li>Higher fixed interest rate for 1 year</li>
+                                <li>Minimum deposit £5,000</li>
+                                <li>No withdrawals during the term</li>
+                                <li>Interest paid monthly or annually</li>
+                                <li>FSCS protected up to £85,000</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-barclays">Apply Now</a>
+                                <a href="#" class="btn btn-outline-barclays mt-2">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cash ISA -->
+                <div class="col-lg-4">
+                    <div class="account-card h-100">
+                        <div class="account-card-header">
+                            <span class="account-badge">Tax-Free</span>
+                            <h3>Cash ISA</h3>
+                            <div class="interest-rate">3.05% AER*</div>
+                            <p class="text-muted">Tax-free savings</p>
+                        </div>
+                        <div class="account-card-body">
+                            <ul class="feature-list">
+                                <li>Tax-free interest on your savings</li>
+                                <li>Withdraw without losing tax benefits</li>
+                                <li>Annual ISA allowance of £20,000</li>
+                                <li>Transfer existing ISAs easily</li>
+                                <li>FSCS protected up to £85,000</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-barclays">Apply Now</a>
+                                <a href="#" class="btn btn-outline-barclays mt-2">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Detailed Comparison Table -->
+        <section class="mb-5">
+            <h2 class="section-title">Compare Account Features</h2>
+            <div class="table-responsive">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Account Features</th>
+                            <th>Instant Access Saver</th>
+                            <th>1 Year Fixed Bond</th>
+                            <th>Cash ISA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Interest Rate (AER*)</td>
+                            <td>2.25% (Variable)</td>
+                            <td>4.15% (Fixed)</td>
+                            <td>3.05% (Variable)</td>
+                        </tr>
+                        <tr>
+                            <td>Minimum Deposit</td>
+                            <td>£1</td>
+                            <td>£5,000</td>
+                            <td>£1</td>
+                        </tr>
+                        <tr>
+                            <td>Access to Funds</td>
+                            <td>Instant</td>
+                            <td>After 12 months</td>
+                            <td>Instant</td>
+                        </tr>
+                        <tr>
+                            <td>Interest Paid</td>
+                            <td>Monthly</td>
+                            <td>Monthly or Annually</td>
+                            <td>Annually</td>
+                        </tr>
+                        <tr>
+                            <td>Tax-Free</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>FSCS Protection</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Additional Information -->
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Finding the Right Account for You</h2>
+                    <p>Choosing the right savings account depends on your financial goals and how you plan to use your money. Here are some factors to consider:</p>
+                    
+                    <div class="info-box">
+                        <h4><i class="bi bi-clock"></i> Access to Your Money</h4>
+                        <p>If you think you might need access to your savings, an instant access account gives you flexibility. If you can lock away your money for a fixed period, you'll typically earn a higher interest rate.</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4><i class="bi bi-calculator"></i> Tax Considerations</h4>
+                        <p>If you're a higher rate taxpayer or have significant savings, a Cash ISA could help you save tax-free. Each tax year you can save up to £20,000 across all your ISAs.</p>
+                    </div>
+                    
+                    <div class="info-box">
+                        <h4><i class="bi bi-graph-up"></i> Interest Rates</h4>
+                        <p>Fixed rate accounts usually offer higher interest rates than variable rate accounts, but your money is locked away. Variable rates can change, but you have more flexibility.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Financial Planning" class="img-fluid">
+                    </div>
+                    <div class="content-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Savings Growth Chart" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="text-center py-5 mb-5" style="background-color: var(--barclays-light); border-radius: 8px;">
+            <h3>Ready to Start Saving?</h3>
+            <p class="lead">Compare our accounts and apply online in minutes.</p>
+            <a href="#" class="btn btn-barclays btn-lg">Compare All Accounts</a>
+        </section>
+        
+        <!-- Important Information -->
+        <section class="mb-5">
+            <div class="alert alert-info">
+                <h5><i class="bi bi-info-circle"></i> Important Information</h5>
+                <p class="mb-0">*AER stands for Annual Equivalent Rate and illustrates what the interest rate would be if interest was paid and compounded once each year. All rates are subject to change without notice. Eligibility criteria applies. Your eligibility for any account will depend on your personal circumstances. FSCS protection is up to £85,000 per person, per banking group.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>BARCLAYS</h5>
+                    <p>Personal Savings</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Contact Us</a></p>
+                        <p><a href="#">Find Barclays</a></p>
+                        <p><a href="#">Security</a></p>
+                        <p><a href="#">ISA Transfers</a></p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Savings Products</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Instant Access Accounts</a></p>
+                        <p><a href="#">Fixed Rate Bonds</a></p>
+                        <p><a href="#">Cash ISAs</a></p>
+                        <p><a href="#">Children's Savings</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <p class="text-center mb-0">&copy; 2023 Barclays Bank UK PLC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

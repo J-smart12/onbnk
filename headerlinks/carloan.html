@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Loans | Better Deals for Your Vehicle</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(13, 110, 253, 0.85), rgba(13, 110, 253, 0.9)), url('https://images.unsplash.com/photo-1486496572940-2bb2341fdbdf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 4rem 0;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .calculator-container {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            margin-right: 1rem;
+            font-weight: bold;
+        }
+        
+        .loan-term-btn {
+            border: 1px solid #dee2e6;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .loan-term-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .info-box {
+            background-color: #e9f5ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        footer {
+            background-color: #343a40;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--secondary-color);
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="bi bi-bank me-2"></i>Choice Banking
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Car Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Personal Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">Car Loans</h1>
+            <p class="lead mb-4">Secure a better deal with a loan</p>
+            <p class="mb-4">Subject to application, financial circumstances and borrowing history.</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="bi bi-check-circle-fill text-white me-2"></i>
+                            <span>Personal price quote - with no credit footprint</span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="bi bi-check-circle-fill text-white me-2"></i>
+                            <span>Apply in Choice Banking or the Bootstrap app - most people apply in less than 10 minutes¹</span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center mb-2">
+                            <i class="bi bi-check-circle-fill text-white me-2"></i>
+                            <span>Quick access to your money if we approve your loan²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- What is a car loan? -->
+        <section class="mb-5">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2 class="mb-4">What is a car loan?</h2>
+                    <p class="lead">A car loan is a way to borrow some or all of the money you need to buy a car.</p>
+                    <p>Whether you're buying from a dealership or a private seller, a car loan can help you spread the cost of your new vehicle over a period that suits your budget.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Car keys and paperwork" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </section>
+
+        <!-- How do car loans work? -->
+        <section class="mb-5">
+            <h2 class="mb-4">How do car loans work?</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="step-number mx-auto mb-3">1</div>
+                            <h5 class="card-title">Work out your budget</h5>
+                            <p class="card-text">Use our car loan calculator to see what your monthly repayments would be based on the amount you want to borrow.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="step-number mx-auto mb-3">2</div>
+                            <h5 class="card-title">Apply for your loan</h5>
+                            <p class="card-text">Apply through Choice Banking or our mobile app. Most applications take less than 10 minutes to complete.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="step-number mx-auto mb-3">3</div>
+                            <h5 class="card-title">Get your funds</h5>
+                            <p class="card-text">If approved, we'll pay the money directly into your account, usually on the same day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top-up option -->
+        <section class="mb-5">
+            <div class="row">
+                <div class="col-md-8">
+                    <h2 class="mb-4">Top-up option</h2>
+                    <p>Already have a car loan with us and need more funds? You can apply to increase your borrowing limit.</p>
+                    <p>If you just want to take out a second loan instead of topping up, that could be an option too.</p>
+                    <div class="info-box">
+                        <p class="mb-0"><strong>Note:</strong> Additional borrowing is subject to approval and your current financial circumstances.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Piggy bank with coins" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </section>
+
+        <!-- Choose your payment term -->
+        <section class="mb-5">
+            <h2 class="mb-4">Choose your payment term</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>The maximum loan repayment term is 5 years (60 months).</p>
+                    <p>You can get an idea of the rates and charges before taking out a loan by using our calculator. Please see the representative example below.</p>
+                    
+                    <h4 class="mt-4">Repaying your loan early</h4>
+                    <p>You can repay your loan early, in part or in full, whenever you like – there's no minimum payment period.</p>
+                    <p>If you repay in full, you'll pay the outstanding balance, as well as any interest accrued at the time. You can see what your early payment amount would be at any time in Online Banking or your mobile app.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Calendar and pen" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </section>
+
+        <!-- Car loan calculator -->
+        <section class="calculator-container mb-5">
+            <h2 class="text-center mb-4">Try our car loan calculator</h2>
+            <p class="text-center mb-4">Enter the amount you'd like to borrow and our car loan calculator will do the rest. The loan calculator must be based on the approximate APR for a representative number. For representative APR, amounts received will be implemented annually for our customers. Your actual rates and repayments may differ, and will be based on your personal circumstances, the loan amount and term.</p>
+            
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label for="loanAmount" class="form-label fw-bold">Amount</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">£</span>
+                                        <input type="number" class="form-control" id="loanAmount" value="10000" min="1000" max="50000" step="100">
+                                    </div>
+                                    <div class="mt-2">
+                                        <input type="range" class="form-range" id="loanAmountRange" min="1000" max="50000" step="100" value="10000">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Term</label>
+                                    <div class="d-flex flex-wrap">
+                                        <div class="loan-term-btn active">12 months</div>
+                                        <div class="loan-term-btn">24 months</div>
+                                        <div class="loan-term-btn">36 months</div>
+                                        <div class="loan-term-btn">48 months</div>
+                                        <div class="loan-term-btn">60 months</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row text-center bg-light py-3 rounded">
+                                <div class="col-md-4 border-end">
+                                    <h5 class="text-primary">Monthly repayment</h5>
+                                    <p class="h4 fw-bold">£194.35</p>
+                                    <small class="text-muted">The same every month</small>
+                                </div>
+                                <div class="col-md-4 border-end">
+                                    <h5 class="text-primary">Total amount payable</h5>
+                                    <p class="h4 fw-bold">£11,661.00</p>
+                                    <small class="text-muted">Loan required</small>
+                                </div>
+                                <div class="col-md-4">
+                                    <h5 class="text-primary">APR</h5>
+                                    <p class="h4 fw-bold">6.4%</p>
+                                    <small class="text-muted">Based on the details you entered</small>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <button class="btn btn-primary btn-lg w-100">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Representative example -->
+        <section class="mb-5">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Representative example</h4>
+                </div>
+                <div class="card-body">
+                    <p>6.4% APR Representative based on loans £10,000 repayable over 60 months at an interest rate of 6.4% pa (fixed)</p>
+                    <p>Monthly repayment of £194.35. Total amount payable £11,661.00</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Choice Banking</h5>
+                    <p>Providing financial solutions for over 50 years.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Us</h5>
+                    <p><i class="bi bi-telephone me-2"></i> 0800 123 4567</p>
+                    <p><i class="bi bi-envelope me-2"></i> info@choicebanking.com</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-white"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0">&copy; 2023 Choice Banking. All rights reserved.</p>
+                    <div class="disclaimer">
+                        <p class="mb-0">¹ Most people apply in less than 10 minutes. Application times may vary. ² Quick access to funds subject to approval and account verification.</p>
+                        <p class="mb-0">All loans are subject to status and approval. Applicants must be 18 or over. Terms and conditions apply.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple calculator functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const loanAmountInput = document.getElementById('loanAmount');
+            const loanAmountRange = document.getElementById('loanAmountRange');
+            const loanTermButtons = document.querySelectorAll('.loan-term-btn');
+            
+            // Sync the loan amount input and range slider
+            loanAmountInput.addEventListener('input', function() {
+                loanAmountRange.value = this.value;
+                updateCalculator();
+            });
+            
+            loanAmountRange.addEventListener('input', function() {
+                loanAmountInput.value = this.value;
+                updateCalculator();
+            });
+            
+            // Handle loan term selection
+            loanTermButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    loanTermButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    updateCalculator();
+                });
+            });
+            
+            // Update calculator display (simplified version)
+            function updateCalculator() {
+                // In a real implementation, this would calculate based on the loan amount and term
+                // For this example, we'll just update the display with placeholder values
+                const amount = parseInt(loanAmountInput.value);
+                const termElement = document.querySelector('.loan-term-btn.active');
+                const termText = termElement ? termElement.textContent : '60 months';
+                
+                // Simple calculation for demonstration
+                const monthly = (amount * 1.0661 / 60).toFixed(2);
+                const total = (monthly * 60).toFixed(2);
+                
+                // Update display
+                document.querySelector('.h4.fw-bold').textContent = `£${monthly}`;
+                document.querySelectorAll('.h4.fw-bold')[1].textContent = `£${total}`;
+            }
+        });
+    </script>
+</body>
+</html>

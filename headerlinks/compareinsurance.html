@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Insurance - Barclays</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: rgb(3, 3, 84);
+            --barclays-light-blue: rgb(229, 248, 255);
+            --barclays-dark-blue: rgb(0, 64, 87);
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--barclays-blue);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand img {
+            height: 40px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--barclays-blue) 0%, var(--barclays-dark-blue) 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 60px;
+        }
+        
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-light {
+            background-color: #f8f9fa;
+        }
+        
+        .section-title {
+            color: var(--barclays-blue);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .subsection-title {
+            color: var(--barclays-blue);
+            margin: 40px 0 20px 0;
+            font-weight: 600;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            background-color: var(--barclays-blue);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            padding: 20px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--barclays-blue);
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+        
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table th {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+        
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(3, 3, 84, 0.05);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--barclays-blue);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--barclays-blue) 0%, var(--barclays-dark-blue) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 15px;
+            margin: 60px 0;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--barclays-dark-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--barclays-blue);
+            color: var(--barclays-blue);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            background: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 60px 0 30px 0;
+        }
+        
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h5 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 30px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+                margin-bottom: 40px;
+            }
+            
+            .section {
+                padding: 40px 0;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .cta-section {
+                padding: 60px 20px;
+                margin: 40px 0;
+            }
+            
+            .table-responsive {
+                margin: 0 -15px;
+                border-radius: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+            
+            .section {
+                padding: 30px 0;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="./images/barclayslogo.svg" alt="Barclays" style="filter: brightness(0) invert(1);">
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Life Insurance</h1>
+                    <h2 class="h3 mb-4">When We Is Invested</h2>
+                    <p class="lead mb-4">The company has a number of business activities that are responsible for the financial reporting process. The company is committed to ensuring that we have a strong and inclusive life insurance system.</p>
+                    <button class="btn btn-light btn-lg me-3">Get a Quote</button>
+                    <button class="btn btn-outline-light btn-lg">Learn More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listing in your name Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Listing in your name</h2>
+            <h3 class="subsection-title">Our best types of life insurance</h3>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            Including goods insurance
+                        </div>
+                        <div class="card-body">
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>The company has a number of business activities that are responsible for the financial reporting process.</div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>The company is committed to ensuring that we have a strong and inclusive life insurance system.</div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    <div>The company is committed to ensuring that we have a strong and inclusive life insurance system.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            A Life Insurance Homepage profile
+                        </div>
+                        <div class="card-body">
+                            <p>The company has a number of business activities that are responsible for the financial reporting process.</p>
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <div>The company has a number of business activities that are responsible for the financial reporting process.</div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-arrow-right"></i>
+                                    <div>The company has a number of business activities that are responsible for the financial reporting process.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Section -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Eligibility life insurance terms</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Property</td>
+                            <td>Property insurance coverage details</td>
+                            <td>£50,000 - £500,000</td>
+                        </tr>
+                        <tr>
+                            <td>Non-current</td>
+                            <td>Long-term insurance policies</td>
+                            <td>10-30 years</td>
+                        </tr>
+                        <tr>
+                            <td>Life Cover</td>
+                            <td>Basic life insurance protection</td>
+                            <td>Up to £1,000,000</td>
+                        </tr>
+                        <tr>
+                            <td>Critical Illness</td>
+                            <td>Additional critical illness cover</td>
+                            <td>Optional add-on</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Information Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Information about life insurance</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <p class="mb-4">The company has a number of business activities that are responsible for the financial reporting process. The company has a number of business activities that are responsible for the financial reporting process.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Claim Approval Rate</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Customer Support</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">50K+</div>
+                            <div class="stat-label">Policies Issued</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Insurance Types -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Our other types of insurance</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Property Insurance</td>
+                            <td>Home and property protection</td>
+                            <td>Custom quotes</td>
+                        </tr>
+                        <tr>
+                            <td>Health Insurance</td>
+                            <td>Medical and health coverage</td>
+                            <td>Various plans</td>
+                        </tr>
+                        <tr>
+                            <td>Auto Insurance</td>
+                            <td>Vehicle and auto protection</td>
+                            <td>Competitive rates</td>
+                        </tr>
+                        <tr>
+                            <td>Travel Insurance</td>
+                            <td>International travel coverage</td>
+                            <td>Short-term plans</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Service Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Job over $1 million, including app customers</h2>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Service Type</th>
+                            <th>Description</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Legal information</td>
+                            <td>Legal support and guidance</td>
+                            <td>Included</td>
+                        </tr>
+                        <tr>
+                            <td>Customer service</td>
+                            <td>24/7 customer support</td>
+                            <td>Free</td>
+                        </tr>
+                        <tr>
+                            <td>Mobile App</td>
+                            <td>Digital policy management</td>
+                            <td>Available</td>
+                        </tr>
+                        <tr>
+                            <td>Claims Processing</td>
+                            <td>Fast claims handling</td>
+                            <td>48-hour guarantee</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Services -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">Financial Services</h2>
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header">
+                            Financial Services Overview
+                        </div>
+                        <div class="card-body">
+                            <ul class="feature-list">
+                                <li>
+                                    <i class="fas fa-chart-line"></i>
+                                    <div>The company has a number of business activities that are responsible for the financial reporting process.</div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-shield-alt"></i>
+                                    <div>The company has a number of business activities that are responsible for the financial reporting process.</div>
+                                </li>
+                                <li>
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                    <div>The company has a number of business activities that are responsible for the financial reporting process.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="mb-4">Ready to Protect Your Future?</h2>
+                    <p class="lead mb-4">Get a free life insurance quote today and secure your family's financial future.</p>
+                    <button class="btn btn-light btn-lg me-3">Get Started</button>
+                    <button class="btn btn-outline-light btn-lg">Contact Advisor</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h5>Life Insurance</h5>
+                    <ul>
+                        <li><a href="#">Term Life Insurance</a></li>
+                        <li><a href="#">Whole Life Insurance</a></li>
+                        <li><a href="#">Critical Illness Cover</a></li>
+                        <li><a href="#">Income Protection</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Customer Service</h5>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Claims Center</a></li>
+                        <li><a href="#">Policy Management</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>About Barclays</h5>
+                    <ul>
+                        <li><a href="#">Our Company</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press & Media</a></li>
+                        <li><a href="#">Corporate Responsibility</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Complaints</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Barclays Bank UK PLC. All rights reserved.</p>
+                <p>Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

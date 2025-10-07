@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barclays Avios Rewards | Barclays</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: #00aeef;
+            --barclays-dark-blue: #1a2a57;
+            --barclays-light-gray: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--barclays-blue) !important;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .nav-link:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--barclays-blue);
+        }
+        
+        .top-nav {
+            background-color: var(--barclays-dark-blue);
+            color: white;
+            padding: 10px 0;
+            font-size: 0.9rem;
+        }
+        
+        .top-nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--barclays-dark-blue) 0%, #2c3e6e 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            color: var(--barclays-dark-blue);
+            font-weight: 600;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--barclays-blue);
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #e6f7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--barclays-blue);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .info-box {
+            background-color: #e6f7ff;
+            border-left: 4px solid var(--barclays-blue);
+            padding: 25px;
+            border-radius: 0 8px 8px 0;
+            margin: 30px 0;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background-color: #e6f7ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--barclays-blue);
+            margin-right: 15px;
+        }
+        
+        .image-placeholder {
+            background-color: #e9ecef;
+            height: 300px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0090c5;
+            border-color: #0090c5;
+        }
+        
+        .btn-outline-primary {
+            color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark-blue);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer h5 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        
+        .card-title {
+            color: var(--barclays-dark-blue);
+            font-weight: 600;
+        }
+        
+        .highlight {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+        }
+        
+        .avios-balance {
+            background: linear-gradient(135deg, #1a2a57 0%, #2c3e6e 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .avios-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .avios-label {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .pricing-card {
+            border: 2px solid var(--barclays-blue);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .pricing-header {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .pricing-body {
+            padding: 25px;
+        }
+        
+        .product-comparison {
+            background-color: #f8f9fa;
+            padding: 40px 0;
+        }
+        
+        .comparison-table {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .comparison-header {
+            background-color: var(--barclays-dark-blue);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+        
+        .comparison-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-cell {
+            padding: 15px;
+            flex: 1;
+        }
+        
+        .comparison-cell:first-child {
+            font-weight: 500;
+            background-color: #f8f9fa;
+        }
+        
+        .step-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--barclays-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <a href="#">Personal Banking</a>
+                    <a href="#">Premier Banking</a>
+                    <a href="#">Business Banking</a>
+                    <a href="#">Wealth Management</a>
+                    <a href="#">Corporate</a>
+                </div>
+                <div>
+                    <a href="#">Register</a>
+                    <a href="#">Contact us</a>
+                    <a href="#">Find Barclays</a>
+                    <a href="#">Search</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Accounts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Savings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investments</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Credit Cards</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Ways to bank</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help and support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Barclays Avios Rewards</h1>
+                    <p class="lead mb-4">Collect Avios now to spend on flights, hotels and more with British Airways</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#" class="btn btn-primary btn-lg">Join Now</a>
+                        <a href="#" class="btn btn-outline-light btn-lg">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="image-placeholder mt-4 mt-lg-0">
+                        Travel Destination Image
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avios Balance Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="avios-balance">
+                <div class="avios-value">3,890</div>
+                <div class="avios-label">Avios Collected</div>
+                <p class="mt-3">Check how many Avios you've collected with us in the Rewards section of your Barclays app</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rewards Overview -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">For just £12 per month</h2>
+            <p class="text-center mb-5">You'll receive the following rewards (eligibility and conditions apply)</p>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card feature-card text-center h-100">
+                        <div class="card-body">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <h4 class="card-title">1,500 Avios every month</h4>
+                            <p>Watch your Avios balance grow in the Barclays app and spend them on future trips.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card feature-card text-center h-100">
+                        <div class="card-body">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <h4 class="card-title">Joining & anniversary rewards</h4>
+                            <p>Receive a joining bonus and choose between bonus Avios or cabin upgrades each year.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card feature-card text-center h-100">
+                        <div class="card-body">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-couch"></i>
+                            </div>
+                            <h4 class="card-title">Airport Lounge Membership</h4>
+                            <p>Access airport lounges worldwide with discounted passes through DragonPass.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card feature-card text-center h-100">
+                        <div class="card-body">
+                            <div class="feature-icon mx-auto">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h4 class="card-title">Extra Avios with products</h4>
+                            <p>Collect more Avios when you have mortgages, insurance or loans with us.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Your Next Trip -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title">Plan your next trip with Barclays Avios Rewards</h2>
+                    <p>If you're looking forward to planning your next holiday, discovering new destinations or reuniting with friends and family, Barclays Avios Rewards can help you get closer to the travel you want.</p>
+                    
+                    <div class="info-box mt-4">
+                        <h4>Collect and spend Avios</h4>
+                        <p>You could collect at least 20,500 Avios - enough for a peak British Airways return economy (Euro Traveller) flight to Nice by the end of your first year. Collecting Avios helps bring you closer to the travel experiences you want, from flights and hotels to car hire and more.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="image-placeholder h-100">
+                        Travel Planning Image
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reward Details -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center">Your Avios Rewards</h2>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h4 class="card-title">Monthly Avios</h4>
+                            <p>You'll receive 1,500 Avios every month, helping your travel fund grow consistently.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h4 class="card-title">Joining Bonus</h4>
+                            <p>Receive 25,000 Avios if you're a new customer and complete a full switch, or 2,500 Avios if you've been with us for 4+ months.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-award"></i>
+                            </div>
+                            <h4 class="card-title">Anniversary Reward</h4>
+                            <p>Each year, choose between 7,000 bonus Avios or a British Airways cabin upgrade voucher.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-couch"></i>
+                            </div>
+                            <h4 class="card-title">Airport Lounge Membership</h4>
+                            <p>Escape the crowds and relax in comfort with free refreshments and Wi-Fi. Access discounted passes to airport lounges worldwide or swap passes for meal vouchers or spa treatments.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h4 class="card-title">Barclaycard Avios Plus</h4>
+                            <p>Get £5 back every month when you have both Barclays Avios Rewards (£12/month) and Barclaycard Avios Plus (£20/month). Plus, receive 4 complimentary lounge passes each year.</p>
+                            <a href="#" class="btn btn-outline-primary mt-3">Discover Barclaycard Avios Plus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Join -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">How to start collecting Avios with us</h2>
+            <p class="mb-5">You can join Barclays Avios Rewards in the Barclays app. To be eligible, you'll need to meet the following requirements:</p>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">Eligibility Requirements</h4>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-pound-sign"></i>
+                                </div>
+                                <div>
+                                    <h5>Pay a £12 monthly fee</h5>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h5>Be a Premier customer or have a Personal Wealth current account</h5>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-plane"></i>
+                                </div>
+                                <div>
+                                    <h5>Have, or open, a British Airways Club membership</h5>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div>
+                                    <h5>Agree to paperless statements for all accounts</h5>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div>
+                                    <h5>Be a UK resident registered for the Barclays app</h5>
+                                </div>
+                            </div>
+                            
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div>
+                                    <h5>Choose between Avios Rewards or Blue Rewards - not both</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="card-title mb-4">Get Started</h4>
+                            
+                            <div class="step-card">
+                                <div class="step-number">1</div>
+                                <h5>Check Eligibility</h5>
+                                <p>Make sure you meet the requirements for Barclays Avios Rewards</p>
+                            </div>
+                            
+                            <div class="step-card">
+                                <div class="step-number">2</div>
+                                <h5>Download the App</h5>
+                                <p>You'll need the Barclays app to join Barclays Avios Rewards</p>
+                            </div>
+                            
+                            <div class="step-card">
+                                <div class="step-number">3</div>
+                                <h5>Switch It On</h5>
+                                <p>Activate Avios Rewards in the rewards section of the app</p>
+                            </div>
+                            
+                            <div class="d-grid gap-2 mt-4">
+                                <a href="#" class="btn btn-primary">Join Now in the App</a>
+                                <a href="#" class="btn btn-outline-primary">Download the Barclays App</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collect More Avios -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">How to collect even more Avios</h2>
+            <p class="mb-5">You'll collect extra Avios when you have, or open, these products with us:</p>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h4 class="card-title">Mortgages</h4>
+                            <p>Collect 700 monthly Avios for having a residential or personal buy-to-let mortgage with us. Plus, get a 2,000 Avios joining bonus for new mortgages.</p>
+                            <a href="#" class="btn btn-outline-primary mt-3">Explore Mortgages</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4 class="card-title">Life Insurance</h4>
+                            <p>Receive 150-500 Avios each month for up to 12 months when you have life insurance with us, depending on your coverage.</p>
+                            <a href="#" class="btn btn-outline-primary mt-3">Explore Insurance</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <div class="feature-icon">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <h4 class="card-title">Barclayloan</h4>
+                            <p>Get 200 Avios each month for each Barclayloan (minimum £5,000) plus a 2,000 Avios joining bonus for new loans.</p>
+                            <a href="#" class="btn btn-outline-primary mt-3">Explore Loans</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barclaycard Options -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Collect Avios with your everyday spending</h2>
+            <p class="text-center mb-5">Barclaycard Avios helps you reconnect with friends and family and explore special destinations old and new. Collect Avios for every £1 you spend on eligible purchases to use on flights, hotels and more.</p>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="card pricing-card h-100">
+                        <div class="pricing-header">
+                            <h4>Barclaycard Avios</h4>
+                            <h3>£0 Monthly Fee</h3>
+                        </div>
+                        <div class="pricing-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Collect 5,000 Avios if you spend £1,000 in your first three months</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Collect 1 Avios for every £1 you spend on eligible purchases</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Spend £20,000 annually for cabin upgrade or 7,000 bonus Avios</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Spend everywhere that accepts Mastercard</li>
+                            </ul>
+                            <div class="mt-4">
+                                <h5>Representative Example</h5>
+                                <p>29.9% APR (variable) based on credit limit of £1,200</p>
+                            </div>
+                            <a href="#" class="btn btn-primary w-100 mt-3">Apply for Barclaycard Avios</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <div class="card pricing-card h-100">
+                        <div class="pricing-header">
+                            <h4>Barclaycard Avios Plus</h4>
+                            <h3>£20 Monthly Fee</h3>
+                        </div>
+                        <div class="pricing-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Collect 25,000 Avios if you spend £3,000 in your first three months</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Collect 1.5 Avios for every £1 you spend on eligible purchases</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Spend £10,000 annually for cabin upgrade or 7,000 bonus Avios</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Spend everywhere that accepts Mastercard</li>
+                            </ul>
+                            <div class="mt-4">
+                                <h5>Representative Example</h5>
+                                <p>80.1% APR (variable) based on credit limit of £1,200</p>
+                            </div>
+                            <a href="#" class="btn btn-primary w-100 mt-3">Apply for Barclaycard Avios Plus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5>Current Accounts</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Compare accounts</a></li>
+                        <li><a href="#">Premier Banking</a></li>
+                        <li><a href="#">Wealth Management</a></li>
+                        <li><a href="#">Switch to Barclays</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <h5>Credit Cards</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Barclaycard Avios</a></li>
+                        <li><a href="#">Barclaycard Avios Plus</a></li>
+                        <li><a href="#">Compare credit cards</a></li>
+                        <li><a href="#">Credit card rewards</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <h5>Important Information</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms & conditions</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Cookie policy</a></li>
+                        <li><a href="#">Eligibility criteria</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-3 mb-4">
+                    <h5>Help & Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Find a branch</a></li>
+                        <li><a href="#">Service status</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Barclays Bank UK PLC. Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority (Financial Services Register No. 122702).</p>
+                <p class="mt-2">Eligibility and conditions apply. You must be a UK resident to apply for Barclays Avios Rewards.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

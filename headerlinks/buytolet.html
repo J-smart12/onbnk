@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy-to-Let Mortgages - Barclays</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: #00AEEF;
+            --barclays-dark: #1E1E1E;
+            --barclays-light: #F5F5F5;
+            --barclays-green: #28a745;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--barclays-blue) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--barclays-blue) 0%, #0066A1 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+        
+        .feature-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            transition: transform 0.3s;
+            height: 100%;
+            border: none;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .info-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--barclays-blue);
+        }
+        
+        .rate-card {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .rate-card:hover {
+            border-color: var(--barclays-blue);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary {
+            color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .section-title {
+            border-bottom: 2px solid var(--barclays-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .highlight-box {
+            background-color: #e8f4fd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .application-option {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            height: 100%;
+        }
+        
+        .application-option:hover {
+            border-color: var(--barclays-blue);
+        }
+        
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            color: var(--barclays-green);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ccc, transparent);
+            margin: 2rem 0;
+        }
+        
+        .property-image {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            border-radius: 8px;
+        }
+        
+        .phone-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--barclays-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-university me-2"></i>BARCLAYS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Mortgages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Loans</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help & Support</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="btn btn-outline-primary me-2">Log in</a>
+                    <a href="#" class="btn btn-primary">Get a mortgage</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold">Buy-to-let mortgages</h1>
+                    <p class="lead">Mortgages, guides and tools for property investors</p>
+                    <div class="mt-4">
+                        <ul class="feature-list">
+                            <li>Products designed for those who want to invest in property</li>
+                            <li>A wide range of options to help you buy and remortgage buy-to-let homes</li>
+                            <li>Specialist landlord insurance to help you protect your property investments</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Investment Property" class="img-fluid rounded shadow property-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- What is Buy-to-Let Section -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="info-card">
+                    <h3 class="section-title">What's a buy-to-let mortgage?</h3>
+                    <p>Buy-to-let mortgages are designed to help you buy a property that you intend to rent out to other people. The specific criteria usually depend on the rental income rather than just your personal income.</p>
+                    <p>Although requirements may vary based on individual circumstances, typically, your application will depend on the potential rental income for a buy-to-let mortgage.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- How We Can Help Section -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="highlight-box h-100">
+                    <h4>How we can help</h4>
+                    <p>Find out whether you're eligible and learn more about buy-to-let mortgages, whether you're investing for the first time or expanding your portfolio.</p>
+                    <a href="#" class="btn btn-primary">Check eligibility</a>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="highlight-box h-100">
+                    <h4>Buy-to-let calculator</h4>
+                    <p>See if we could help with your buy-to-let plan by answering a few questions based on your circumstances, income and property plans.</p>
+                    <a href="#" class="btn btn-primary">Use calculator</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- How to Buy to Let Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h3 class="section-title">How to buy to let</h3>
+            </div>
+            <div class="col-md-8">
+                <h5>Practical tips for landlords</h5>
+                <p>Everything you need to know about becoming a landlord – from finding the right property to managing tenants – including information about utilities, legal obligations and property investment strategies.</p>
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="fas fa-search text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6>Property Selection</h6>
+                                <p class="small">Find properties with strong rental potential and good location.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="fas fa-file-contract text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6>Legal Requirements</h6>
+                                <p class="small">Understand your obligations as a landlord and tenant rights.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="fas fa-chart-line text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6>Financial Planning</h6>
+                                <p class="small">Calculate potential rental yields and manage your investment.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="d-flex">
+                            <i class="fas fa-tools text-primary me-3 mt-1"></i>
+                            <div>
+                                <h6>Property Management</h6>
+                                <p class="small">Maintain your property and handle tenant relationships.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Landlord Tips" class="img-fluid rounded property-image">
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Mortgage Rates Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h3 class="section-title">Our latest buy-to-let rates</h3>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="rate-card h-100">
+                    <h5>Our best buy-to-let mortgage rates</h5>
+                    <p>Competitive rates for property investors looking to purchase or remortgage rental properties.</p>
+                    <div class="mt-3">
+                        <h4 class="text-primary">From 3.89%</h4>
+                        <p class="small text-muted">Fixed for 2 years | 60% LTV</p>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary mt-3">View all rates</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="rate-card h-100">
+                    <h5>Exclusive buy-to-let rates</h5>
+                    <p>Special rates for existing Barclays customers and portfolio landlords with multiple properties.</p>
+                    <div class="mt-3">
+                        <h4 class="text-primary">From 3.65%</h4>
+                        <p class="small text-muted">Fixed for 5 years | 65% LTV</p>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary mt-3">Check eligibility</a>
+                </div>
+            </div>
+            
+            <div class="col-12 mt-4">
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="info-card h-100">
+                            <h6>Portfolio landlord mortgages</h6>
+                            <p>If you're an experienced landlord with multiple properties, we could help whether you want to purchase additional properties or remortgage your existing portfolio.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="info-card h-100">
+                            <h6>Professional landlord mortgages</h6>
+                            <p>These mortgages are designed for serious property investors and would be considered alongside your business banking arrangements.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="info-card h-100">
+                            <h6>Customer buy-to-let rates</h6>
+                            <p>Existing Barclays customers may benefit from preferential rates and streamlined application processes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- How to Apply Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h3 class="section-title">How to apply</h3>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="application-option">
+                    <i class="fas fa-comments fa-3x text-primary mb-3"></i>
+                    <h5>Chat to us online</h5>
+                    <p>If you already bank online with us, you can start a chat through Online Banking to discuss your buy-to-let mortgage options.</p>
+                    <a href="#" class="btn btn-outline-primary">Start online chat</a>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="application-option">
+                    <i class="fas fa-calendar-alt fa-3x text-primary mb-3"></i>
+                    <h5>Book your appointment</h5>
+                    <p>Schedule an appointment with one of our mortgage advisors - available in branch, by phone, or via video call.</p>
+                    <div class="phone-number mt-3">0333 202 7580</div>
+                    <p class="small text-muted">Monday to Friday, 8am-6pm</p>
+                    <a href="#" class="btn btn-outline-primary mt-2">Book appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- FAQ Section -->
+        <div class="row mb-5">
+            <div class="col-12 mb-4">
+                <h3 class="section-title">About buying to let</h3>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="faq-item">
+                    <h5>Can I use a buy-to-let mortgage for my own home?</h5>
+                    <p>No, you can't use a buy-to-let mortgage for your own home - these mortgages are specifically designed for rental properties. You'll need a standard residential mortgage for a property you plan to live in.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h5>How easy is it to get a buy-to-let mortgage?</h5>
+                    <p>While the application process for a buy-to-let mortgage is similar to applying for a residential mortgage, lenders typically focus more on the potential rental income rather than just your personal income. We'll assess the property's rental potential and consider your circumstances, including how many rental properties you already own and your experience as a landlord.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h5>What's the criteria for a buy-to-let mortgage?</h5>
+                    <p>Generally, you'll need a minimum income threshold to apply for a buy-to-let mortgage. If you're considering a portfolio application, additional criteria may apply. You don't necessarily need to have a specific property in mind to get an agreement in principle. We'll assess your income, existing borrowing, and the potential rental income of properties you're considering.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <h5>More questions about buying to let?</h5>
+                    <p>For more information on buying to let, see our comprehensive guide to property investment or speak with one of our mortgage advisors.</p>
+                    <a href="#" class="btn btn-sm btn-outline-primary">View investment guide</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="info-card">
+                    <h6>Important information</h6>
+                    <p class="small">Your property may be repossessed if you do not keep up repayments on your mortgage.</p>
+                    <p class="small">Buy-to-let mortgages are not regulated by the Financial Conduct Authority.</p>
+                    <p class="small">Tax treatment depends on your individual circumstances and may be subject to change.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Our products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Current Accounts</a></li>
+                        <li><a href="#">Mortgages</a></li>
+                        <li><a href="#">Buy-to-Let</a></li>
+                        <li><a href="#">Savings</a></li>
+                        <li><a href="#">Insurance</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Mortgage help</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Mortgage calculator</a></li>
+                        <li><a href="#">First-time buyers</a></li>
+                        <li><a href="#">Buy-to-let guide</a></li>
+                        <li><a href="#">Remortgaging</a></li>
+                        <li><a href="#">Mortgage rates</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Help & FAQs</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Branch locator</a></li>
+                        <li><a href="#">Security Centre</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>About Barclays</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Investor relations</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-8">
+                    <p class="small mb-2">Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+                    <p class="small mb-2">Your property may be repossessed if you do not keep up repayments on your mortgage.</p>
+                    <p class="small">Buy-to-let mortgages are not regulated by the Financial Conduct Authority.</p>
+                    <p class="small">Registered office for all: 1 Churchill Place, London E14 5HP</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex justify-content-md-end mt-3 mt-md-0">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-3">
+                <div class="col-12">
+                    <p class="small mb-0">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms & Conditions</a>
+                        <a href="#" class="me-3">Cookie Policy</a>
+                        <a href="#" class="me-3">Accessibility</a>
+                        <a href="#">Security</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

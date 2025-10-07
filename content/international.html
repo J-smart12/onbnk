@@ -1,3 +1,735 @@
-<p>
-    international
-</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barclays International Banking</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-dark: #00aeef;
+            --barclays-light: #e6f7fd;
+            --barclays-dark-blue: #1e2b45;
+            --barclays-gray: #f5f5f5;
+            --barclays-text: #333333;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            color: var(--barclays-text);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        .top-nav {
+            background-color: var(--barclays-dark-blue);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .top-nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+        
+        .main-nav {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            color: var(--barclays-dark) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--barclays-text) !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        
+        .nav-link:hover {
+            color: var(--barclays-dark) !important;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: var(--barclays-light);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-weight: 700;
+            color: var(--barclays-dark-blue);
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-dark);
+            border-color: var(--barclays-dark);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0099d6;
+            border-color: #0099d6;
+        }
+        
+        .btn-outline-primary {
+            color: var(--barclays-dark);
+            border-color: var(--barclays-dark);
+            padding: 10px 25px;
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-dark);
+            border-color: var(--barclays-dark);
+        }
+        
+        /* Section Styles */
+        .section-title {
+            color: var(--barclays-dark-blue);
+            font-weight: 700;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--barclays-dark);
+        }
+        
+        .feature-box {
+            padding: 30px 20px;
+            border-radius: 5px;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-dark);
+            margin-bottom: 20px;
+        }
+        
+        .feature-box h3 {
+            color: var(--barclays-dark-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        /* Who We Serve Section */
+        .serve-box {
+            background-color: white;
+            border-radius: 5px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .serve-box:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .serve-box h3 {
+            color: var(--barclays-dark-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        /* Services Section */
+        .service-card {
+            background-color: white;
+            border-radius: 5px;
+            padding: 25px;
+            height: 100%;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .service-card h4 {
+            color: var(--barclays-dark-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .service-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .service-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .service-list li:before {
+            content: '+';
+            position: absolute;
+            left: 0;
+            color: var(--barclays-dark);
+            font-weight: bold;
+        }
+        
+        /* Application Section */
+        .application-section {
+            background-color: var(--barclays-light);
+            padding: 60px 0;
+        }
+        
+        .requirement-box {
+            background-color: white;
+            border-radius: 5px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        
+        .requirement-box h4 {
+            color: var(--barclays-dark-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        /* Insights Section */
+        .insight-card {
+            background-color: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .insight-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+        
+        .insight-content {
+            padding: 20px;
+        }
+        
+        .insight-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .insight-card h4 {
+            color: var(--barclays-dark-blue);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer-top {
+            background-color: var(--barclays-dark-blue);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-top h5 {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer-top a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-top a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-bottom {
+            background-color: #1a2439;
+            color: white;
+            padding: 20px 0;
+            font-size: 0.9rem;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Image Styles */
+        .hero-image {
+            height: 400px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .app-image {
+            height: 400px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .insight-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .top-nav{
+                display: none;
+            }
+            .hero {
+                padding: 50px 0;
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                text-align: center;
+            }
+            
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .navbar-collapse {
+                background-color: white;
+                padding: 20px;
+                border-radius: 5px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <a href="../index.html">Personal banking</a>
+                    <a href="../content/corporate.html">Corporate Banking</a>
+                </div>
+                <div>
+                    <a href="../headerlinks/generalcontactuspage.html">Contact us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar navbar-expand-lg main-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Who we help</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">What we offer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Our services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">News and insights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help and Support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content fade-in">
+                    <h1>International Banking</h1>
+                    <h2>Know your way</h2>
+                    <p>Know your international banking partner is. We're here for you. We're here to help clients with £100,000 (or currency equivalent) to make international life smoother. And for those with £250,000 (or currency equivalent), we'll provide a personal Relationship Manager to give bespoke, expert guidance.</p>
+                    <button class="btn btn-primary me-3">Request a call back</button>
+                    <button class="btn btn-outline-primary">Open additional options</button>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <!-- Hero image -->
+                    <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Advantages of International Banking with Barclays</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4 fade-in">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Offshore banking</h3>
+                        <p>Manage multiple currencies, get UK-regulated expert help with lending and investment solutions for both UK property and overseas products, and rest easy as your wealth is held securely offshore.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 fade-in">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>Years of trust</h3>
+                        <p>Over 330 to be precise. For more than three centuries as a British institution, we've been helping our clients meet their goals and international financial ambitions.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 fade-in">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3>Relationship Management</h3>
+                        <p>If you have more than £250,000 (or currency equivalent) with us, we'll provide you with a UK-based Relationship Manager, who can help you find the right financial solutions for your wealth ambitions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4 fade-in">
+                <div class="col-12">
+                    <div class="feature-box text-center" style="background-color: var(--barclays-light);">
+                        <h3>International expertise</h3>
+                        <p class="mb-0">Our international banking services can open up new financial planning benefits and opportunities, helping you make the most of your money across borders, streamline payments, and secure your assets in a safe and stable economic financial centre.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Serve Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Who we serve</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4 fade-in">
+                    <div class="serve-box">
+                        <h3>International clients</h3>
+                        <p>Manage your wealth internationally. Are you looking to grow and protect your wealth offshore? We can help you maximise your wealth through investments, foreign exchange or UK property.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 fade-in">
+                    <div class="serve-box">
+                        <h3>Clients moving to the UK</h3>
+                        <p>Feel at home the moment you land. Whether you've already relocated to the UK or are planning to soon, our International Bank Account will help make the journey smoother.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 fade-in">
+                    <div class="serve-box">
+                        <h3>Expats</h3>
+                        <p>Relocating and living abroad. Are you living or working overseas? Our International Bank Account can provide familiar support in unfamiliar territory.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Our international banking services and products</h2>
+            <p class="mb-5">Everything you'll need to live a seamless international life.</p>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="service-card">
+                        <h4>Investments</h4>
+                        <ul class="service-list">
+                            <li>International experts</li>
+                            <li>Personalised solutions</li>
+                            <li>International reach</li>
+                            <li>Flexible products</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="service-card">
+                        <h4>Savings</h4>
+                        <ul class="service-list">
+                            <li>International Reserve Accounts in USD, EUR or GBP</li>
+                            <li>Long and short-term options</li>
+                            <li>Overseas wealth management</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="service-card">
+                        <h4>Banking</h4>
+                        <ul class="service-list">
+                            <li>Easy online access</li>
+                            <li>Accounts in USD, EUR or GBP</li>
+                            <li>Currency Accounts in over 40 currencies</li>
+                            <li>Available in over 35 countries</li>
+                            <li>Multicurrency treasury deposits</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="service-card">
+                        <h4>Mortgages</h4>
+                        <ul class="service-list">
+                            <li>Pre-arrival mortgage set up</li>
+                            <li>Overseas income considered</li>
+                            <li>Local experts</li>
+                        </ul>
+                        <button class="btn btn-outline-primary mt-3">Explore mortgages</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Section -->
+    <section class="application-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0 fade-in">
+                    <h2 class="section-title">Apply for an account today</h2>
+                    <p>Opening a Barclays International Bank account is straightforward and you'll have a choice of three major currencies - sterling, euros, or US dollars.</p>
+                    
+                    <div class="requirement-box fade-in">
+                        <h4>Residence in a qualifying country</h4>
+                        <p>We offer bank accounts in over 35 countries internationally</p>
+                    </div>
+                    
+                    <div class="requirement-box fade-in">
+                        <h4>A minimum of £100,000 (or currency equivalent)</h4>
+                        <p>This can be in savings and/or investments across all your accounts with us</p>
+                    </div>
+                    
+                    <div class="requirement-box fade-in">
+                        <h4>A minimum of £250,000 (or currency equivalent) for Relationship Management</h4>
+                        <p>Get access to an expert who can explore your financial goals in detail. Learn more about the benefits of having a Relationship Manager</p>
+                    </div>
+                    
+                    <button class="btn btn-primary mt-3">Request a call back</button>
+                </div>
+                <div class="col-lg-6 fade-in">
+                    <!-- App image -->
+                    <div class="app-image" style="background-image: url('https://images.unsplash.com/photo-1563013546-7e49aed59d5a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');">
+                        <span style="font-size: 1.5rem; margin-bottom: 20px; font-weight: bold;">Flexible banking on the move</span>
+                        <p style="max-width: 400px;">Digitally access your international banking accounts and investments 24/7, wherever you are in the world and keep your important documents safe and secure with our simple to use mobile app.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">News and insights</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="insight-card">
+                        <div class="insight-image" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                        <div class="insight-content">
+                            <div class="insight-date">9 Sep 2025</div>
+                            <h4>When the US dollar stumbles: What investors should know</h4>
+                            <p>A weaker US dollar can ripple through markets, from commodities to global shares.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="insight-card">
+                        <div class="insight-image" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                        <div class="insight-content">
+                            <div class="insight-date">9 Sep 2025</div>
+                            <h4>Inflation: Here to stay?</h4>
+                            <p>How concerned should investors be about whether the recent surge in US and UK prices is a blip or a more permanent squeeze on living standards?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="insight-card">
+                        <div class="insight-image" style="background-image: url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                        <div class="insight-content">
+                            <div class="insight-date">9 Jun 2025</div>
+                            <h4>AI's back — and it's just getting started</h4>
+                            <p>Artificial intelligence is back on investors' radars (after a brief trade war pause) - with rising usage, rapid advances and the next chapter yet to unfold.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4 fade-in">
+                    <div class="insight-card">
+                        <div class="insight-image" style="background-image: url('https://images.unsplash.com/photo-1554224154-2604c2c2593b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');"></div>
+                        <div class="insight-content">
+                            <div class="insight-date">9 Jun 2025</div>
+                            <h4>It's all happening, all at once</h4>
+                            <p>As the dust settles on aggressive US tariffs and trade relationships adjust, the global economy is likely to slow this year, but should avoid recession.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4 fade-in">
+                <button class="btn btn-outline-primary">More News and insights</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 mb-4 fade-in">
+                        <h5>Get in touch</h5>
+                        <p><strong>New customers</strong><br>Still got questions or looking to set up an account?</p>
+                        <p><strong>Existing customers</strong><br>Want even more from your Barclays International Bank experience?</p>
+                    </div>
+                    <div class="col-md-3 mb-4 fade-in">
+                        <h5>Important information</h5>
+                        <a href="#">Minimum balance requirements</a>
+                        <a href="#">International Bank Account fees</a>
+                        <a href="#">Accessibility</a>
+                        <a href="#">Contact us</a>
+                        <a href="#">Careers</a>
+                    </div>
+                    <div class="col-md-3 mb-4 fade-in">
+                        <h5>Terms & Policies</h5>
+                        <a href="#">Cookies</a>
+                        <a href="#">Terms and conditions</a>
+                        <a href="#">Privacy policy</a>
+                        <a href="#">Banking rates and fees</a>
+                        <a href="#">Fraud prevention and digital security</a>
+                        <a href="#">Site map</a>
+                    </div>
+                    <div class="col-md-3 mb-4 fade-in">
+                        <h5>Connect with us</h5>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                        <a href="#" class="mt-3">Press and media</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8 fade-in">
+                        <p>The value of investments, and any income can fall, as well as rise, so you could get back less than you invested. Your home may be repossessed if you do not keep up repayments on your mortgage.</p>
+                        <p>Barclays offers private and overseas banking, credit and investment solutions to its clients through Barclays Bank PLC and its subsidiary companies. Barclays Bank PLC is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority (Financial Services Register No. 122702) and is a member of the London Stock Exchange and Aquis. Registered in England. Registered No. 1026167. Registered Office: 1 Churchill Place, London E14 SHP.</p>
+                        <p>Barclays Bank PLC, Jersey Branch has its principal business address in Jersey at 13 Library Place, St Helier, Jersey and is regulated by the Jersey Financial Services Commission.</p>
+                        <p>Barclays Bank PLC, Isle of Man Branch has its principal place of business at Eagle Court, 25 Circular Road, Douglas, Isle of Man and is licensed by the Isle of Man Financial Services Authority.</p>
+                        <p>Barclays Bank PLC, Guernsey Branch has its principal place of business at St Julian's Court, St Julian's Avenue, St Peter Port, Guernsey and is licensed by the Guernsey Financial Services Commission for Banking, Lending, Credit & Finance and Investment Business.</p>
+                        <p>Each Branch places funds with other parts of Barclays Bank Group and thus financial standing is linked to that of the Barclays Group. Publicly available information, including reports and accounts, can be found at www.barclays.com.</p>
+                        <p>Deposits made with Barclays Bank PLC are only covered by the scheme in the jurisdiction where the account is held. Your eligible deposits with Barclays Bank PLC in London are protected up to a total of £85,000 by the Financial Services Compensation Scheme, the UK's deposit guarantee scheme, details are available at www.fscs.org.uk.</p>
+                        <p>Barclays Bank PLC, Jersey branch is a participant in the Jersey Banking Depositor Compensation Scheme. Full details of the Scheme and banking groups covered are available on the States of Jersey website www.gov.je/dcs or on request.</p>
+                        <p>Barclays Bank PLC, Guernsey Branch, is a participant in the Guernsey Banking Deposit Compensation Scheme. Full details are available on the Schemes website at www.dcs.gg or on request. The Schemes in Jersey and Guernsey offer protection for eligible or qualifying deposits up to £50,000, subject to certain limitations. The maximum total amount of compensation is capped at £100,000,000 in any 5-year period.</p>
+                        <p>Deposits made with Barclays Bank PLC, Isle of Man Branch are covered by the Isle of Man Depositors Compensation Scheme as set out in the Depositors' Compensation Scheme Regulations 2010. Deposits made are placed with other parts of the Barclays Group and thus financial standing is linked to that of the Barclays Group. Publicly available information, including reports and accounts, can be found at www.barclays.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Intersection Observer for scroll animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up Intersection Observer for fade-in animations
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            fadeElements.forEach(element => {
+                fadeObserver.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

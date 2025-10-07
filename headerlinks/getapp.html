@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Barclays App</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-blue: #00AEEF;
+            --barclays-dark: #1E1E1E;
+            --barclays-light: #F5F5F5;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--barclays-blue) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--barclays-blue) 0%, #0066A1 100%);
+            color: white;
+            padding: 4rem 0;
+        }
+        
+        .feature-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+            height: 100%;
+            border: none;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-card {
+            border-left: 4px solid var(--barclays-blue);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .btn-outline-primary {
+            color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--barclays-blue);
+            color: white;
+        }
+        
+        .app-badge {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .section-title {
+            border-bottom: 2px solid var(--barclays-blue);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+        
+        .testimonial {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .app-showcase {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--barclays-blue), transparent);
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-university me-2"></i>BARCLAYS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Banking</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Borrowing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Investing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insurance</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Help & Support</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#" class="btn btn-outline-primary me-2">Log in</a>
+                    <a href="#" class="btn btn-primary">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold">The Barclays app</h1>
+                    <p class="lead">Join 12 million Barclays customers using our app</p>
+                    <div class="testimonial">
+                        <p class="fst-italic">"You can easily manage your accounts, make payments and manage all your banking services securely."</p>
+                    </div>
+                    <div class="mt-4">
+                        <h5>Get the Barclays app</h5>
+                        <div class="d-flex mt-3">
+                            <a href="#" class="me-3">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/1200px-Download_on_the_App_Store_Badge.svg.png" alt="App Store" class="app-badge">
+                            </a>
+                            <a href="#">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/2560px-Google_Play_Store_badge_EN.svg.png" alt="Google Play" class="app-badge">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Barclays App on Phone" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <!-- App Features -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-5">
+                <h2 class="section-title">Manage your money with the Barclays app</h2>
+            </div>
+            
+            <!-- Pay & Transfer -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-money-bill-transfer"></i>
+                        </div>
+                        <h4 class="card-title">Pay & Transfer</h4>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Transfer money easily</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Standard payments to individuals and businesses</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Regular payment scheduling</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Pay bills in advance</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Send payment requests</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Spending Insights -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h4 class="card-title">See your spending</h4>
+                        <p class="card-text mt-3">Get a clear overview of your spending with categorized insights and visual reports to help you manage your budget effectively.</p>
+                        <p class="text-muted">Track your expenses by category and set spending limits.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card Control -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="feature-card card h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="feature-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h4 class="card-title">Stay in control of your card</h4>
+                        <p class="card-text mt-3">You can set spending limits for different payment types, temporarily freeze your card, and receive instant notifications for transactions.</p>
+                        <p class="text-muted">Manage your card security with just a few taps.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Additional Features -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="d-flex h-100">
+                    <div class="me-4">
+                        <i class="fas fa-comments fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h4>Send us a message</h4>
+                        <p>Contact our support team directly through the app. We'll respond quickly to your queries and provide the assistance you need without requiring phone calls or branch visits.</p>
+                        <p class="text-muted">Get help with your banking questions anytime, anywhere.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="app-showcase h-100">
+                    <h3>Experience the app</h3>
+                    <p>See how the Barclays app can simplify your banking</p>
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="App Interface" class="img-fluid rounded mt-3">
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- More Reasons Section -->
+        <div class="row mb-5">
+            <div class="col-12 text-center mb-4">
+                <h2 class="section-title">More reasons to use the app</h2>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 text-center border-0">
+                    <div class="card-body p-4">
+                        <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                        <h5>Secure banking</h5>
+                        <p>With enterprise-grade security features including biometric authentication and encryption, your financial data remains protected at all times.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 text-center border-0">
+                    <div class="card-body p-4">
+                        <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+                        <h5>Pay in a cheque</h5>
+                        <p>Simply take a photo of your cheque using your phone's camera to deposit it instantly, without visiting a branch.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 text-center border-0">
+                    <div class="card-body p-4">
+                        <i class="fas fa-life-ring fa-3x text-primary mb-3"></i>
+                        <h5>Get some help</h5>
+                        <p>Quick access to support resources, FAQs, and live chat help you resolve issues quickly without waiting on hold.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Download CTA -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="bg-light rounded p-5 text-center">
+                    <h3>Ready to get started?</h3>
+                    <p class="lead mb-4">Download the Barclays app today and take control of your finances</p>
+                    <div class="d-flex justify-content-center flex-wrap">
+                        <a href="#" class="btn btn-primary btn-lg me-3 mb-2">
+                            <i class="fab fa-apple me-2"></i> Download on App Store
+                        </a>
+                        <a href="#" class="btn btn-primary btn-lg mb-2">
+                            <i class="fab fa-google-play me-2"></i> Get it on Google Play
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Banking</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Current Accounts</a></li>
+                        <li><a href="#">Savings</a></li>
+                        <li><a href="#">Credit Cards</a></li>
+                        <li><a href="#">Mortgages</a></li>
+                        <li><a href="#">Loans</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Borrowing</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Personal Loans</a></li>
+                        <li><a href="#">Mortgages</a></li>
+                        <li><a href="#">Overdrafts</a></li>
+                        <li><a href="#">Credit Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Investing</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Investment ISA</a></li>
+                        <li><a href="#">Stocks & Shares</a></li>
+                        <li><a href="#">Wealth Management</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Help & FAQs</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Security Centre</a></li>
+                        <li><a href="#">Branch Locator</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-4 border-top">
+                <div class="col-md-6">
+                    <h6>Connect with us</h6>
+                    <div class="d-flex mt-3">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h6>Download our app</h6>
+                    <div class="d-flex mt-2">
+                        <a href="#" class="me-2">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/1200px-Download_on_the_App_Store_Badge.svg.png" alt="App Store" class="app-badge">
+                        </a>
+                        <a href="#">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/2560px-Google_Play_Store_badge_EN.svg.png" alt="Google Play" class="app-badge">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-12">
+                    <p class="small mb-2">Barclays Bank UK PLC. Authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority (Financial Services Register No. 759676).</p>
+                    <p class="small mb-2">Registered in England. Registered No. 9740322. Registered Office: 1 Churchill Place, London E14 5HP.</p>
+                    <p class="small">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms & Conditions</a>
+                        <a href="#" class="me-3">Cookie Policy</a>
+                        <a href="#" class="me-3">Accessibility</a>
+                        <a href="#">Security</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

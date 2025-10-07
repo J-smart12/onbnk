@@ -1,3 +1,558 @@
-<p>
-    private
-</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barclays Private Bank</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --barclays-dark: #1a2b6d;
+            --barclays-blue: #00aeef;
+            --barclays-light: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+        }
+        
+        .navbar-dark {
+            background-color: var(--barclays-dark);
+        }
+        
+        .top-links {
+            background-color: #f0f0f0;
+            font-size: 0.85rem;
+            padding: 5px 0;
+        }
+        
+        .top-links a {
+            color: var(--barclays-dark);
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(26, 43, 109, 0.8), rgba(26, 43, 109, 0.9)), url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            color: var(--barclays-dark);
+            border-bottom: 2px solid var(--barclays-blue);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: #0099d6;
+            border-color: #0099d6;
+        }
+        
+        .location-card {
+            background-color: var(--barclays-light);
+            border-left: 4px solid var(--barclays-blue);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--barclays-blue);
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .top-links {
+                display: none;
+            }
+            
+            .hero-section {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Links -->
+    <div class="top-links d-none d-md-block">
+        <div class="container">
+            <a href="#">Private Bank</a>
+            <a href="#">Channel Islands and Isle of Man</a>
+            <a href="#">International Banking</a>
+            <a href="../headerlinks/comparecurrentaccount.html">Investment Bank</a>
+            <a href="#">Corporate Banking</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <h2>BARCLAYS</h2>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown d-lg-none">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Banking Services
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Private Bank</a></li>
+                            <li><a class="dropdown-item" href="#">Channel Islands and Isle of Man</a></li>
+                            <li><a class="dropdown-item" href="#">International Banking</a></li>
+                            <li><a class="dropdown-item" href="#">Investment Bank</a></li>
+                            <li><a class="dropdown-item" href="#">Corporate Banking</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About us</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            What we offer
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Private Banking</a></li>
+                            <li><a class="dropdown-item" href="#">Wealth advisory</a></li>
+                            <li><a class="dropdown-item" href="#">Investment services</a></li>
+                            <li><a class="dropdown-item" href="#">Personalised banking and savings</a></li>
+                            <li><a class="dropdown-item" href="#">Lending solutions</a></li>
+                            <li><a class="dropdown-item" href="#">Strategic solutions</a></li>
+                            <li><a class="dropdown-item" href="#">Philanthropy</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Who we work with
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Family offices</a></li>
+                            <li><a class="dropdown-item" href="#">Charities and not-for-profits</a></li>
+                            <li><a class="dropdown-item" href="#">Digital banking</a></li>
+                            <li><a class="dropdown-item" href="#">Intermediaries and corporates</a></li>
+                            <li><a class="dropdown-item" href="#">Investment consultants</a></li>
+                            <li><a class="dropdown-item" href="#">Entrepreneurs</a></li>
+                            <li><a class="dropdown-item" href="#">Mortgage brokers</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Where we're located</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Digital services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Insights</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Support and information</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Barclays Private Bank</h1>
+                    <h2 class="mb-4">How will you influence tomorrow?</h2>
+                    <h3 class="mb-4">Trusts, Charities and Family Offices.</h3>
+                    <p class="lead mb-4">
+                        Based on a deep understanding of them, their families and businesses, we connect our clients to tailored opportunities and insights from across the Barclays Group. From philanthropy to private market access, and succession planning to sustainable investing, we recognise that each client has a different vision for the future.
+                    </p>
+                    <p class="mb-4">
+                        So, tell us, what world will you make possible? Let us help you bring your vision to life and truly influence tomorrow with confidence.
+                    </p>
+                    <a href="#" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play-circle me-2"></i> Read the video transcript
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Insights Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">See the latest from our in-house experts</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Market Perspectives">
+                        <div class="card-body">
+                            <h5 class="card-title">Market Perspectives October 2025</h5>
+                            <p class="card-text">As the buzz around artificial intelligence continues to drive equity markets higher, what might lie ahead for the rest of 2025?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1677442135337-6b0c49cc0e4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="AI Conversation">
+                        <div class="card-body">
+                            <h5 class="card-title">The future of AI: In conversation with Michael Wooldridge</h5>
+                            <p class="card-text">Renowned Oxford University AI expert Michael Wooldridge explores where AI stands today, what lies ahead, and the opportunities and risks it might bring.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1591824438703-46ce7abae4e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="French Riviera">
+                        <div class="card-body">
+                            <h5 class="card-title">French Riviera property: new shine, old allure</h5>
+                            <p class="card-text">Explore the French Riviera's timeless charm and modern luxury, from Monaco's new residences to sought-after coastal and Provencal homes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Market Perspectives September">
+                        <div class="card-body">
+                            <h5 class="card-title">Market Perspectives September 2025</h5>
+                            <p class="card-text">With several equity markets hitting fresh highs, despite persisting US tariff-induced uncertainty, find out what might lie ahead for investors this year.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p>Discover more from our experts; including our weekly podcast on market movements and our latest investment insights.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">What we offer</h2>
+            <p class="lead mb-5">
+                From philanthropy to private market access, and succession planning to sustainable investing, we recognise that each client wants different things from us.
+            </p>
+            <p class="mb-5">
+                We offer a sophisticated and agile range of investing, banking and lending solutions, suitable for an increasingly complex, fast-paced, and unpredictable world.
+            </p>
+            <p class="mb-5">
+                At the heart of each client relationship is a dedicated Private Banker. They can call on the deep expertise and resource of the wider Barclays Group, including our Corporate and Investment Bank.
+            </p>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h4>Private Banking</h4>
+                        <p>Working closely alongside you and your advisers, we'll invest the time in understanding your priorities and ambitions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Wealth advisory</h4>
+                        <p>Helping you protect and consolidate your wealth through services such as estate planning and retirement planning.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h4>Investment services</h4>
+                        <p>From day-to-day banking and lending support, to more complex and bespoke needs, our experts are here to help you.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4>Personalised banking and savings</h4>
+                        <p>Our Private Bank offers modern banking and saving products, designed to be compatible with our clients' bespoke, and sometimes-complex, lifestyles.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h4>Lending solutions</h4>
+                        <p>We can help find a solution for a property purchase, passion asset or to top up an investment via leverage.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h4>Strategic solutions</h4>
+                        <p>Exclusive or specialist investment opportunities from inside and outside the bank.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 mx-auto">
+                    <div class="text-center p-4">
+                        <div class="service-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h4>Philanthropy</h4>
+                        <p>We help find the right focus and approach for what matters to you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Work With Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title">Who we work with</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Family offices</h5>
+                            <p class="card-text">Looking to establish and develop a family office? Or do you need help reviewing and supporting your current structure? We have the expertise and the digital platforms for either scenario.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Charities and not-for-profits</h5>
+                            <p class="card-text">The Barclays Group is the biggest financial services provider for the UK charity sector. Our Private Bank has a dedicated team supporting not-for-profits.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Digital banking</h5>
+                            <p class="card-text">Innovative online and mobile services, for your everyday banking needs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Intermediaries and corporates</h5>
+                            <p class="card-text">From Switzerland, we handle the custody and execution of assets across many jurisdictions.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Investment consultants</h5>
+                            <p class="card-text">With a consistent and differentiated investment philosophy and proven processes, we have an unwavering commitment that helps each client influence, and invest in, their unique vision of tomorrow.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Entrepreneurs</h5>
+                            <p class="card-text">From individual founders of businesses, to multi-generational family businesses, and major shareholders of public and private companies, we can connect you to an impressive network and leverage the deep resources of the entire Barclays Group.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 mb-4 mx-auto">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Mortgage brokers</h5>
+                            <p class="card-text">We specialise in servicing ultra-high-net-worth clients, family offices, trusts and international clients looking to finance properties in the UK and overseas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Where We're Located Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Where we're located</h2>
+            <p class="mb-5">Our network of regional offices is backed by the global resources and experience of Barclays Group.</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>United Kingdom</h4>
+                        <p>Building on more than 330 years of banking experience.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>Middle East and North Africa</h4>
+                        <p>A growing presence across the region since 1864.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>Republic of Ireland</h4>
+                        <p>Based in Dublin and operating in Ireland since 1978.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>Monaco</h4>
+                        <p>The longest-serving foreign wealth manager in the principality.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>India</h4>
+                        <p>We've called India 'home' since 1979.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>Switzerland</h4>
+                        <p>Established in Geneva and Zurich in the mid-1980s.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>South Africa</h4>
+                        <p>Barclays has recently established an office in Johannesburg to serve our customer needs.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="location-card">
+                        <h4>Singapore</h4>
+                        <p>Serving family offices and ultra-high net-worth individuals across Asia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Discuss your financial needs with our experts</h2>
+                    <p>We serve clients who can establish an investment portfolio of at least £3 million (or local currency equivalent) in the UK or £5 million (or local currency equivalent) in other jurisdictions.</p>
+                    <p class="text-muted"><small>Investments can fall as well as rise in value. Your capital may be at risk.</small></p>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <a href="#" class="btn btn-primary btn-lg">Contact us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Important Information</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">About our services</a></li>
+                        <li><a href="#">Terms and conditions</a></li>
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                        <li><a href="#">Banking rates and fees</a></li>
+                        <li><a href="#">Full Privacy Notice</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Site map</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press and media</a></li>
+                        <li><a href="#">Fraud and security</a></li>
+                        <li><a href="#">Protect yourself from scams</a></li>
+                        <li><a href="#">Stewardship code</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Connect with us</h5>
+                    <div class="d-flex">
+                        <a href="#" class="me-3 text-white"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram fa-2x"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <h5>Contact us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">General enquiries</a></li>
+                        <li><a href="#">Find a branch</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="row">
+                    <div class="col-md-8">
+                        <p class="mb-2">Barclays offers private and overseas banking, credit and investment solutions to its clients through Barclays Bank PLC and its subsidiary companies.</p>
+                        <p class="mb-2">Barclays Bank PLC is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority (Financial Services Register No. 122702) and is a member of the London Stock Exchange and Aquis. Registered in England. Registered No. 1026167. Registered Office: 1 Churchill Place, London E14 5HP.</p>
+                        <p class="mb-0"><small>Copyright © 2025 Barclays Bank Plc</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

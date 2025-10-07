@@ -1,0 +1,661 @@
+<style>
+  .accountsxdiv h5,
+  .accountsxdivtwo h5,
+  .loans h5,
+  .creditcards h5,
+  .savings h5,
+  .investments h5,
+  .insurances h5,
+  .waytobanks h5,
+  .helpandsupports h5{
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .accountsxdiv a {
+    color: #0081eb;
+    text-decoration: none;
+  }
+
+  .accountsxdiv a:hover {
+    text-decoration: underline;
+  }
+
+  .h-rightsidex {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: #006DE3;
+  }
+
+  .buttonlogin {
+    padding: 5px 20px;
+    border-radius: 50px;
+    background-color: #001276;
+    color: white;
+  }
+
+  @media screen and (max-width: 892px) {
+    .bottomtestss {
+      display: none !important;
+    }
+    .h-rightsidex {
+      display: flex !important;
+      justify-self: flex-end;
+      padding-right: 130px;
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .bottomtestss {
+      display: none !important;
+    }
+    .h-rightsidex {
+      display: flex !important;
+      justify-self: flex-end;
+      padding-right: 20px !important;
+      gap: 20px;
+    }
+    .h-rightsidex .linkers {
+      display: none;
+    }
+    .isarules{
+      padding: 30px !important;
+    }
+  }
+
+  .bottomtestss a:hover {
+    color: #0974ee !important;
+  }
+  .displayasideout{
+    display: flex !important;
+  }
+  
+  /* Dynamic Dropdown Styles - UPDATED */
+  .dynamic-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-top: 1px solid #e0e0e0;
+  }
+  
+  .dynamic-dropdown.active {
+    display: block;
+  }
+  
+  .nav-link {
+    cursor: pointer;
+    transition: color 0.3s ease;
+    text-transform: capitalize;
+  }
+  
+  .nav-link:hover {
+    color: #0974ee !important;
+  }
+
+  /* Mobile animation fix */
+  [data-aos] {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Ensure proper spacing at bottom */
+  .container:last-child {
+    padding-bottom: 50px;
+  }
+
+  /* Fix for footer animations */
+  footer [data-aos] {
+    will-change: transform;
+  }
+
+  /* Mobile-specific fixes */
+  @media screen and (max-width: 768px) {
+    [data-aos] {
+      pointer-events: auto !important;
+    }
+    
+    .container {
+      overflow: hidden;
+    }
+    
+    /* Add extra padding to last container */
+    .container:last-of-type {
+      margin-bottom: 30px;
+    }
+    
+    /* Hide desktop dropdown on mobile */
+    .dynamic-dropdown {
+      display: none !important;
+    }
+  }
+
+  /* Dropdown content styles */
+  .dropdown-content {
+    padding: 20px;
+  }
+  
+  .dropdown-section {
+    margin-bottom: 20px;
+  }
+  
+  .dropdown-section h5 {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 5px;
+  }
+  
+  .dropdown-section a {
+    display: block;
+    color: #666;
+    padding: 5px 0;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  
+  .dropdown-section a:hover {
+    color: #006DE3;
+  }
+</style>
+
+<div class="text-light w-70 ps-lg-5 ps-0 fw-bold border-bottom border-1 border-gray-100 pb-3 position-relative">
+  <div class="bottomtestss d-flex fl gap-5 w-20" style="padding-left: 200px; flex-wrap: wrap;">
+    <a href="#" class="text-dark nav-link" data-menu="accounts">accounts</a>
+    <a href="#" class="text-dark nav-link" data-menu="mortgages">mortgages</a>
+    <a href="#" class="text-dark nav-link" data-menu="loans">loans</a>
+    <a href="#" class="text-dark nav-link" data-menu="credit-cards">creditcards</a>
+    <a href="#" class="text-dark nav-link" data-menu="savings">savings</a>
+    <a href="#" class="text-dark nav-link" data-menu="investment">investment</a>
+    <a href="#" class="text-dark nav-link" data-menu="insurance">Insurance</a>
+    <a href="#" class="text-dark nav-link" data-menu="ways-to-bank">ways-to-bank</a>
+    <a href="#" class="text-dark nav-link" data-menu="help-and-support">help-and-support</a>
+  </div>
+
+  <!-- Single Dynamic Dropdown Container - UPDATED -->
+  <div id="dynamicDropdown" class="dynamic-dropdown text-dark"></div>
+
+  <div class="h-rightsidex">
+    <div>
+      <img id="phoneicon" src="./icons/phone-flip (1).png" alt="">
+      <a class="linkers">Contact Us</a>
+    </div>
+    <div>
+      <img src="./icons/marker.png" alt="">
+      <a class="linkers">Find Barclays</a>
+    </div>
+    <div>
+      <img src="./icons/search (1).png" alt="">
+      <a class="linkers">Search</a>
+    </div>
+    <a class="h-login buttonlogin">Log in</a>
+  </div>
+</div>
+
+<!-- REST OF YOUR CONTENT REMAINS EXACTLY THE SAME -->
+<div class="container p-0 "  style="background-color:#00aeef;">
+  <div class="row p-2 p-md-3 p-lg-5 text-light g-0 " >
+    <div class="col-lg-6 p-5"  style="background-color:#001276;">
+      <p data-aos="fade-up" data-aos-delay="100">Personal Banking</p>
+      <h1 data-aos="fade-up" data-aos-delay="200">Get up to £500 if you <br> transfer to us</h1>
+      <p class="mb-4" data-aos="fade-up" data-aos-delay="300">
+        Use the ISA transfer-in service to move your ISA balance from another 
+        provider to a new or existing cash ISA with us. Request a transfer by 
+        28 November 2025 and be rewarded with up to £500.
+      </p>
+      <a href="" class=" bg-light mt-4 text-black" style="border-radius: 50px; padding: 14px 35px;" data-aos="zoom-in" data-aos-delay="400">Find out more</a>
+    </div>
+    <div class="col-lg-6" data-aos="fade-left" data-aos-delay="500">
+      <img src="../images/ffffffddddd.avif" alt="Bank offer" class="img-fluid w-100 h-100" style="object-fit: cover;">
+    </div>
+  </div>
+  <div class="row g-0  isarules"  style="background-color: rgb(216, 216, 216);  padding: 20px 20px 20px 100px;">
+    <div class="col-12" data-aos="fade-up" data-aos-delay="100">
+      <p class="">
+        ISA rules, terms and conditions, exclusions and eligibility apply. New 
+        and existing Barclays current account customers, 18+ & UK only. £25,000 
+        transfer required.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-3">
+  <!-- top section -->
+  <div class="row w-100">
+    <div class="col d-flex flex-column justify-content-center align-items-center text-center">
+      <h2 data-aos="fade-down" data-aos-delay="100">Explore all Barclays has to offer</h2>
+      <p data-aos="fade-down" data-aos-delay="200">
+        See how we can help you with current accounts, mortgages, insurance, 
+        loans, credit cards and savings accounts.
+      </p>
+    </div>
+  </div>
+
+  <!-- grid section -->
+  <div class="row w-100 mt-4">
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-left" data-aos-delay="100">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/creditcards.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Current accounts</h3>
+        <p class="mb-3">Find a current account that works for you.</p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">View current accounts</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-left" data-aos-delay="200">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/creditcards.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Credit cards</h3>
+        <p class="mb-3">Choice is the key to finding the right credit card.</p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">View credit cards</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-left" data-aos-delay="300">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/savingsccount.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Savings accounts</h3>
+        <p class="mb-3">Whatever you're dreaming of, you can start saving today.</p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">View savings accounts</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-left" data-aos-delay="400">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/loans.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Loans</h3>
+        <p class="mb-3">Focus on the future with a personal loan.</p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">View loans</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-right" data-aos-delay="100">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/mortgages.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Mortgages</h3>
+        <p class="mb-3">Take a look at the range of mortgages we can offer to help with your plans.</p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">View mortgages</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-right" data-aos-delay="200">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/insurance.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Insurance</h3>
+        <p class="mb-3">
+          Your safety net if things go wrong. Explore our life, tech, business 
+          and travel cover – including our Which? Best Buy Travel Insurance June 2024
+        </p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">View insurance</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-right" data-aos-delay="300">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/investments.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Investments</h3>
+        <p class="mb-3">
+          Whether you're a beginner, an expert or somewhere in between – we can 
+          help you make the most of your money.
+        </p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">View investments</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-3 mb-4" data-aos="flip-right" data-aos-delay="400">
+      <div class="p-4 h-100 text-start border rounded shadow-sm d-flex flex-column">
+        <img src="../images/offersandsubscritption.png" alt="" class="mb-3" style="width:40px;">
+        <h3 class="mb-2">Offers and subscriptions</h3>
+        <p class="mb-3">
+          Start enjoying your favourite offers and subscriptions through the 
+          Barclays app
+        </p>
+        <div class="mt-auto">
+          <a href="" class="btn btn-outline-primary rounded-pill w-100">Offers and subscriptions</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="container my-5">
+  <div class="row align-items-center text-center text-lg-start">
+    <!-- Text Column -->
+    <div class="col-12 col-lg-6 mb-4 mb-lg-0 d-flex flex-column justify-content-center">
+      <h2 class="fw-bold mb-3" data-aos="fade-right" data-aos-delay="100">Apple TV+ <br> now included</h2>
+      <p class="mb-4" data-aos="fade-right" data-aos-delay="200">
+        Get Apple TV+ when you join Barclays Blue Rewards. <br>
+        To join, eligibility, conditions and a £5 monthly fee apply.
+      </p>
+      <a href="" class="btn btn-outline-primary rounded-pill w-100" style="padding: 10px 25px; font-size: 1rem;" data-aos="zoom-in" data-aos-delay="300">
+        Join Blue Rewards
+      </a>
+    </div>
+
+    <!-- Image Column -->
+    <div class="col-12 col-lg-6 d-flex justify-content-center" data-aos="fade-left" data-aos-delay="400">
+      <img src="../images/appletvimage.jpeg" alt="Apple TV Offer" class="img-fluid rounded">
+    </div>
+  </div>
+</div>
+
+
+<div class="container my-5">
+  <!-- Top section -->
+  <div class="row text-center mb-5">
+    <div class="col-12 d-flex flex-column justify-content-center align-items-center">
+      <h3 class="fw-bold mb-3" data-aos="fade-down" data-aos-delay="100">
+        We're here to help if you have a residential mortgage with us
+      </h3>
+      <p class="mb-4" data-aos="fade-down" data-aos-delay="200">
+        We're supporting the new Mortgage Charter announced by the Government on Friday 23 June 2023. <br>
+        Take a look at our mortgage support hub to see what help we have available.
+      </p>
+      <a href="" class="btn btn-outline-primary rounded-pill " style="padding: 8px 10px; font-size: 0.95rem;" data-aos="zoom-in" data-aos-delay="300">
+        Mortgage support hub
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom section -->
+  <div class="row align-items-center text-center text-lg-start">
+    <!-- Image on the left -->
+    <div class="col-12 col-lg-6 d-flex justify-content-center mb-4 mb-lg-0 px-lg-5" data-aos="fade-right" data-aos-delay="100">
+      <img src="../images/money management.jpeg" alt="Money management" class="img-fluid rounded">
+    </div>
+
+    <!-- Text on the right -->
+    <div class="col-12 col-lg-6 d-flex flex-column justify-content-center align-items-center align-items-lg-start px-lg-5">
+      <h2 class="fw-bolder mb-3" data-aos="fade-left" data-aos-delay="200">Money <br> management</h2>
+      <p class="mb-4" data-aos="fade-left" data-aos-delay="300">
+        Learn how to take control of your money with help from <br>
+        our tips, tools and support.
+      </p>
+      <a href="" class="btn btn-outline-primary rounded-pill w-100" style="padding: 8px 10px; font-size: 0.95rem;" data-aos="zoom-in" data-aos-delay="400">
+        Manage your money
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<div class="container my-5">
+  <!-- Row 1 -->
+  <div class="row text-center mb-5">
+    <div class="col-12 d-flex flex-column justify-content-center align-items-center">
+      <h3 class="fw-bold mb-3" data-aos="fade-up" data-aos-delay="100">Independent service quality survey results</h3>
+      <p data-aos="fade-up" data-aos-delay="200">
+        Personal current accounts <br>
+        An independent survey asked customers if they would recommend their personal current account provider to friends and family.
+      </p>
+    </div>
+  </div>
+
+  <!-- Row 2 (two large side-by-side images with text below) -->
+  <div class="row text-center mb-5">
+    <!-- Great Britain -->
+    <div class="col-12 col-md-6 d-flex flex-column align-items-center mb-4 mb-md-0" data-aos="flip-up" data-aos-delay="100">
+      <img src="../images/greatbritian.png" alt="Great Britain" class="img-fluid w-100 mb-3" style="max-height: 300px; object-fit: cover;">
+      <h4 class="fw-bold mb-3">Great Britain</h4>
+      <a href="" class="btn btn-outline-primary rounded-pill w-100" 
+         style="width: 100px; padding: 6px 0; font-size: 0.9rem; white-space: nowrap;">
+        View results
+      </a>
+    </div>
+
+    <!-- Northern Ireland -->
+    <div class="col-12 col-md-6 d-flex flex-column align-items-center" data-aos="flip-up" data-aos-delay="200">
+      <img src="../images/northern ireland.png" alt="Northern Ireland" class="img-fluid w-100 mb-3" style="max-height: 300px; object-fit: cover;">
+      <h4 class="fw-bold mb-3">Northern Ireland</h4>
+      <a href="" class="btn btn-outline-primary rounded-pill w-100" 
+         style="width: 100px; padding: 6px 0; font-size: 0.9rem; white-space: nowrap;">
+        View results
+      </a>
+    </div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="row text-center">
+    <div class="col-12 d-flex flex-column justify-content-center align-items-center">
+      <p data-aos="fade-up" data-aos-delay="100">
+        The Financial Conduct Authority also requires us to publish information about service.  
+        The requirement to publish the Financial Conduct Authority Service Quality Information 
+        for personal current accounts can be found here
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<div class="container my-5 text-center">
+  <h3 class="fw-bold mb-4" data-aos="fade-down" data-aos-delay="100">Authorised push payment (APP) scams rankings in 2023</h3>
+  <p class="mb-3" data-aos="fade-down" data-aos-delay="150">
+    Authorised push payment (APP) fraud happens when someone is tricked into transferring money to a fraudster's bank account.
+  </p>
+  <p class="mb-3" data-aos="fade-down" data-aos-delay="200">
+    These charts use data given to the Payment Systems Regulator (PSR) by major banking groups in the UK in 2023.
+  </p>
+  <p data-aos="fade-down" data-aos-delay="250">
+    You can read the full report by visiting <br>
+    <a href="https://www.psr.org.uk/app-fraud-data" target="_blank">
+      https://www.psr.org.uk/app-fraud-data
+    </a>
+  </p>
+</div>
+
+<div class="container my-5">
+  <div class="row gy-5">
+    <!-- First Card -->
+    <div class="col-12 col-lg-6" data-aos="fade-right" data-aos-delay="100">
+      <div class="d-flex flex-column align-items-center text-center h-100 p-3 border rounded">
+        <div>
+          <h3 class="fw-bold mb-3">Share of APP scams refunded</h3>
+          <p class="mb-4">
+            This is the proportion of total APP fraud losses that were reimbursed, ranked out of 14 firms.
+          </p>
+        </div>
+        <div class="flex-grow-1 d-flex justify-content-center align-items-center mb-4">
+          <img src="../images/appscam.png" alt="APP scams refunded" class="img-fluid" style="max-width: 300px;">
+        </div>
+        <a href="" class="btn btn-outline-primary rounded-pill w-100" 
+           style="width: 180px; white-space: nowrap;">
+          Read full report &gt;
+        </a>
+      </div>
+    </div>
+
+    <!-- Second Card -->
+    <div class="col-12 col-lg-6" data-aos="fade-left" data-aos-delay="200">
+      <div class="d-flex flex-column align-items-center text-center h-100 p-3 border rounded">
+        <div>
+          <h3 class="fw-bold mb-3">APP scams sent per £million transactions</h3>
+          <p class="mb-4">
+            This is the amount of money sent from the victim's account to the scammer, ranked out of 14 firms.
+            <br><br>
+            For example, for every £1 million of Barclays transactions sent in 2023, £135 was lost to APP scams.
+          </p>
+        </div>
+        <div class="flex-grow-1 d-flex justify-content-center align-items-center mb-4">
+          <img src="../images/appscam.png" alt="APP scams transactions" class="img-fluid" style="max-width: 300px;">
+        </div>
+        <a href="" class="btn btn-outline-primary rounded-pill" 
+           style="width: 180px; white-space: nowrap;">
+          Read full report &gt;
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container my-5">
+  <div class="row gy-5">
+    <!-- First Card -->
+    <div class="col-12 col-lg-6" data-aos="zoom-in" data-aos-delay="100">
+      <div class="d-flex flex-column align-items-center text-center h-100 p-3 border rounded">
+        <div>
+          <h3 class="fw-bold mb-3">
+            APP scams received per £million transactions: <br> 
+            smaller UK banks and payment firms
+          </h3>
+          <p class="mb-4">
+            This is the amount of money received into the scammer's account from the victim, ranked out of <br> all UK banks and payment firms.
+            <br><br>
+            For example, for every £1 million received into consumer's accounts at Skrill, £18,550 of it was APP scams.
+          </p>
+        </div>
+        <div class="flex-grow-1 d-flex justify-content-center align-items-center mb-4">
+          <img src="../images/apscamthree.png" alt="APP scams smaller banks" class="img-fluid" style="max-width: 320px;">
+        </div>
+        <a href="" class="btn btn-outline-primary rounded-pill"
+           style="width: 180px; white-space: nowrap;">
+          Read full report &gt;
+        </a>
+      </div>
+    </div>
+
+    <!-- Second Card -->
+    <div class="col-12 col-lg-6" data-aos="zoom-in" data-aos-delay="200">
+      <div class="d-flex flex-column align-items-center text-center h-100 p-3 border rounded">
+        <div>
+          <h3 class="fw-bold mb-3">
+            APP scams received per £million transactions: <br>
+            major UK banks and building societies
+          </h3>
+          <p class="mb-4">
+            This is the amount of money received into the scammer's account from the victim, ranked out of all UK banks and payment firms.
+            <br><br>
+            For example, for every £1 million received into consumer's accounts at Barclays, £67 of it was APP scams.
+          </p>
+        </div>
+        <div class="flex-grow-1 d-flex justify-content-center align-items-center mb-4">
+          <img src="../images/appscamfour.png" alt="APP scams major banks" class="img-fluid" style="max-width: 320px;">
+        </div>
+        <a href="" class="btn btn-outline-primary rounded-pill"
+           style="width: 180px; white-space: nowrap;">
+          Read full report &gt;
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div data-aos="fade-up" data-aos-delay="100">
+ <a href="" style="justify-self:center; display: flex; margin: 10px 0;">Find out more about how we protect you</a></div>
+<footer class="container mt-5">
+  <!-- Row 1: Important Info -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h3 class="fw-bold" data-aos="fade-down" data-aos-delay="100">Important information</h3>
+      <ol class="mt-2">
+        <li data-aos="fade-up" data-aos-delay="150">
+          You must be 16 or over and have a Barclays current account, mortgage account
+          or a Barclaycard to use the Barclays app. If you're 11 to 15, you can use
+          another version of the app. Terms and conditions apply. (Return to reference)
+        </li>
+        <li data-aos="fade-up" data-aos-delay="200">
+          Cashback on eligible purchases only. Terms, conditions and exclusions apply.
+          (Return to reference)
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Row 2: Links -->
+  <div class="row text-start gy-4 mb-5">
+    <div class="col-12 col-md-3">
+      <h3 class="fw-bold" data-aos="fade-right" data-aos-delay="100">Our products</h3>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="150">Current accounts</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="200">Savings</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="250">Loans</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="300">Mortgages</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="350">Insurance</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="400">Credit cards</a>
+    </div>
+    <div class="col-12 col-md-3">
+      <h3 class="fw-bold" data-aos="fade-right" data-aos-delay="100">Help</h3>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="150">Help & FAQS</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="200">Money worries</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="250">Report fraud or a scam</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="300">Report card lost or stolen</a>
+      <a href="#" class="d-block" data-aos="fade-right" data-aos-delay="350">Access to cash</a>
+    </div>
+    <div class="col-12 col-md-3">
+      <h3 class="fw-bold" data-aos="fade-left" data-aos-delay="100">Site information</h3>
+      <a href="#" class="d-block" data-aos="fade-left" data-aos-delay="150">Important information</a>
+      <a href="#" class="d-block" data-aos="fade-left" data-aos-delay="200">Accessibility</a>
+      <a href="#" class="d-block" data-aos="fade-left" data-aos-delay="250">Privacy policy</a>
+      <a href="#" class="d-block" data-aos="fade-left" data-aos-delay="300">Cookie policy</a>
+    </div>
+    <div class="col-12 col-md-3">
+      <h3 class="fw-bold" data-aos="fade-left" data-aos-delay="100">Find us</h3>
+      <a href="#" class="d-block" data-aos="fade-left" data-aos-delay="150">Find Barclays</a>
+      <a href="#" class="d-block" data-aos="fade-left" data-aos-delay="200">Service status</a>
+      <a href="#" class="d-block" data-aos="fade-left" data-aos-delay="250">Careers</a>
+    </div>
+  </div>
+
+  <!-- Row 3: Stacked Layout -->
+  <div class="row text-center gy-4">
+    <!-- Download app -->
+    <div class="col-12" data-aos="fade-up" data-aos-delay="100">
+      <p class="fw-bold mb-2">Download the Barclays app</p>
+      <img src="../images/appstore.svg" alt="App Store" class="me-2" style="width:120px;">
+      <img src="../images/googleplay.svg" alt="Google Play" style="width:120px;">
+    </div>
+
+    <!-- Legal text -->
+    <div class="col-12" data-aos="fade-up" data-aos-delay="200">
+      <p class="small mb-0">
+        Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential
+        Regulation Authority and regulated by the Financial Conduct Authority and the
+        Prudential Regulation Authority. <br><br>
+        Barclays Insurance Services Company Limited and Barclays Investment Solutions
+        Limited are each authorised and regulated by the Financial Conduct Authority. <br><br>
+        Registered office for all: 1 Churchill Place, London E14 5HP
+      </p>
+    </div>
+
+    <!-- Social icons -->
+    <div class="col-12" data-aos="fade-up" data-aos-delay="300">
+      <div class="d-flex justify-content-center gap-3">
+        <img src="../images/facebookicon.svg" alt="Facebook" style="width:40px;">
+        <img src="../images/ximage.svg" alt="Twitter/X" style="width:40px;">
+        <img src="../images/inimage.svg" alt="LinkedIn" style="width:40px;">
+        <!-- Instagram icon (PNG version) -->
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:40px;">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- REMOVED THE DUPLICATE SCRIPT SECTION - Using the one from main.html -->

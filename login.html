@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+    <div class="d-flex justify-content-between p-3 px-5">
+        <div class="logo">
+            <img src="./images/apple-touch-icon-120x120.png" style="width: 40px;" alt="">
+            <img src="./images/barclayslogo.svg" alt="" style="width: 130px;">
+        </div>
+        <div class="secure text-primary">
+                <p class="" style="font-weight: bolder;">Secure</p>
+        </div>
+    </div>
+    <div class="w-100 p-5 justify-content-start d-flex align-items-center " style="background-color: rgb(229, 248, 255); color: rgb(3, 3, 84);">
+        <span style="width: 4px; height: 50px; margin-right: 10px;  background-color: rgb(0, 64, 87);" ></span>
+        <h1>Log in to Online Banking</h1>
+    </div>
+
+    <div class="d-flex flex-column w-100 p-5 align-items-left">
+        <h2>How would you like to log in?</h2>
+        <p>Not registered for Online Banking? <a href="./register.html">Register now</a> </p>
+    </div>
+    
+    <div class="buttondivs border-bottom-2 border-secondary">
+        <button id="membershipBtn" class="login-btn active">Membership Number</button>
+        <button id="cardBtn" class="login-btn">Card Number</button>
+        <button id="sortCodeBtn" class="login-btn">Sort code and account number</button>
+    </div>
+    
+    <div class="inputss">
+        <form id="loginForm">
+            <!-- Last Name Field (Always visible) -->
+            <h4>Last name</h4>
+            <input type="text" name="lastName" required>
+            
+            <!-- Dynamic Fields Container -->
+            <div id="dynamicFields">
+                <!-- Default: Membership Number -->
+                <h4>Membership number (12 digits)</h4>
+                <input type="text" name="membershipNumber" pattern="[0-9]{12}" title="Please enter 12-digit membership number">
+                <p style="margin: 10px 0 20px 0;"><a href="">Don't know your membership number?</a></p>
+            </div>
+            
+            <div class="checkbox-section">
+                <input type="checkbox" name="rememberMe">
+                <div class="checkbox-text">
+                    <h5>Remember my last name and login method (optional)</h5>
+                    <p>Don't tick the box if you're using a public or shared device</p>
+                </div>
+            </div>
+            
+            <button type="submit">Continue</button>
+        </form>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <h3>Frequently asked questions</h3>
+        <ul>
+            <li><a href="#">How to reset your memorable word and passcode</a></li>
+            <li><a href="#">Is saving my details safe?</a></li>
+            <li><a href="#">Service status</a></li>
+            <li><a href="#">What does error code 6 mean?</a></li>
+            <li><a href="#">How do I login with Mobile Piksentry?</a></li>
+        </ul>
+    </div>
+
+    <!-- Help Section -->
+    <div class="help-section">
+        <h3>Need more help?</h3>
+        <button class="help-btn" ><a href="./headerlinks/generalcontactuspage.html">Contact Us</a></button>
+    </div>
+
+    <!-- Footer Links -->
+    <div class="footer-links">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h5>Service status</h5>
+                <ul>
+                    <li><a href="#">Online Banking</a></li>
+                    <li><a href="#">Mobile App</a></li>
+                    <li><a href="#">Telephone Banking</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Contact us</h5>
+                <ul>
+                    <li><a href="#">Help & support</a></li>
+                    <li><a href="#">Send a message</a></li>
+                    <li><a href="#">Call us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Security</h5>
+                <ul>
+                    <li><a href="#">Stay secure online</a></li>
+                    <li><a href="#">Security centre</a></li>
+                    <li><a href="#">Fraud prevention</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h5>Accessibility</h5>
+                <ul>
+                    <li><a href="#">Accessibility statement</a></li>
+                    <li><a href="#">Accessibility help</a></li>
+                    <li><a href="#">Site map</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Section -->
+    <div class="legal-section">
+        <p><a href="#" class="cookies-link">See our cookies policy</a></p>
+        <p>Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+        <p>Barclays Insurance Services Company Limited and Barclays Investment Solutions Limited are each authorised and regulated by the Financial Conduct Authority.</p>
+        <p>Registered office for all: 1 Churchill Place, London E14 5HP</p>
+    </div>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const membershipBtn = document.getElementById('membershipBtn');
+            const cardBtn = document.getElementById('cardBtn');
+            const sortCodeBtn = document.getElementById('sortCodeBtn');
+            const dynamicFields = document.getElementById('dynamicFields');
+            const loginForm = document.getElementById('loginForm');
+            const loginBtns = document.querySelectorAll('.login-btn');
+
+            // Function to update form fields based on selected login method
+            function updateFormFields(method) {
+                // Clear existing dynamic fields
+                dynamicFields.innerHTML = '';
+
+                switch(method) {
+                    case 'membership':
+                        dynamicFields.innerHTML = `
+                            <h4>Membership number (12 digits)</h4>
+                            <input type="text" name="membershipNumber" pattern="[0-9]{12}" title="Please enter 12-digit membership number" required>
+                            <p style="margin: 10px 0 20px 0;"><a href="#">Don't know your membership number?</a></p>
+                        `;
+                        break;
+                    
+                    case 'card':
+                        dynamicFields.innerHTML = `
+                            <h4>Card number</h4>
+                            <input type="text" name="cardNumber" pattern="[0-9]{16}" title="Please enter 16-digit card number" required>
+                        `;
+                        break;
+                    
+                    case 'sortCode':
+                        dynamicFields.innerHTML = `
+                            <div class="account-details">
+                                <h4>Sort code</h4>
+                                <input type="text" name="sortCode" pattern="[0-9]{2}-[0-9]{2}-[0-9]{2}" placeholder="00-00-00" title="Please enter sort code in format 00-00-00" required>
+                                
+                                <h4>Account number</h4>
+                                <input type="text" name="accountNumber" pattern="[0-9]{8}" title="Please enter 8-digit account number" required>
+                            </div>
+                        `;
+                        break;
+                }
+            }
+
+            // Add click event listeners to login buttons
+            loginBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    loginBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update form fields based on clicked button
+                    if (this.id === 'membershipBtn') {
+                        updateFormFields('membership');
+                    } else if (this.id === 'cardBtn') {
+                        updateFormFields('card');
+                    } else if (this.id === 'sortCodeBtn') {
+                        updateFormFields('sortCode');
+                    }
+                });
+            });
+
+            // Form submission handler (ready for backend integration)
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(loginForm);
+                const loginData = Object.fromEntries(formData);
+                
+                // Here you would send the data to your backend
+                console.log('Login data:', loginData);
+                
+                // For now, just show an alert
+                alert('Form would be submitted to backend with: ' + JSON.stringify(loginData));
+                
+                // Backend integration example:
+                // fetch('/api/login', {
+                //     method: 'POST',
+                //     headers: {
+                //         'Content-Type': 'application/json',
+                //     },
+                //     body: JSON.stringify(loginData)
+                // })
+                // .then(response => response.json())
+                // .then(data => {
+                //     // Handle response
+                // })
+                // .catch(error => {
+                //     console.error('Error:', error);
+                // });
+            });
+        });
+    </script>
+    
+    <style>
+        .inputss{
+            margin-top: 40px;
+            padding-left: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        .inputss input{
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            font-size: 14px;
+            margin: 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .checkbox-section{
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            margin: 20px 0;
+        }
+        .checkbox-section input{
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        .checkbox-text{
+            display: flex;
+            flex-direction: column;
+        }
+        .checkbox-text h5{
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        .checkbox-text p{
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        .inputss button{
+            padding: 20px 30px;
+            margin-bottom: 50px;
+            background-color: rgb(3, 3, 78);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 200px;
+        }
+        .buttondivs{
+            border-bottom: 2px solid black;
+            padding-left: 40px;
+            display: flex;
+            gap: 10px;
+        }
+        .login-btn{
+            width: max-content;
+            padding: 10px 15px;
+            transition: .25s ease;
+            border: none;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            cursor: pointer;
+        }
+        .login-btn.active{
+            background-color: rgb(3, 3, 78);
+            color: white;
+        }
+        button:active{
+            background-color: rgb(165, 165, 165);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 40px;
+            padding: 40px;
+            background-color: rgb(248, 249, 250);
+        }
+        .faq-section h3 {
+            color: rgb(3, 3, 84);
+            margin-bottom: 25px;
+        }
+        .faq-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .faq-section li {
+            padding: 12px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .faq-section a {
+            color: rgb(3, 3, 84);
+            text-decoration: none;
+        }
+        .faq-section a:hover {
+            text-decoration: underline;
+        }
+
+        /* Help Section */
+        .help-section {
+            padding: 30px 40px;
+            text-align: center;
+        }
+        .help-section h3 {
+            color: rgb(3, 3, 84);
+            margin-bottom: 20px;
+        }
+        .help-btn {
+            padding: 12px 25px;
+            background-color: white;
+            color: rgb(3, 3, 84);
+            border: 1px solid rgb(3, 3, 84);
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Footer Links */
+        .footer-links {
+            background-color: rgb(241, 241, 241);
+            padding: 30px 40px;
+        }
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+        .footer-column h5 {
+            color: rgb(3, 3, 84);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .footer-column ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .footer-column li {
+            margin-bottom: 8px;
+        }
+        .footer-column a {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        /* Legal Section */
+        .legal-section {
+            padding: 20px 40px;
+            background-color: rgb(233, 236, 239);
+            font-size: 12px;
+            color: rgb(108, 117, 125);
+        }
+        .legal-section p {
+            margin-bottom: 10px;
+        }
+        .cookies-link {
+            color: rgb(3, 3, 84);
+            text-decoration: none;
+        }
+        .cookies-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .buttondivs {
+                flex-direction: column;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .buttondivs button {
+                width: 100%;
+            }
+            .inputss, .faq-section, .help-section, .footer-links, .legal-section {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .footer-column {
+                flex: 100%;
+            }
+            .inputss button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .d-flex.p-5 {
+                padding: 20px !important;
+            }
+            .w-100.p-5 {
+                padding: 20px !important;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</body>
+</html>

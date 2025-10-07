@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - Investments | Barclays</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --barclays-blue: #00aeef;
+            --barclays-navy: #003c64;
+            --barclays-dark: #1d1d1d;
+            --barclays-light: #f5f7fa;
+            --barclays-green: #00a650;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar-custom {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--barclays-blue) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: var(--barclays-dark) !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: var(--barclays-blue) !important;
+        }
+        
+        .search-hero {
+            background: linear-gradient(rgba(0, 60, 100, 0.9), rgba(0, 60, 100, 0.9)), 
+                        url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .results-count {
+            color: var(--barclays-navy);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        
+        .result-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .result-category {
+            color: var(--barclays-blue);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .help-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--barclays-blue);
+            color: var(--barclays-navy);
+        }
+        
+        .feature-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--barclays-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .btn-barclays {
+            background-color: var(--barclays-blue);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+        }
+        
+        .btn-barclays:hover {
+            background-color: var(--barclays-navy);
+            color: white;
+        }
+        
+        .footer {
+            background-color: var(--barclays-dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-section {
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h5 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .pagination-custom .page-link {
+            color: var(--barclays-blue);
+            border: 1px solid #dee2e6;
+        }
+        
+        .pagination-custom .page-item.active .page-link {
+            background-color: var(--barclays-blue);
+            border-color: var(--barclays-blue);
+        }
+        
+        .content-image {
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .content-image img {
+            width: 100%;
+            height: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .search-hero {
+                padding: 2rem 0;
+            }
+            
+            .display-4 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">BARCLAYS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            Help & Support
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Banking</a></li>
+                            <li><a class="dropdown-item" href="#">Borrowing</a></li>
+                            <li><a class="dropdown-item" href="#">Savings</a></li>
+                            <li><a class="dropdown-item" href="#">Investments</a></li>
+                            <li><a class="dropdown-item" href="#">Insurance</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-search"></i> Search</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="bi bi-person"></i> Sign in</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Hero Section -->
+    <section class="search-hero">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-5 fw-bold mb-4">Help & Support</h1>
+                    <div class="search-box">
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-lg" placeholder="Search for help with investments, savings, accounts...">
+                            <button class="btn btn-barclays" type="button">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Results Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="results-count">99+ results for "investments"</h2>
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    Sort by: Most Relevant
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Most Relevant</a></li>
+                    <li><a class="dropdown-item" href="#">Most Recent</a></li>
+                    <li><a class="dropdown-item" href="#">A-Z</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="row">
+            <!-- Main Results Column -->
+            <div class="col-lg-8">
+                <!-- Active Funds Section -->
+                <section class="help-section">
+                    <div class="result-card">
+                        <div class="result-category">Active Funds</div>
+                        <h3>View our Active Funds list</h3>
+                        <p>Our active fund selection is made up of funds that have built upon established investment principles and proven strategies.</p>
+                        <a href="#" class="btn btn-barclays">View Funds</a>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-category">Active Funds</div>
+                        <h3>How we select our Active funds</h3>
+                        <p>Learn about our rigorous selection process for active funds and how we identify investment opportunities.</p>
+                        <a href="#" class="btn btn-outline-secondary">Learn More</a>
+                    </div>
+                </section>
+                
+                <!-- Smart Investor Section -->
+                <section class="help-section">
+                    <div class="result-card">
+                        <div class="result-category">Smart Investor</div>
+                        <h3>Research your investments with Smart Investor</h3>
+                        <p>Exploring investments on Smart Investor - discover the different types of investments available through our platform.</p>
+                        <a href="#" class="btn btn-barclays">Explore Smart Investor</a>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-category">Smart Investor</div>
+                        <h3>What investments Smart Investor has to offer</h3>
+                        <p>There's a huge range of investments for you to buy through Smart Investor. Explore shares, funds, ETFs and more.</p>
+                        <a href="#" class="btn btn-outline-secondary">View Investment Options</a>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-category">Smart Investor</div>
+                        <h3>Help grow your money starting from £50</h3>
+                        <p>Our low-cost and award-winning investment service makes investing accessible for everyone.</p>
+                        <a href="#" class="btn btn-barclays">Start Investing</a>
+                    </div>
+                </section>
+                
+                <!-- Additional Resources -->
+                <section class="help-section">
+                    <div class="result-card">
+                        <div class="result-category">Web Financial Group</div>
+                        <h3>Active Trader Platform</h3>
+                        <p>Web Financial Group Active Trader is a paid-for research service which helps you monitor markets and make informed decisions.</p>
+                        <a href="#" class="btn btn-outline-secondary">Learn More</a>
+                    </div>
+                    
+                    <div class="result-card">
+                        <div class="result-category">Video Guides</div>
+                        <h3>How to make a debit card payment into your Smart Investor account</h3>
+                        <p>Watch our step-by-step video showing how to make a debit card payment into your Smart Investor Investment Account or ISA.</p>
+                        <a href="#" class="btn btn-barclays">Watch Video</a>
+                    </div>
+                </section>
+                
+                <!-- Pagination -->
+                <nav aria-label="Search results pagination">
+                    <ul class="pagination pagination-custom justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">4</a></li>
+                        <li class="page-item"><a class="page-link" href="#">5</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Contact Help -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h4>Need more help?</h4>
+                    <p>Our investment specialists are available to answer your questions.</p>
+                    <a href="#" class="btn btn-barclays w-100">Contact Us</a>
+                </div>
+                
+                <!-- Popular Resources -->
+                <div class="feature-card">
+                    <h5 class="section-title">Popular Resources</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-decoration-none">Investment Guides</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none">Market Updates</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none">Investment Calculator</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none">Risk Assessment Tool</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none">ISA Transfer Guide</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Smart Investor App -->
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Mobile Investing" class="img-fluid">
+                </div>
+                <div class="feature-card">
+                    <h5>Smart Investor App</h5>
+                    <p>Manage your investments on the go with our award-winning mobile app.</p>
+                    <a href="#" class="btn btn-outline-secondary w-100">Download App</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Find More Help Section -->
+        <section class="help-section mt-5">
+            <h2 class="section-title">Find more help here</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>About you</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Text Alerts</a></p>
+                        <p><a href="#">Your details</a></p>
+                        <p><a href="#">Lost or stolen card</a></p>
+                        <p><a href="#">Security and fraud</a></p>
+                        <p><a href="#">Banking abroad</a></p>
+                        <p><a href="#">Your credit rating</a></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <h5>Bank accounts</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Current accounts</a></p>
+                        <p><a href="#">Business accounts</a></p>
+                        <p><a href="#">Premier accounts</a></p>
+                        <p><a href="#">Students and graduates</a></p>
+                        <p><a href="#">International accounts</a></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <h5>Products</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Savings and investments</a></p>
+                        <p><a href="#">All savings and investments</a></p>
+                        <p><a href="#">Investments</a></p>
+                        <p><a href="#">ISAs</a></p>
+                        <p><a href="#">Bonds</a></p>
+                        <p><a href="#">Interest rates</a></p>
+                        <p><a href="#">Borrowing</a></p>
+                        <p><a href="#">Mortgages</a></p>
+                        <p><a href="#">Insurance</a></p>
+                        <p><a href="#">Smart Investor</a></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <h5>Ways to bank</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Online Banking</a></p>
+                        <p><a href="#">Mobile banking</a></p>
+                        <p><a href="#">Telephone Banking</a></p>
+                        <p><a href="#">In-branch</a></p>
+                        <p><a href="#">Make a payment</a></p>
+                        <p><a href="#">Third party access</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 footer-section">
+                    <h5>Current accounts</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Compare savings accounts</a></p>
+                        <p><a href="#">Compare cash ISAs</a></p>
+                        <p><a href="#">Loans</a></p>
+                        <p><a href="#">Mortgages</a></p>
+                        <p><a href="#">Mortgage calculator</a></p>
+                        <p><a href="#">Insurance</a></p>
+                        <p><a href="#">Credit cards</a></p>
+                        <p><a href="#">Life insurance</a></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 footer-section">
+                    <h5>Help and FAQs</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Switch to Barclays</a></p>
+                        <p><a href="#">Report fraud or a scam</a></p>
+                        <p><a href="#">Protect yourself from scams</a></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 footer-section">
+                    <h5>Important information</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Accessibility</a></p>
+                        <p><a href="#">Privacy Policy</a></p>
+                        <p><a href="#">Cookies</a></p>
+                        <p><a href="#">Security</a></p>
+                        <p><a href="#">Careers</a></p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 footer-section">
+                    <h5>Find & contact us</h5>
+                    <div class="footer-links">
+                        <p><a href="#">Find branches</a></p>
+                        <p><a href="#">Service status</a></p>
+                        <p><a href="#">Send us a message</a></p>
+                        <p><a href="#">Find us on X</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4 pt-3 border-top border-secondary">
+                <div class="col-12">
+                    <p class="mb-2">Barclays Bank UK PLC and Barclays Bank PLC are each authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority and the Prudential Regulation Authority.</p>
+                    <p class="mb-2">Barclays Insurance Services Company Limited and Barclays Investment Solutions Limited are each authorised and regulated by the Financial Conduct Authority.</p>
+                    <p class="mb-0">Registered office for all: 1 Churchill Place, London E14 5HP</p>
+                    <p class="text-center mt-3 mb-0">&copy; 2023 Barclays Bank UK PLC. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

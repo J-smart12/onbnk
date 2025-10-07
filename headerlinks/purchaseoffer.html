@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Comparison</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-blue: #004c97;
+            --light-gray: #f8f9fa;
+            --dark-gray: #343a40;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+        
+        .card-container {
+            margin-bottom: 2rem;
+        }
+        
+        .card-highlight {
+            border-top: 4px solid var(--primary-blue);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-highlight:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-right: 10px;
+        }
+        
+        .benefit-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .card-image {
+            height: 180px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-blue);
+            border-color: var(--secondary-blue);
+        }
+        
+        .footer {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+        
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-top: 1rem;
+        }
+        
+        .section-title {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .card-container {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Purchase Credit Cards</h1>
+                    <p class="lead">Choosing between spreading the cost of purchases or earning rewards</p>
+                    <p>When you spend with our Purchase cards, you can buy today, and spread the repayments over time. Or you might prefer our Rewards card, which could give you cashback on your everyday spending. The choice is yours.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1550565118-3a14e8d0386f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Credit Cards" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Card Options -->
+    <section class="container">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card card-highlight h-100">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Rewards Card">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Rewards Card</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-cash-coin feature-icon"></i>0.25% cashback on everyday spend (exclusions apply)</li>
+                            <li class="mb-2"><i class="bi bi-percent feature-icon"></i>28.8% APR Representative (variable)</li>
+                            <li class="mb-2"><i class="bi bi-globe feature-icon"></i>No fees on purchases abroad when you pay in the local currency</li>
+                        </ul>
+                        <p class="disclaimer">To see if your application for this card could be successful, you can check your eligibility, with no effect on your credit score.</p>
+                        <a href="#" class="btn btn-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card card-highlight h-100">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1550599098-7a4397f3cce7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Purchase Card">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Purchase Cards</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-calendar-check feature-icon"></i>Avoid paying interest during your promotional period</li>
+                            <li class="mb-2"><i class="bi bi-shield-check feature-icon"></i>Stay within your credit limit and pay at least the minimum payment</li>
+                        </ul>
+                        <p class="disclaimer">To see if your application for this card could be successful, you can check your eligibility, with no effect on your credit score.</p>
+                        <a href="#" class="btn btn-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Card Comparison -->
+    <section class="container">
+        <h2 class="section-title">Compare Our Cards</h2>
+        <div class="row">
+            <!-- Platinum Card 24 months -->
+            <div class="col-lg-4 card-container">
+                <div class="card card-highlight h-100">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1604591259953-4c7e5e60d1b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Platinum Card 24 months">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Barclaycard up to 24 month purchase Platinum card</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle feature-icon"></i>0% interest on purchases, for up to 24 months after you open your account</li>
+                            <li class="mb-2"><i class="bi bi-arrow-left-right feature-icon"></i>0% interest on balance transfers for up to 21 months, which starts on the date you open your account (3.54% fee applies)</li>
+                            <li class="mb-2"><i class="bi bi-clock feature-icon"></i>You'll need to make your transfers within the first 60 days to enjoy the offer</li>
+                        </ul>
+                        <p class="disclaimer">The approval of your application depends on financial circumstances and borrowing history, so do the terms you may be offered. The balance transfer period and interest rates may differ from those shown.</p>
+                        <a href="#" class="btn btn-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Platinum Card 19 months -->
+            <div class="col-lg-4 card-container">
+                <div class="card card-highlight h-100">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1604591259953-4c7e5e60d1b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Platinum Card 19 months">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Barclaycard up to 19 month purchase Platinum card</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle feature-icon"></i>0% interest on purchases, for up to 19 months after you open your account</li>
+                            <li class="mb-2"><i class="bi bi-arrow-left-right feature-icon"></i>0% interest on balance transfers for up to 22 months, which starts on the date you open your account (3.54% fee applies)</li>
+                            <li class="mb-2"><i class="bi bi-clock feature-icon"></i>You'll need to make your transfers within the first 60 days to enjoy the offer</li>
+                        </ul>
+                        <p class="disclaimer">The approval of your application depends on financial circumstances and borrowing history, so do the terms you may be offered. The balance transfer period and interest rates may differ from those shown.</p>
+                        <a href="#" class="btn btn-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rewards Card -->
+            <div class="col-lg-4 card-container">
+                <div class="card card-highlight h-100">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Rewards Card">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">Barclaycard Rewards card</h3>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-cash-coin feature-icon"></i>0.25% cashback on all your eligible transactions</li>
+                            <li class="mb-2"><i class="bi bi-currency-exchange feature-icon"></i>Withdraw cash from a cash machine without any charges and benefit from Visa's competitive exchange rate</li>
+                        </ul>
+                        <p class="disclaimer">The approval of your application depends on financial circumstances and borrowing history, so do the terms you may be offered. The interest rates may differ from those shown.</p>
+                        <a href="#" class="btn btn-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="container mt-5">
+        <h2 class="section-title">What benefits do you get with Barclaycard?</h2>
+        <p class="lead mb-4">A wide range of features, tools and handy extras awaits. Here are some of them.</p>
+        
+        <div class="row">
+            <!-- Fraud Prevention -->
+            <div class="col-md-6 col-lg-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Fraud-prevention features</h4>
+                    <p>Your account gets 24/7 monitoring - we'll text or call you within 60 seconds if we see any suspicious activity.</p>
+                </div>
+            </div>
+            
+            <!-- Entertainment -->
+            <div class="col-md-6 col-lg-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="bi bi-ticket-perforated"></i>
+                    </div>
+                    <h4>See more of what you love</h4>
+                    <p>Enjoy the best in live experiences as a Barclaycard customer. Get specially reserved tickets at iconic venues and save money on tickets to a range of selected events when you pay with your Barclaycard.</p>
+                </div>
+            </div>
+            
+            <!-- Purchase Protection -->
+            <div class="col-md-6 col-lg-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="bi bi-bag-check"></i>
+                    </div>
+                    <h4>Your purchases are protected as standard</h4>
+                    <p>Pay with Barclaycard and, as with any credit card, your purchases over £100 could be protected if they're faulty or damaged when you receive them.</p>
+                </div>
+            </div>
+            
+            <!-- Mobile App -->
+            <div class="col-md-6 col-lg-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <h4>Barclaycard App</h4>
+                    <p>Pay bills, check balances, and manage your accounts, safely and securely with our apps.</p>
+                </div>
+            </div>
+            
+            <!-- Support -->
+            <div class="col-md-6 col-lg-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h4>Lots of help and support</h4>
+                    <p>You can call us from our apps at anytime - it's easy to get in touch.</p>
+                </div>
+            </div>
+            
+            <!-- APR Notice -->
+            <div class="col-md-6 col-lg-4">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="bi bi-info-circle"></i>
+                    </div>
+                    <h4>Important Information</h4>
+                    <p>28.9% APR Representative (variable). Subject to application, financial circumstances and borrowing history. Terms apply.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Barclaycard</h5>
+                    <p>Making your money work for you.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Apply Now</a></li>
+                        <li><a href="#" class="text-white">Check Eligibility</a></li>
+                        <li><a href="#" class="text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Legal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <p class="text-center mb-0">&copy; 2023 Barclaycard. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
